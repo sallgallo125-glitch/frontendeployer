@@ -1,0 +1,244 @@
+/* ============================================================================
+   SAV (/sav) — portail client « Mon SAV LMIH » sous le header du site
+   ============================================================================ */
+/* Styles du portail : ./sav-app.css (repris du prototype, cantonnés sous .sav-app).
+   /sav reprend le cadre de la page Compte (compte.css) : menu à gauche, contenu à droite. */
+.sav-app {
+  /* Polices du site (Inter) à la place de celles du prototype, jamais chargées. */
+  --f-display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.compte-contenu.sav-app {
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+  padding: 22px;
+}
+
+/* Les listes s'adaptent à la largeur du contenu, pas à celle de l'écran. Pas sur
+   .sav-app : le tiroir, en position fixe, serait enfermé dans le conteneur. */
+.sav-app .sav-page {
+  container-type: inline-size;
+}
+
+.compte-menu .sav-pastille {
+  margin-left: auto;
+  padding: 0 7px;
+  border-radius: 9px;
+  background: var(--bleu-pale);
+  color: var(--bleu);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.compte-menu .sav-pastille.alerte {
+  background: var(--rouge);
+  color: #fff;
+}
+
+.compte-menu .sav-retour {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: var(--r-sm);
+  color: var(--gris);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.compte-menu .sav-retour:hover {
+  background: var(--gris-clair);
+  color: var(--noir);
+}
+
+/* Listes du portail : du texte aligné et de fins traits, à la place des cartes. */
+.sav-app .liste {
+  border-top: 1px solid var(--line);
+}
+
+.sav-app .ligne {
+  display: grid;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sav-app button.ligne {
+  appearance: none;
+  width: 100%;
+  background: none;
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-color: var(--line);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sav-app button.ligne:hover b {
+  color: var(--lo);
+}
+
+.sav-app button.ligne:focus-visible,
+.sav-app .carte-niveau:focus-visible {
+  outline: 2px solid var(--lo);
+  outline-offset: 2px;
+}
+
+/* Colonnes de largeur fixe à droite : elles restent alignées d'une ligne à l'autre. */
+.sav-app .ligne-appareil {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.3fr) 260px;
+}
+
+.sav-app .ligne-appareil > .row {
+  justify-content: flex-end;
+}
+
+.sav-app .ligne-reparation {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) 124px 104px;
+}
+
+.sav-app .ligne-reparation > :last-child:not(.verdict),
+.sav-app .ligne-reparation > :nth-last-child(2):has(+ .verdict) {
+  justify-self: end;
+}
+
+.sav-app .ligne-marque {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) 70px;
+}
+
+.sav-app .ligne-marque > :last-child {
+  justify-self: end;
+}
+
+.sav-app .ligne-facture {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.sav-app .ligne > .verdict {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.sav-app .ligne .gbar {
+  margin-top: 6px;
+}
+
+.sav-app .ligne-montant {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.sav-app .resume-factures {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sav-app .resume-factures b {
+  color: var(--fg);
+}
+
+/* Bloc sans cadre : son titre et ses lignes suffisent. */
+.sav-app .card.plat {
+  border: 0;
+  background: none;
+}
+
+.sav-app .card.plat > .ch {
+  padding: 0 0 10px;
+}
+
+.sav-app .card.plat > .cb {
+  padding: 0;
+}
+
+@container (max-width: 980px) {
+  .sav-app .ligne-appareil {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .sav-app .ligne-appareil > .row {
+    justify-content: flex-start;
+  }
+}
+
+@container (max-width: 620px) {
+  .sav-app .ligne-appareil,
+  .sav-app .ligne-reparation,
+  .sav-app .ligne-marque {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sav-app .ligne-reparation > *,
+  .sav-app .ligne-marque > * {
+    justify-self: start !important;
+  }
+}
+
+.sav-app .carte-niveau {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r);
+  padding: 16px;
+}
+
+/* Le site a ses propres .step et .kpi (base.css, CheckoutPage.css) : on annule ce que le
+   portail ne redéfinit pas. */
+.sav-app .step {
+  display: block;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.sav-app .step.on {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.sav-app .kpi {
+  position: static;
+  overflow: visible;
+}
+
+.sav-app .kpi::before {
+  content: none;
+}
+
+/* Le panneau latéral passe au-dessus de la barre du site. */
+.sav-app .scrim {
+  z-index: 1000;
+}
+
+.sav-app .drawer {
+  z-index: 1001;
+}
+
+/* Sur mobile, la barre d'onglets ne recouvre pas le bas du panneau ouvert. */
+/* Numéros de contact : appel ou WhatsApp en un clic. */
+.sav-app .lien-contact {
+  color: var(--lo);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sav-app .lien-contact:hover {
+  text-decoration: underline;
+}
+
+/* Lien sans apparence de bouton (n° de dossier dans un tableau). */
+.sav-app .lien-simple {
+  all: unset;
+  cursor: pointer;
+}

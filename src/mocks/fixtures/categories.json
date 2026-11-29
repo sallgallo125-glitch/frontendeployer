@@ -1,0 +1,477 @@
+[
+  {
+    "id": "cat-informatique",
+    "parentId": null,
+    "name": "Informatique",
+    "slug": "informatique",
+    "imageUrl": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500",
+    "sortOrder": 1,
+    "children": [
+      {
+        "id": "cat-pc-portables",
+        "parentId": "cat-informatique",
+        "name": "Ordinateurs portables",
+        "slug": "ordinateurs-portables",
+        "sortOrder": 1
+      },
+      {
+        "id": "cat-pc-bureau",
+        "parentId": "cat-informatique",
+        "name": "PC de bureau & tout-en-un",
+        "slug": "ordinateurs-de-bureau",
+        "sortOrder": 2
+      },
+      {
+        "id": "cat-serveurs-et-stations-de-travail",
+        "parentId": "cat-informatique",
+        "name": "Serveurs & stations de travail",
+        "slug": "serveurs-et-stations-de-travail",
+        "sortOrder": 3
+      },
+      {
+        "id": "cat-ecrans-et-moniteurs",
+        "parentId": "cat-informatique",
+        "name": "Écrans & moniteurs",
+        "slug": "ecrans-et-moniteurs",
+        "sortOrder": 4
+      },
+      {
+        "id": "cat-imprimantes-et-scanners",
+        "parentId": "cat-informatique",
+        "name": "Imprimantes & scanners",
+        "slug": "imprimantes-et-scanners",
+        "sortOrder": 5
+      },
+      {
+        "id": "cat-stockage",
+        "parentId": "cat-informatique",
+        "name": "Composants & stockage",
+        "slug": "stockage-disques",
+        "sortOrder": 6
+      },
+      {
+        "id": "cat-logiciels-et-licences",
+        "parentId": "cat-informatique",
+        "name": "Logiciels & licences",
+        "slug": "logiciels-et-licences",
+        "sortOrder": 7
+      },
+      {
+        "id": "cat-cables-adaptateurs-et-hubs",
+        "parentId": "cat-informatique",
+        "name": "Câbles, adaptateurs & hubs",
+        "slug": "cables-adaptateurs-et-hubs",
+        "sortOrder": 8
+      },
+      {
+        "id": "cat-claviers-et-souris",
+        "parentId": "cat-informatique",
+        "name": "Claviers & souris",
+        "slug": "claviers-et-souris",
+        "sortOrder": 9
+      },
+      {
+        "id": "cat-sacs-et-sacoches",
+        "parentId": "cat-informatique",
+        "name": "Sacs & sacoches",
+        "slug": "sacs-et-sacoches",
+        "sortOrder": 10
+      }
+    ]
+  },
+  {
+    "id": "cat-smartphones",
+    "parentId": null,
+    "name": "Smartphones & tablettes",
+    "slug": "smartphones-tablettes",
+    "imageUrl": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
+    "sortOrder": 2,
+    "children": [
+      {
+        "id": "cat-iphones",
+        "parentId": "cat-smartphones",
+        "name": "Smartphones Apple",
+        "slug": "iphones",
+        "sortOrder": 1
+      },
+      {
+        "id": "cat-smartphones-samsung",
+        "parentId": "cat-smartphones",
+        "name": "Smartphones Samsung",
+        "slug": "smartphones-samsung",
+        "sortOrder": 2
+      },
+      {
+        "id": "cat-tecno-infinix-et-itel",
+        "parentId": "cat-smartphones",
+        "name": "Tecno, Infinix, Itel",
+        "slug": "tecno-infinix-et-itel",
+        "sortOrder": 3
+      },
+      {
+        "id": "cat-xiaomi-et-redmi",
+        "parentId": "cat-smartphones",
+        "name": "Xiaomi & Redmi",
+        "slug": "xiaomi-et-redmi",
+        "sortOrder": 4
+      },
+      {
+        "id": "cat-tablettes",
+        "parentId": "cat-smartphones",
+        "name": "Tablettes & iPad",
+        "slug": "tablettes",
+        "sortOrder": 5
+      },
+      {
+        "id": "cat-montres-connectees",
+        "parentId": "cat-smartphones",
+        "name": "Montres connectées",
+        "slug": "montres-connectees",
+        "sortOrder": 6
+      },
+      {
+        "id": "cat-coques-et-protections",
+        "parentId": "cat-smartphones",
+        "name": "Coques & protections",
+        "slug": "coques-et-protections",
+        "sortOrder": 7
+      },
+      {
+        "id": "cat-batteries-externes-et-chargeurs",
+        "parentId": "cat-smartphones",
+        "name": "Batteries externes & chargeurs",
+        "slug": "batteries-externes-et-chargeurs",
+        "sortOrder": 8
+      }
+    ]
+  },
+  {
+    "id": "cat-multimedia",
+    "parentId": null,
+    "name": "Multimédia & audio",
+    "slug": "multimedia-audio",
+    "imageUrl": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500",
+    "sortOrder": 3,
+    "children": [
+      {
+        "id": "cat-enceintes",
+        "parentId": "cat-multimedia",
+        "name": "Enceintes & sonorisation",
+        "slug": "enceintes-bluetooth",
+        "sortOrder": 1
+      },
+      {
+        "id": "cat-casques",
+        "parentId": "cat-multimedia",
+        "name": "Casques & écouteurs",
+        "slug": "casques-ecouteurs",
+        "sortOrder": 2
+      },
+      {
+        "id": "cat-casques-gaming-et-audio-portable",
+        "parentId": "cat-multimedia",
+        "name": "Casques gaming & audio portable",
+        "slug": "casques-gaming-et-audio-portable",
+        "sortOrder": 3
+      },
+      {
+        "id": "cat-videoprojecteurs-et-ecrans",
+        "parentId": "cat-multimedia",
+        "name": "Vidéoprojecteurs & écrans",
+        "slug": "videoprojecteurs-et-ecrans",
+        "sortOrder": 4
+      },
+      {
+        "id": "cat-appareils-photo-et-cameras",
+        "parentId": "cat-multimedia",
+        "name": "Appareils photo & caméras",
+        "slug": "appareils-photo-et-cameras",
+        "sortOrder": 5
+      },
+      {
+        "id": "cat-materiel-de-studio",
+        "parentId": "cat-multimedia",
+        "name": "Matériel de studio",
+        "slug": "materiel-de-studio",
+        "sortOrder": 6
+      },
+      {
+        "id": "cat-microphones-et-podcast",
+        "parentId": "cat-multimedia",
+        "name": "Microphones & podcast",
+        "slug": "microphones-et-podcast",
+        "sortOrder": 7
+      }
+    ]
+  },
+  {
+    "id": "cat-reseau",
+    "parentId": null,
+    "name": "Réseau & connectivité",
+    "slug": "reseau-connectivite",
+    "imageUrl": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=500",
+    "sortOrder": 4,
+    "children": [
+      {
+        "id": "cat-kits-starlink-et-accessoires",
+        "parentId": "cat-reseau",
+        "name": "Kits Starlink & accessoires",
+        "slug": "kits-starlink-et-accessoires",
+        "sortOrder": 1
+      },
+      {
+        "id": "cat-routers",
+        "parentId": "cat-reseau",
+        "name": "Routeurs & box Wi-Fi",
+        "slug": "routeurs-wifi",
+        "sortOrder": 2
+      },
+      {
+        "id": "cat-switch-et-points-d-acces",
+        "parentId": "cat-reseau",
+        "name": "Switch & points d'accès",
+        "slug": "switch-et-points-d-acces",
+        "sortOrder": 3
+      },
+      {
+        "id": "cat-cablage-et-baies-de-brassage",
+        "parentId": "cat-reseau",
+        "name": "Câblage & baies de brassage",
+        "slug": "cablage-et-baies-de-brassage",
+        "sortOrder": 4
+      },
+      {
+        "id": "cat-fibre-optique-et-convertisseurs",
+        "parentId": "cat-reseau",
+        "name": "Fibre optique & convertisseurs",
+        "slug": "fibre-optique-et-convertisseurs",
+        "sortOrder": 5
+      },
+      {
+        "id": "cat-onduleurs-multiprises-et-energie-reseau",
+        "parentId": "cat-reseau",
+        "name": "Onduleurs, multiprises & énergie réseau",
+        "slug": "onduleurs-multiprises-et-energie-reseau",
+        "sortOrder": 6
+      }
+    ]
+  },
+  {
+    "id": "cat-securite",
+    "parentId": null,
+    "name": "Sécurité électronique",
+    "slug": "securite-electronique",
+    "sortOrder": 5,
+    "children": [
+      {
+        "id": "cat-cameras",
+        "parentId": "cat-securite",
+        "name": "Caméras IP & analogiques",
+        "slug": "cameras-surveillance",
+        "sortOrder": 1
+      },
+      {
+        "id": "cat-enregistreurs-nvr-et-dvr",
+        "parentId": "cat-securite",
+        "name": "Enregistreurs NVR / DVR",
+        "slug": "enregistreurs-nvr-et-dvr",
+        "sortOrder": 2
+      },
+      {
+        "id": "cat-alarmes",
+        "parentId": "cat-securite",
+        "name": "Alarmes & détecteurs",
+        "slug": "alarmes-detecteurs",
+        "sortOrder": 3
+      },
+      {
+        "id": "cat-acces",
+        "parentId": "cat-securite",
+        "name": "Contrôle d'accès & pointage",
+        "slug": "controle-acces",
+        "sortOrder": 4
+      },
+      {
+        "id": "cat-interphones-et-visiophones",
+        "parentId": "cat-securite",
+        "name": "Interphones & visiophones",
+        "slug": "interphones-et-visiophones",
+        "sortOrder": 5
+      },
+      {
+        "id": "cat-antivirus-kaspersky-et-licences",
+        "parentId": "cat-securite",
+        "name": "Antivirus Kaspersky & licences",
+        "slug": "antivirus-kaspersky-et-licences",
+        "sortOrder": 6
+      }
+    ]
+  },
+  {
+    "id": "cat-electromenager",
+    "parentId": null,
+    "name": "Électroménager",
+    "slug": "electromenager",
+    "sortOrder": 6,
+    "children": [
+      {
+        "id": "cat-televiseurs-et-barres-de-son",
+        "parentId": "cat-electromenager",
+        "name": "Téléviseurs & barres de son",
+        "slug": "televiseurs-et-barres-de-son",
+        "sortOrder": 1
+      },
+      {
+        "id": "cat-froid",
+        "parentId": "cat-electromenager",
+        "name": "Réfrigérateurs & congélateurs",
+        "slug": "refrigerateurs",
+        "sortOrder": 2
+      },
+      {
+        "id": "cat-clim",
+        "parentId": "cat-electromenager",
+        "name": "Climatisation & ventilation",
+        "slug": "climatisation",
+        "sortOrder": 3
+      },
+      {
+        "id": "cat-lavage",
+        "parentId": "cat-electromenager",
+        "name": "Lave-linge & lave-vaisselle",
+        "slug": "lave-linge",
+        "sortOrder": 4
+      },
+      {
+        "id": "cat-petit-electromenager-cuisine",
+        "parentId": "cat-electromenager",
+        "name": "Petit électroménager cuisine",
+        "slug": "petit-electromenager-cuisine",
+        "sortOrder": 5
+      },
+      {
+        "id": "cat-groupes-electrogenes-et-solaire",
+        "parentId": "cat-electromenager",
+        "name": "Groupes électrogènes & solaire",
+        "slug": "groupes-electrogenes-et-solaire",
+        "sortOrder": 6
+      }
+    ]
+  },
+  {
+    "id": "cat-papeterie",
+    "parentId": null,
+    "name": "Papeterie & fournitures",
+    "slug": "papeterie-fournitures",
+    "sortOrder": 7,
+    "children": [
+      {
+        "id": "cat-papier",
+        "parentId": "cat-papeterie",
+        "name": "Papier & ramettes A4/A3",
+        "slug": "papier-ramettes",
+        "sortOrder": 1
+      },
+      {
+        "id": "cat-cahiers-blocs-et-carnets",
+        "parentId": "cat-papeterie",
+        "name": "Cahiers, blocs & carnets",
+        "slug": "cahiers-blocs-et-carnets",
+        "sortOrder": 2
+      },
+      {
+        "id": "cat-ecriture",
+        "parentId": "cat-papeterie",
+        "name": "Écriture & correction",
+        "slug": "ecriture",
+        "sortOrder": 3
+      },
+      {
+        "id": "cat-classement-et-archivage",
+        "parentId": "cat-papeterie",
+        "name": "Classement & archivage",
+        "slug": "classement-et-archivage",
+        "sortOrder": 4
+      },
+      {
+        "id": "cat-fournitures-scolaires",
+        "parentId": "cat-papeterie",
+        "name": "Fournitures scolaires",
+        "slug": "fournitures-scolaires",
+        "sortOrder": 5
+      },
+      {
+        "id": "cat-toners",
+        "parentId": "cat-papeterie",
+        "name": "Toners, cartouches & consommables",
+        "slug": "toners-cartouches",
+        "sortOrder": 6
+      },
+      {
+        "id": "cat-mobilier-supports-et-ergonomie-de-bureau",
+        "parentId": "cat-papeterie",
+        "name": "Mobilier, supports & ergonomie de bureau",
+        "slug": "mobilier-supports-et-ergonomie-de-bureau",
+        "sortOrder": 7
+      }
+    ]
+  },
+  {
+    "id": "cat-jeux",
+    "parentId": null,
+    "name": "Jeux vidéo & consoles",
+    "slug": "jeux-video-consoles",
+    "sortOrder": 8,
+    "children": [
+      {
+        "id": "cat-playstation-5-et-jeux-ps5",
+        "parentId": "cat-jeux",
+        "name": "PlayStation 5 & jeux PS5",
+        "slug": "playstation-5-et-jeux-ps5",
+        "sortOrder": 1
+      },
+      {
+        "id": "cat-xbox-series-x-s-et-jeux",
+        "parentId": "cat-jeux",
+        "name": "Xbox Series X|S & jeux",
+        "slug": "xbox-series-x-s-et-jeux",
+        "sortOrder": 2
+      },
+      {
+        "id": "cat-nintendo-switch-et-jeux",
+        "parentId": "cat-jeux",
+        "name": "Nintendo Switch & jeux",
+        "slug": "nintendo-switch-et-jeux",
+        "sortOrder": 3
+      },
+      {
+        "id": "cat-pc-gamer-et-ecrans-144-hz",
+        "parentId": "cat-jeux",
+        "name": "PC Gamer & écrans 144 Hz",
+        "slug": "pc-gamer-et-ecrans-144-hz",
+        "sortOrder": 4
+      },
+      {
+        "id": "cat-manettes",
+        "parentId": "cat-jeux",
+        "name": "Manettes, volants & casques",
+        "slug": "manettes-accessoires",
+        "sortOrder": 5
+      },
+      {
+        "id": "cat-gamer",
+        "parentId": "cat-jeux",
+        "name": "Sièges gamer & bureaux",
+        "slug": "sieges-bureaux-gamer",
+        "sortOrder": 6
+      },
+      {
+        "id": "cat-cartes-cadeaux-et-abonnements",
+        "parentId": "cat-jeux",
+        "name": "Cartes cadeaux & abonnements",
+        "slug": "cartes-cadeaux-et-abonnements",
+        "sortOrder": 7
+      }
+    ]
+  }
+]

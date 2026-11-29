@@ -1,0 +1,543 @@
+[
+  {
+    "id": "prod-macbook-air-m2",
+    "slug": "macbook-air-m2-13-2023",
+    "name": "Apple MacBook Air 13\" M2 - Gris Sidéral",
+    "brand": {
+      "id": "brand-apple",
+      "name": "Apple",
+      "slug": "apple"
+    },
+    "category": {
+      "id": "cat-pc-portables",
+      "name": "Ordinateurs portables",
+      "slug": "ordinateurs-portables"
+    },
+    "shortDescription": "L'ordinateur ultra-fin d'Apple doté de la puce M2 ultra-performante et économe en énergie.",
+    "description": "Le MacBook Air M2 redessiné est plus fin, plus léger et plus rapide. Équipé d'un écran Liquid Retina de 13,6 pouces, d'une caméra FaceTime HD 1080p et d'un système audio à quatre haut-parleurs, il offre jusqu'à 18 heures d'autonomie pour vos travaux intensifs à Dakar.",
+    "salePriceXof": 790000,
+    "compareAtPriceXof": 850000,
+    "primaryImageUrl": "/products/macbook.jpg",
+    "tags": ["Nouveauté", "Top Vente", "Garantie 12 Mois"],
+    "ratingAverage": 4.9,
+    "ratingCount": 42,
+    "stockStatus": "IN_STOCK",
+    "warrantyMonths": 12,
+    "highlights": [
+      "Puce Apple M2 avec CPU 8 cœurs et GPU 8 cœurs",
+      "De 8 Go à 32 Go de mémoire unifiée",
+      "Stockage SSD ultra-rapide de 256 Go à 1 To",
+      "Écran Liquid Retina 13,6\" avec technologie True Tone",
+      "Port de charge MagSafe 3 + 2 ports Thunderbolt"
+    ],
+    "specifications": [
+      {
+        "group": "Performances",
+        "items": [
+          { "label": "Processeur", "value": "Apple M2 (8 cœurs CPU / 8 cœurs GPU)" },
+          { "label": "Mémoire RAM", "value": "De 8 Go à 32 Go unifiée (selon configuration)" },
+          { "label": "Stockage", "value": "De 256 Go à 1 To SSD NVMe (selon configuration)" }
+        ]
+      },
+      {
+        "group": "Affichage & Audio",
+        "items": [
+          { "label": "Taille d'écran", "value": "13.6 pouces Liquid Retina" },
+          { "label": "Résolution", "value": "2560 x 1664 pixels" },
+          { "label": "Haut-parleurs", "value": "4 haut-parleurs avec Audio Spatial" }
+        ]
+      }
+    ],
+    "boxContents": [
+      "MacBook Air 13\" M2",
+      "Adaptateur secteur USB-C 30W",
+      "Câble USB-C vers MagSafe 3 (2 m)",
+      "Manuel d'utilisation & Garantie LO Care"
+    ],
+    "media": [
+      {
+        "id": "m1",
+        "type": "image",
+        "url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800",
+        "isPrimary": true,
+        "sortOrder": 1
+      },
+      {
+        "id": "m2",
+        "type": "image",
+        "url": "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=800",
+        "isPrimary": false,
+        "sortOrder": 2
+      }
+    ],
+    "optionGroups": [
+      {
+        "id": "opt-ram",
+        "name": "Mémoire RAM",
+        "code": "ram",
+        "selectionType": "SINGLE",
+        "required": true,
+        "options": [
+          { "id": "opt-ram-8gb", "label": "8 Go", "code": "8gb" },
+          { "id": "opt-ram-16gb", "label": "16 Go", "code": "16gb" },
+          { "id": "opt-ram-32gb", "label": "32 Go", "code": "32gb" }
+        ]
+      },
+      {
+        "id": "opt-ssd",
+        "name": "Stockage SSD",
+        "code": "ssd",
+        "selectionType": "SINGLE",
+        "required": true,
+        "options": [
+          { "id": "opt-ssd-256gb", "label": "256 Go", "code": "256gb" },
+          { "id": "opt-ssd-512gb", "label": "512 Go", "code": "512gb" },
+          { "id": "opt-ssd-1tb", "label": "1 To", "code": "1tb" }
+        ]
+      }
+    ],
+    "variants": [
+      { "id": "var-m2-8-256", "sku": "MBA-M2-8-256-GS", "priceDeltaXof": 0, "optionIds": ["opt-ram-8gb", "opt-ssd-256gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-m2-8-512", "sku": "MBA-M2-8-512-GS", "priceDeltaXof": 150000, "optionIds": ["opt-ram-8gb", "opt-ssd-512gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-m2-8-1tb", "sku": "MBA-M2-8-1TB-GS", "priceDeltaXof": 400000, "optionIds": ["opt-ram-8gb", "opt-ssd-1tb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-m2-16-256", "sku": "MBA-M2-16-256-GS", "priceDeltaXof": 130000, "optionIds": ["opt-ram-16gb", "opt-ssd-256gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-m2-16-512", "sku": "MBA-M2-16-512-GS", "priceDeltaXof": 280000, "optionIds": ["opt-ram-16gb", "opt-ssd-512gb"], "stockStatus": "LOW_STOCK" },
+      { "id": "var-m2-16-1tb", "sku": "MBA-M2-16-1TB-GS", "priceDeltaXof": 530000, "optionIds": ["opt-ram-16gb", "opt-ssd-1tb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-m2-32-256", "sku": "MBA-M2-32-256-GS", "priceDeltaXof": 330000, "optionIds": ["opt-ram-32gb", "opt-ssd-256gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-m2-32-512", "sku": "MBA-M2-32-512-GS", "priceDeltaXof": 480000, "optionIds": ["opt-ram-32gb", "opt-ssd-512gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-m2-32-1tb", "sku": "MBA-M2-32-1TB-GS", "priceDeltaXof": 730000, "optionIds": ["opt-ram-32gb", "opt-ssd-1tb"], "stockStatus": "IN_STOCK" }
+    ],
+    "addons": [
+      {
+        "id": "hdd-500",
+        "name": "Disque dur interne HDD 500 Go",
+        "addonType": "ACCESSORY",
+        "priceXof": 22000,
+        "isRequired": false,
+        "category": "STORAGE",
+        "compareAtPriceXof": 30000
+      },
+      {
+        "id": "hdd-1to",
+        "name": "Disque dur interne HDD 1 To",
+        "addonType": "ACCESSORY",
+        "priceXof": 38000,
+        "isRequired": false,
+        "category": "STORAGE",
+        "compareAtPriceXof": 48000
+      },
+      {
+        "id": "hdd-2to",
+        "name": "Disque dur interne HDD 2 To",
+        "addonType": "ACCESSORY",
+        "priceXof": 65000,
+        "isRequired": false,
+        "category": "STORAGE"
+      },
+      {
+        "id": "win11-pro",
+        "name": "Windows 11 Pro — licence officielle",
+        "addonType": "SERVICE",
+        "priceXof": 39000,
+        "isRequired": false,
+        "category": "LICENCE",
+        "compareAtPriceXof": 55000
+      },
+      {
+        "id": "office-2019",
+        "name": "Office 2019 Pro Plus — licence à vie",
+        "addonType": "SERVICE",
+        "priceXof": 35000,
+        "isRequired": false,
+        "category": "LICENCE",
+        "compareAtPriceXof": 55000
+      },
+      {
+        "id": "office-2021",
+        "name": "Office 2021 Pro Plus — licence à vie",
+        "addonType": "SERVICE",
+        "priceXof": 45000,
+        "isRequired": false,
+        "category": "LICENCE",
+        "compareAtPriceXof": 69000
+      },
+      {
+        "id": "office-2024",
+        "name": "Office 2024 Pro Plus — licence à vie",
+        "addonType": "SERVICE",
+        "priceXof": 55000,
+        "isRequired": false,
+        "category": "LICENCE",
+        "compareAtPriceXof": 85000
+      },
+      {
+        "id": "addon-bag",
+        "name": "Housse de protection en cuir synthétique",
+        "addonType": "ACCESSORY",
+        "priceXof": 18000,
+        "isRequired": false,
+        "category": "ACCESSORY"
+      },
+      {
+        "id": "addon-hub",
+        "name": "Adaptateur Hub USB-C 7-en-1 HDMI/USB3.0",
+        "addonType": "ACCESSORY",
+        "priceXof": 25000,
+        "isRequired": false,
+        "category": "ACCESSORY"
+      }
+    ],
+    "servicePlans": [
+      {
+        "id": "sp-lmcare-standard",
+        "code": "lmcare_standard",
+        "name": "LMCare Standard (Extension 12 mois)",
+        "pricingType": "FIXED",
+        "pricingValue": 35000,
+        "durationMonths": 12,
+        "isRecommended": false
+      },
+      {
+        "id": "sp-lmcare-premium",
+        "code": "lmcare_premium",
+        "name": "LMCare Premium + Casse & Vol (24 mois)",
+        "pricingType": "FIXED",
+        "pricingValue": 65000,
+        "durationMonths": 24,
+        "isRecommended": true
+      }
+    ],
+    "showroomAvailability": [
+      { "siteId": "site-medina", "siteName": "Showroom Médina", "stockStatus": "IN_STOCK" },
+      { "siteId": "site-sandaga", "siteName": "Showroom Sandaga", "stockStatus": "LOW_STOCK" }
+    ],
+    "reviews": {
+      "average": 4.9,
+      "count": 42,
+      "items": [
+        {
+          "id": "rev-1",
+          "author": "Mamadou D.",
+          "rating": 5,
+          "comment": "Excellente machine, autonomie incroyable pour mes cours et mon travail à Dakar. Reçu en 2h chrono par la livraison LO !",
+          "createdAt": "2026-08-15"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "q-1",
+        "question": "Le clavier est-il bien en AZERTY Français ?",
+        "answer": "Oui, tous nos Mac portables vendus chez LO Multimédia sont en clavier officiel AZERTY Français.",
+        "createdAt": "2026-08-10"
+      }
+    ]
+  },
+  {
+    "id": "prod-hp-pavilion-15",
+    "slug": "hp-pavilion-15-intel-i7",
+    "name": "HP Pavilion 15-eg2000 (Intel Core i7 12è Gen)",
+    "brand": {
+      "id": "brand-hp",
+      "name": "HP",
+      "slug": "hp"
+    },
+    "category": {
+      "id": "cat-pc-portables",
+      "name": "Ordinateurs portables",
+      "slug": "ordinateurs-portables"
+    },
+    "shortDescription": "Ordinateur portable HP polyvalent performant pour la bureautique et le multimédia.",
+    "description": "Le HP Pavilion 15 associe un processeur Intel Core i7 puissant à un écran Full HD micro-bords et à des haut-parleurs Bang & Olufsen. Idéal pour les professionnels et étudiants exigents.",
+    "salePriceXof": 490000,
+    "compareAtPriceXof": 540000,
+    "primaryImageUrl": "/products/hp-pavilion.jpg",
+    "tags": ["PROMO", "EN STOCK"],
+    "ratingAverage": 4.6,
+    "ratingCount": 28,
+    "stockStatus": "IN_STOCK",
+    "warrantyMonths": 12,
+    "highlights": [
+      "Intel Core i7-1255U jusqu'à 4.7 GHz",
+      "De 8 Go à 32 Go de RAM DDR4",
+      "SSD PCIe NVMe de 256 Go à 1 To",
+      "Écran 15.6\" FHD IPS anti-reflet",
+      "Audio par B&O"
+    ],
+    "specifications": [
+      {
+        "group": "Processeur & Mémoire",
+        "items": [
+          { "label": "Processeur", "value": "Intel Core i7-1255U" },
+          { "label": "Mémoire vive", "value": "De 8 Go à 32 Go DDR4 (selon configuration)" },
+          { "label": "Stockage", "value": "De 256 Go à 1 To SSD (selon configuration)" }
+        ]
+      }
+    ],
+    "boxContents": ["PC HP Pavilion 15", "Chargeur d'origine HP", "Guide de démarrage"],
+    "media": [
+      {
+        "id": "m-hp-1",
+        "type": "image",
+        "url": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=800",
+        "isPrimary": true,
+        "sortOrder": 1
+      }
+    ],
+    "optionGroups": [
+      {
+        "id": "opt-hp-ram",
+        "name": "Mémoire RAM",
+        "code": "ram",
+        "selectionType": "SINGLE",
+        "required": true,
+        "options": [
+          { "id": "opt-hp-ram-8gb", "label": "8 Go", "code": "8gb" },
+          { "id": "opt-hp-ram-16gb", "label": "16 Go", "code": "16gb" },
+          { "id": "opt-hp-ram-32gb", "label": "32 Go", "code": "32gb" }
+        ]
+      },
+      {
+        "id": "opt-hp-ssd",
+        "name": "Stockage SSD",
+        "code": "ssd",
+        "selectionType": "SINGLE",
+        "required": true,
+        "options": [
+          { "id": "opt-hp-ssd-256gb", "label": "256 Go", "code": "256gb" },
+          { "id": "opt-hp-ssd-512gb", "label": "512 Go", "code": "512gb" },
+          { "id": "opt-hp-ssd-1tb", "label": "1 To", "code": "1tb" }
+        ]
+      }
+    ],
+    "variants": [
+      { "id": "var-hp-8-256", "sku": "HP-PAV15-I7-8-256", "priceDeltaXof": -60000, "optionIds": ["opt-hp-ram-8gb", "opt-hp-ssd-256gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-hp-8-512", "sku": "HP-PAV15-I7-8-512", "priceDeltaXof": -35000, "optionIds": ["opt-hp-ram-8gb", "opt-hp-ssd-512gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-hp-8-1tb", "sku": "HP-PAV15-I7-8-1TB", "priceDeltaXof": 10000, "optionIds": ["opt-hp-ram-8gb", "opt-hp-ssd-1tb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-hp-16-256", "sku": "HP-PAV15-I7-16-256", "priceDeltaXof": -25000, "optionIds": ["opt-hp-ram-16gb", "opt-hp-ssd-256gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-hp-16-512", "sku": "HP-PAV15-I7-16-512", "priceDeltaXof": 0, "optionIds": ["opt-hp-ram-16gb", "opt-hp-ssd-512gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-hp-16-1tb", "sku": "HP-PAV15-I7-16-1TB", "priceDeltaXof": 45000, "optionIds": ["opt-hp-ram-16gb", "opt-hp-ssd-1tb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-hp-32-256", "sku": "HP-PAV15-I7-32-256", "priceDeltaXof": 15000, "optionIds": ["opt-hp-ram-32gb", "opt-hp-ssd-256gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-hp-32-512", "sku": "HP-PAV15-I7-32-512", "priceDeltaXof": 40000, "optionIds": ["opt-hp-ram-32gb", "opt-hp-ssd-512gb"], "stockStatus": "IN_STOCK" },
+      { "id": "var-hp-32-1tb", "sku": "HP-PAV15-I7-32-1TB", "priceDeltaXof": 85000, "optionIds": ["opt-hp-ram-32gb", "opt-hp-ssd-1tb"], "stockStatus": "LOW_STOCK" }
+    ],
+    "addons": [
+      {
+        "id": "hdd-500",
+        "name": "Disque dur interne HDD 500 Go",
+        "addonType": "ACCESSORY",
+        "priceXof": 22000,
+        "isRequired": false,
+        "category": "STORAGE",
+        "compareAtPriceXof": 30000
+      },
+      {
+        "id": "hdd-1to",
+        "name": "Disque dur interne HDD 1 To",
+        "addonType": "ACCESSORY",
+        "priceXof": 38000,
+        "isRequired": false,
+        "category": "STORAGE",
+        "compareAtPriceXof": 48000
+      },
+      {
+        "id": "hdd-2to",
+        "name": "Disque dur interne HDD 2 To",
+        "addonType": "ACCESSORY",
+        "priceXof": 65000,
+        "isRequired": false,
+        "category": "STORAGE"
+      },
+      {
+        "id": "win11-pro",
+        "name": "Windows 11 Pro — licence officielle",
+        "addonType": "SERVICE",
+        "priceXof": 39000,
+        "isRequired": false,
+        "category": "LICENCE",
+        "compareAtPriceXof": 55000
+      },
+      {
+        "id": "office-2019",
+        "name": "Office 2019 Pro Plus — licence à vie",
+        "addonType": "SERVICE",
+        "priceXof": 35000,
+        "isRequired": false,
+        "category": "LICENCE",
+        "compareAtPriceXof": 55000
+      },
+      {
+        "id": "office-2021",
+        "name": "Office 2021 Pro Plus — licence à vie",
+        "addonType": "SERVICE",
+        "priceXof": 45000,
+        "isRequired": false,
+        "category": "LICENCE",
+        "compareAtPriceXof": 69000
+      },
+      {
+        "id": "office-2024",
+        "name": "Office 2024 Pro Plus — licence à vie",
+        "addonType": "SERVICE",
+        "priceXof": 55000,
+        "isRequired": false,
+        "category": "LICENCE",
+        "compareAtPriceXof": 85000
+      },
+      {
+        "id": "hp-sacoche-15",
+        "name": "Sacoche HP Prelude 15,6\"",
+        "addonType": "ACCESSORY",
+        "priceXof": 15000,
+        "isRequired": false,
+        "category": "ACCESSORY",
+        "compareAtPriceXof": 20000
+      },
+      {
+        "id": "hp-souris-sans-fil",
+        "name": "Souris sans fil HP 220",
+        "addonType": "ACCESSORY",
+        "priceXof": 9000,
+        "isRequired": false,
+        "category": "ACCESSORY"
+      },
+      {
+        "id": "hp-hub-usbc",
+        "name": "Adaptateur Hub USB-C 7-en-1 HDMI/USB3.0",
+        "addonType": "ACCESSORY",
+        "priceXof": 25000,
+        "isRequired": false,
+        "category": "ACCESSORY"
+      }
+    ],
+    "servicePlans": [],
+    "showroomAvailability": [
+      { "siteId": "site-medina", "siteName": "Showroom Médina", "stockStatus": "IN_STOCK" }
+    ],
+    "reviews": { "average": 4.6, "count": 28, "items": [] },
+    "questions": []
+  },
+  {
+    "id": "prod-iphone-15-pro",
+    "slug": "iphone-15-pro-max-256gb",
+    "name": "Apple iPhone 15 Pro Max 256 Go - Titane Naturel",
+    "brand": {
+      "id": "brand-apple",
+      "name": "Apple",
+      "slug": "apple"
+    },
+    "category": {
+      "id": "cat-iphones",
+      "name": "Smartphones Apple",
+      "slug": "iphones"
+    },
+    "shortDescription": "Le plus puissant des iPhones avec design en titane et puce A17 Pro.",
+    "description": "Forgé dans le titane de qualité aérospatiale, l'iPhone 15 Pro Max intègre la puce révolutionnaire A17 Pro, un bouton Action personnalisable et le système photo le plus puissant jamais vu sur iPhone.",
+    "salePriceXof": 980000,
+    "compareAtPriceXof": 1050000,
+    "primaryImageUrl": "/products/iphone.jpg",
+    "tags": ["Premium", "Titane", "Top Vente"],
+    "ratingAverage": 4.95,
+    "ratingCount": 84,
+    "stockStatus": "IN_STOCK",
+    "warrantyMonths": 12,
+    "highlights": [
+      "Boîtier en Titane ultra-résistant",
+      "Puce A17 Pro avec GPU 6 cœurs",
+      "Objectif principal 48 MP + Zoom optique 5x",
+      "Bouton Action personnalisable",
+      "Connecteur USB-C haut débit (USB 3)"
+    ],
+    "specifications": [
+      {
+        "group": "Caractéristiques Générales",
+        "items": [
+          { "label": "Écran", "value": "6.7\" Super Retina XDR OLED ProMotion" },
+          { "label": "Puce", "value": "A17 Pro" },
+          { "label": "Capacité", "value": "256 Go" }
+        ]
+      }
+    ],
+    "boxContents": ["iPhone 15 Pro Max", "Câble de charge USB-C (1 m)", "Documentation"],
+    "media": [
+      {
+        "id": "m-ip15-1",
+        "type": "image",
+        "url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800",
+        "isPrimary": true,
+        "sortOrder": 1
+      }
+    ],
+    "optionGroups": [],
+    "variants": [],
+    "addons": [],
+    "servicePlans": [],
+    "showroomAvailability": [
+      { "siteId": "site-medina", "siteName": "Showroom Médina", "stockStatus": "IN_STOCK" },
+      { "siteId": "site-sandaga", "siteName": "Showroom Sandaga", "stockStatus": "IN_STOCK" }
+    ],
+    "reviews": { "average": 4.95, "count": 84, "items": [] },
+    "questions": []
+  },
+  {
+    "id": "prod-samsung-s24-ultra",
+    "slug": "samsung-galaxy-s24-ultra-512gb",
+    "name": "Samsung Galaxy S24 Ultra 5G (12 Go RAM / 512 Go) - Noir Titane",
+    "brand": {
+      "id": "brand-samsung",
+      "name": "Samsung",
+      "slug": "samsung"
+    },
+    "category": {
+      "id": "cat-smartphones-samsung",
+      "name": "Smartphones Samsung",
+      "slug": "smartphones-samsung"
+    },
+    "shortDescription": "Le flagship ultime avec Galaxy AI, S Pen intégré et capteur 200 MP.",
+    "description": "Bienvenue dans l'ère de l'intelligence artificielle mobile avec Galaxy AI. Traduction en temps réel, entourer pour chercher, retouche photo intelligente et performances gaming démesurées.",
+    "salePriceXof": 890000,
+    "compareAtPriceXof": 960000,
+    "primaryImageUrl": "/products/samsung.jpg",
+    "tags": ["Galaxy AI", "S Pen", "Nouveauté"],
+    "ratingAverage": 4.8,
+    "ratingCount": 35,
+    "stockStatus": "IN_STOCK",
+    "warrantyMonths": 12,
+    "highlights": [
+      "Écran Dynamic AMOLED 2X 6.8\" Quad HD+ 120Hz",
+      "Snapdragon 8 Gen 3 for Galaxy",
+      "Appareil photo 200 MP + Zoom 100x",
+      "Stylus S Pen intégré au châssis",
+      "Cadre en titane et verre Corning Gorilla Armor"
+    ],
+    "specifications": [
+      {
+        "group": "Spécifications Techniques",
+        "items": [
+          { "label": "Processeur", "value": "Snapdragon 8 Gen 3" },
+          { "label": "RAM / Stockage", "value": "12 Go / 512 Go" },
+          { "label": "Batterie", "value": "5000 mAh" }
+        ]
+      }
+    ],
+    "boxContents": ["Galaxy S24 Ultra", "S Pen", "Câble USB-C vers USB-C", "Outil d'éjection SIM"],
+    "media": [
+      {
+        "id": "m-s24-1",
+        "type": "image",
+        "url": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=800",
+        "isPrimary": true,
+        "sortOrder": 1
+      }
+    ],
+    "optionGroups": [],
+    "variants": [],
+    "addons": [],
+    "servicePlans": [],
+    "showroomAvailability": [
+      { "siteId": "site-medina", "siteName": "Showroom Médina", "stockStatus": "IN_STOCK" }
+    ],
+    "reviews": { "average": 4.8, "count": 35, "items": [] },
+    "questions": []
+  }
+]

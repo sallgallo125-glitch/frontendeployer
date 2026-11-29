@@ -1,0 +1,346 @@
+/* Police des titres du prototype (Manrope) : un @import doit précéder toute règle. */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap");
+
+/* ============================================================================
+   Intégration du back-office LO+ dans le site : ce que le prototype obtenait
+   par <body> et par des <div onclick>, transposé en éléments accessibles.
+   ============================================================================ */
+
+/* Le back-office occupe toute la fenêtre, comme l'application du prototype. */
+.lmih {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lmih .app {
+  height: 100%;
+}
+
+.lmih .main {
+  min-height: 0;
+}
+
+.lmih a {
+  text-decoration: none;
+}
+
+.lmih-topbar-title {
+  font-family: "Manrope", "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* Éléments devenus des boutons : on garde l'apparence du prototype. */
+.lmih .lmih-kpi-btn {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+
+.lmih .lmih-kpi-btn:hover {
+  border-color: var(--accent);
+}
+
+.lmih .lmih-chk-btn {
+  width: 100%;
+  background: var(--surface);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lmih .lmih-chk-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.lmih .lmih-avatar-btn {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.lmih .lmih-linkbtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.lmih .lmih-linkbtn:hover {
+  text-decoration: underline;
+}
+
+.lmih tr.clickable:focus-visible,
+.lmih button:focus-visible,
+.lmih a:focus-visible,
+.lmih input:focus-visible,
+.lmih select:focus-visible,
+.lmih textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Attente et garde d'accès. */
+.lmih-gate {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  color: var(--text-2);
+}
+
+.lmih .lmih-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-2);
+}
+
+.lmih .spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 99px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  animation: lmih-spin 0.8s linear infinite;
+  display: inline-block;
+  flex: none;
+}
+
+@keyframes lmih-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Formulaires du back-office. */
+.lmih .field .lmih-err {
+  color: var(--critical);
+  font-size: 11.5px;
+}
+
+.lmih .field input[aria-invalid="true"],
+.lmih .field select[aria-invalid="true"],
+.lmih .field textarea[aria-invalid="true"] {
+  border-color: var(--critical);
+  background: var(--critical-soft);
+}
+
+/* Le site définit sa propre classe .kpi (barre rouge, <small> en bloc) :
+   on rétablit le rendu du prototype à l'intérieur du back-office. */
+.lmih .kpi::before {
+  content: none;
+}
+
+.lmih .kpi .kpi-value small {
+  display: inline;
+  margin: 0 0 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-3);
+}
+
+.lmih .kpi b {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  display: inline;
+}
+
+/* ============================================================================
+   Mode Sombre (Dark Mode) pour le Back-Office LO+
+   ============================================================================ */
+.lmih[data-theme="dark"],
+.lmih.dark {
+  color-scheme: dark;
+  --bg: #0c0e18;
+  --bg-gradient:
+    radial-gradient(900px 520px at 100% 100%, rgba(79, 91, 199, 0.2), transparent 65%),
+    radial-gradient(700px 420px at 0% 0%, rgba(26, 31, 56, 0.65) 0%, transparent 70%),
+    linear-gradient(155deg, #0e111d 0%, #121526 45%, #181d34 100%);
+  --surface: #141728;
+  --surface-alt: #1a1e34;
+  --surface-raised: #1f243e;
+  --border: #282e4e;
+  --border-soft: #1d223a;
+  --text: #f1f3fd;
+  --text-2: #a2a8c7;
+  --text-3: #6b7296;
+  --accent: #6366f1;
+  --accent-hover: #7b7ef5;
+  --accent-soft: rgba(99, 102, 241, 0.22);
+  --accent-contrast: #ffffff;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 8px 24px -6px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 14px 36px -10px rgba(0, 0, 0, 0.8);
+
+  --good: #22c55e;
+  --good-soft: rgba(34, 197, 94, 0.18);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.18);
+  --serious: #fb923c;
+  --serious-soft: rgba(251, 146, 60, 0.18);
+  --critical: #ef4444;
+  --critical-soft: rgba(239, 68, 68, 0.22);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.18);
+
+  --s1: #38bdf8;
+  --s2: #fb923c;
+  --s3: #34d399;
+  --s4: #fbbf24;
+  --s5: #f472b6;
+  --s6: #22c55e;
+  --s7: #818cf8;
+  --s8: #f87171;
+  --s9: #d97706;
+  --s10: #94a3b8;
+
+  --chart-surface: #141728;
+  --chart-ink: #f1f3fd;
+  --chart-ink-2: #a2a8c7;
+  --chart-muted: #6b7296;
+  --chart-grid: #282e4e;
+  --chart-axis: #3d456f;
+}
+
+/* ============================================================================
+   Bouton de bascule Thème Clair / Sombre (Haute visibilité)
+   ============================================================================ */
+.lmih .lmih-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(23, 26, 43, 0.08);
+}
+
+.lmih .lmih-theme-btn:hover {
+  background: var(--surface-raised);
+  border-color: var(--accent);
+  color: var(--text);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px -2px rgba(23, 26, 43, 0.15);
+}
+
+.lmih .lmih-theme-btn:active {
+  transform: translateY(0);
+}
+
+/* Rendu spécifique en Thème Clair */
+.lmih:not(.dark):not([data-theme="dark"]) .lmih-theme-btn {
+  background: #ffffff;
+  border: 1.5px solid #d5d8e7;
+  color: #171a2b;
+}
+
+.lmih:not(.dark):not([data-theme="dark"]) .lmih-theme-btn svg {
+  color: #4338ca;
+  stroke: #4338ca;
+}
+
+.lmih:not(.dark):not([data-theme="dark"]) .lmih-theme-btn:hover {
+  background: #f4f5fc;
+  border-color: #4338ca;
+}
+
+/* Rendu spécifique en Thème Sombre */
+.lmih.dark .lmih-theme-btn,
+.lmih[data-theme="dark"] .lmih-theme-btn {
+  background: #1c2138;
+  border: 1.5px solid #333b63;
+  color: #f1f3fd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.lmih.dark .lmih-theme-btn svg,
+.lmih[data-theme="dark"] .lmih-theme-btn svg {
+  color: #f59e0b;
+  stroke: #f59e0b;
+  filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.5));
+}
+
+.lmih.dark .lmih-theme-btn:hover,
+.lmih[data-theme="dark"] .lmih-theme-btn:hover {
+  background: #232a48;
+  border-color: #6366f1;
+}
+
+.lmih-theme-text {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 680px) {
+  .lmih .lmih-theme-text {
+    display: none;
+  }
+  .lmih .lmih-theme-btn {
+    padding: 6px;
+    width: 32px;
+    height: 32px;
+    justify-content: center;
+  }
+}
+
+/* Amélioration des éléments en mode sombre */
+.lmih.dark .btn,
+.lmih[data-theme="dark"] .btn {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.lmih.dark .btn:hover,
+.lmih[data-theme="dark"] .btn:hover {
+  background: var(--surface-alt);
+  border-color: var(--text-3);
+}
+
+.lmih.dark .btn-primary,
+.lmih[data-theme="dark"] .btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.lmih.dark .brand-mark,
+.lmih[data-theme="dark"] .brand-mark {
+  box-shadow: 0 4px 14px -3px rgba(99, 102, 241, 0.5);
+}
+
+.lmih.dark ::-webkit-scrollbar-thumb,
+.lmih[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--border);
+}

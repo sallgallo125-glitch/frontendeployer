@@ -1,0 +1,1044 @@
+/* ===== Repris de lo/prototype.css ===== */
+/* ============ V4 — FICHE PRODUIT ============ */
+.fp-lay {
+  display: grid;
+  grid-template-columns: minmax(290px, 500px) 1fr;
+  gap: 28px;
+  align-items: start;
+  width: 100%;
+  max-width: 100%
+}
+
+@media(max-width:900px) {
+  .fp-lay {
+    grid-template-columns: 1fr
+  }
+}
+
+.fp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 4px
+}
+
+.fp-img {
+  position: relative;
+  height: 430px;
+  border-radius: var(--r-lg);
+  background: #eef2fb;
+  display: grid;
+  place-items: center;
+  font-size: 120px;
+  border: 1px solid var(--bordure);
+  overflow: hidden;
+  box-shadow: var(--ombre)
+}
+
+.fp-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block
+}
+
+.fp-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+  z-index: 2
+}
+
+.fp-badges .badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: #fff;
+  box-shadow: var(--ombre-sm, 0 6px 18px rgba(0, 0, 0, .12))
+}
+
+.fp-badges .badge.promo {
+  background: var(--grad-rouge)
+}
+
+.fp-badges .badge.stock {
+  background: var(--grad-bleu)
+}
+
+.fp-vignettes {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap
+}
+
+.fp-vignettes span,
+.fp-vignettes button {
+  width: 70px;
+  height: 64px;
+  border-radius: var(--r);
+  background: #f4f7fd;
+  border: 1px solid var(--bordure);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  cursor: pointer;
+  transition: .2s;
+  overflow: hidden;
+  padding: 0
+}
+
+.fp-vignettes span img,
+.fp-vignettes button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block
+}
+
+.fp-vignettes span:hover,
+.fp-vignettes span.on,
+.fp-vignettes button:hover,
+.fp-vignettes button.on {
+  border-color: var(--bleu);
+  background: var(--bleu-pale)
+}
+
+.fp-info h1 {
+  font-family: var(--f-titre);
+  font-size: clamp(24px, 2.4vw, 41px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 6px 0 10px;
+  letter-spacing: -.03em
+}
+
+.fp-prix {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0 8px
+}
+
+.fp-prix .prix {
+  font-family: var(--f-titre);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--bleu)
+}
+
+.fp-stock {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f766e;
+  margin-bottom: 14px
+}
+
+.fp-plus {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 18px
+}
+
+.fp-plus li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 13.5px;
+  color: #37415c
+}
+
+.fp-plus li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  color: var(--rouge);
+  font-weight: 800
+}
+
+.fp-achat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px
+}
+
+.fp-rassure {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap
+}
+
+.fp-rassure span {
+  background: var(--bleu-pale);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--bleu)
+}
+
+.fp-bas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 34px
+}
+
+.fp-bloc {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  box-shadow: var(--ombre)
+}
+
+.fp-bloc h3 {
+  font-family: var(--f-titre);
+  font-size: 16px;
+  font-weight: 750;
+  margin-bottom: 11px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid var(--rouge-pale)
+}
+
+.fp-bloc p {
+  font-size: 13.5px;
+  color: #37415c;
+  line-height: 1.65
+}
+
+.fp-specs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px
+}
+
+.fp-specs td {
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--bordure);
+  vertical-align: top
+}
+
+.fp-specs td:first-child {
+  color: var(--gris);
+  width: 44%
+}
+
+.fp-specs td:last-child {
+  font-weight: 650
+}
+
+.fp-avis-item {
+  border-bottom: 1px dashed var(--bordure);
+  padding: 9px 0
+}
+
+.fp-avis-item:last-child {
+  border-bottom: none
+}
+
+.fp-avis-item b {
+  font-size: 13px
+}
+
+.fp-avis-item .etoiles {
+  font-size: 12px;
+  color: #F5A623
+}
+
+.fp-avis-item p {
+  font-size: 12.5px;
+  color: var(--gris);
+  margin-top: 3px
+}
+
+/* ============ V5 — FICHE PRODUIT ENRICHIE ============ */
+.fp-var {
+  display: grid;
+  gap: 12px;
+  margin: 2px 0 16px
+}
+
+.fp-var-grp>span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 750;
+  color: var(--gris);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 6px
+}
+
+.fp-opts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap
+}
+
+.fp-opt {
+  background: #fff;
+  border: 1.5px solid var(--bordure);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: .18s;
+  color: #37415c;
+  font-family: inherit
+}
+
+.fp-opt:hover {
+  border-color: var(--bleu)
+}
+
+.fp-opt.on {
+  border-color: var(--bleu);
+  background: var(--bleu-pale);
+  color: var(--bleu)
+}
+
+.fp-opt small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--gris);
+  font-weight: 600
+}
+
+.fp-opt.epuise {
+  opacity: .42;
+  cursor: not-allowed;
+  text-decoration: line-through
+}
+
+.fp-livr {
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  background: #fbfcfe;
+  margin-bottom: 14px
+}
+
+.fp-livr h4 {
+  font-size: 13px;
+  font-weight: 750;
+  margin-bottom: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px
+}
+
+.fp-livr h4 a {
+  font-size: 11.5px;
+  color: var(--bleu)
+}
+
+.fp-livr-opt {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12.5px
+}
+
+.fp-livr-opt:hover {
+  background: #fff;
+  border-color: var(--bordure)
+}
+
+.fp-livr-opt.on {
+  background: #fff;
+  border-color: var(--bleu);
+  box-shadow: 0 1px 4px rgba(27, 58, 140, .1)
+}
+
+.fp-livr-opt b {
+  display: block;
+  font-size: 13px
+}
+
+.fp-livr-opt em {
+  font-style: normal;
+  color: var(--gris);
+  font-size: 11.5px
+}
+
+.fp-livr-opt .lp {
+  margin-left: auto;
+  font-weight: 750;
+  color: var(--bleu);
+  white-space: nowrap
+}
+
+.fp-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-top: 1px dashed var(--bordure);
+  margin-top: 10px;
+  padding-top: 9px;
+  font-size: 12.5px;
+  color: var(--gris)
+}
+
+.fp-total b {
+  font-family: var(--f-titre);
+  font-size: 19px;
+  color: var(--bleu)
+}
+
+.fp-grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 22px
+}
+
+.fp-tech {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px
+}
+
+.fp-tech-grp h4 {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--bleu);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 6px
+}
+
+.fp-boite {
+  display: grid;
+  gap: 6px;
+  font-size: 13px
+}
+
+.fp-boite li {
+  list-style: none;
+  padding-left: 20px;
+  position: relative;
+  color: #37415c
+}
+
+.fp-boite li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  color: var(--rouge);
+  font-weight: 800
+}
+
+.fp-alerte {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px
+}
+
+.fp-alerte input {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px
+}
+
+.fp-video-cadre {
+  aspect-ratio: 16/9;
+  border-radius: var(--r-lg);
+  background: linear-gradient(140deg, #132a63, #1B3A8C);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 12.5px
+}
+
+.fp-video-cadre i {
+  font-style: normal;
+  font-size: 40px;
+  display: block;
+  margin-bottom: 8px
+}
+
+.fp-addons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 12px
+}
+
+.fp-bloc-gal {
+  margin-top: 16px
+}
+
+.fp-lm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 12px
+}
+
+.fp-lm-c {
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r);
+  padding: 13px;
+  cursor: pointer;
+  background: #fff;
+  position: relative;
+  text-align: left;
+  font-family: inherit;
+  transition: .18s
+}
+
+.fp-lm-c:hover {
+  border-color: var(--bleu)
+}
+
+.fp-lm-c.on {
+  border-color: var(--bleu);
+  background: var(--bleu-pale)
+}
+
+.fp-lm-c>b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--bleu)
+}
+
+.fp-lm-c .lmp {
+  font-family: var(--f-titre);
+  font-size: 17px;
+  font-weight: 800;
+  display: block;
+  margin: 4px 0 7px
+}
+
+.fp-lm-c .lmp small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gris)
+}
+
+.fp-lm-c ul {
+  display: grid;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #37415c;
+  list-style: none
+}
+
+.fp-lm-c li {
+  padding-left: 15px;
+  position: relative
+}
+
+.fp-lm-c li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  color: var(--rouge);
+  font-weight: 800
+}
+
+.fp-lm-c .lmbadge {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  background: var(--rouge);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 750;
+  padding: 3px 8px;
+  border-radius: 10px
+}
+
+.fp-lo-pts {
+  background: linear-gradient(135deg, #fff9e6, #fdf0c6);
+  border: 1px solid #f7c948;
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  color: #5c4708;
+  margin-bottom: 10px
+}
+
+.fp-lo-pts b {
+  font-family: var(--f-titre);
+  font-size: 19px;
+  color: #8a6a06;
+  display: block
+}
+
+.fp-lo-av {
+  display: grid;
+  gap: 5px;
+  font-size: 12.5px;
+  list-style: none;
+  margin-bottom: 11px
+}
+
+.fp-lo-av li {
+  padding-left: 19px;
+  position: relative;
+  color: #37415c
+}
+
+.fp-lo-av li::before {
+  content: '\2b50';
+  position: absolute;
+  left: 0;
+  font-size: 10px
+}
+
+.fp-bloc-gal .fp-addons {
+  grid-template-columns: 1fr;
+  gap: 9px
+}
+
+.fp-bloc-gal .fp-addon {
+  padding: 10px 32px 10px 11px
+}
+
+.fp-bloc-gal .fp-addon em {
+  margin-top: 3px
+}
+
+.fp-addon {
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r);
+  padding: 12px 34px 12px 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: .18s;
+  position: relative;
+  text-align: left;
+  font-family: inherit
+}
+
+.fp-addon:hover {
+  border-color: var(--bleu)
+}
+
+.fp-addon.on {
+  border-color: var(--bleu);
+  background: var(--bleu-pale)
+}
+
+.fp-addon b {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px
+}
+
+.fp-addon .ap {
+  font-weight: 750;
+  color: var(--bleu);
+  font-size: 13.5px
+}
+
+.fp-addon em {
+  font-style: normal;
+  display: block;
+  font-size: 11.5px;
+  color: var(--gris);
+  margin-top: 4px
+}
+
+.fp-qa {
+  display: grid;
+  gap: 9px
+}
+
+.fp-qa details {
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff
+}
+
+.fp-qa summary {
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer
+}
+
+.fp-qa p {
+  font-size: 12.5px;
+  color: var(--gris);
+  margin-top: 7px
+}
+
+.fp-showrooms {
+  display: grid;
+  gap: 8px;
+  font-size: 12.5px
+}
+
+.fp-showrooms>div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px dashed var(--bordure);
+  padding-bottom: 6px
+}
+
+.fp-showrooms>div:last-child {
+  border-bottom: none
+}
+
+.fp-showrooms .dispo {
+  color: #0f766e;
+  font-weight: 750;
+  white-space: nowrap
+}
+
+.page:has(.fp-lay)>section>.container {
+  padding-left: var(--espace-page);
+  padding-right: var(--espace-page)
+}
+
+/* ============================================================================
+   FICHE PRODUIT (/products/$slug) — galerie, achat, options, specs, barre sticky.
+   ============================================================================ */
+
+/* ===== Repris de lo/responsive-fixes.css ===== */
+@media (max-width: 768px) {
+
+  .fp-img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fp-img {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fp-info h1 {
+    font-size: 1.5rem;
+  }
+
+  .fp-prix .prix {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .fp-info h1 {
+    font-size: 1.25rem;
+  }
+
+  .fp-prix .prix {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .fp-garanties {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .fp-garanties > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: var(--r-sm);
+  }
+
+  .fp-conseil-btn {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .fp-conseil-btn .btn {
+    flex: 1;
+    min-width: 120px;
+    justify-content: center;
+  }
+
+  .fp-outils {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .fp-outils button,
+  .fp-outils a {
+    flex: 1 1 calc(50% - 4px);
+    font-size: 12px;
+    padding: 8px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .fp-specs {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fp-specs table {
+    width: 100%;
+    min-width: 280px;
+  }
+
+  .fp-specs td {
+    padding: 8px 10px;
+    font-size: 12.5px;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .fp-garanties {
+    grid-template-columns: 1fr;
+  }
+
+  .fp-achat {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fp-achat .qte {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .fp-achat .btn {
+    width: 100%;
+  }
+
+  .fp-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .fp-opt {
+    flex: 1 1 calc(50% - 4px);
+    text-align: center;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+}
+
+/* ===== Repris de styles.css ===== */
+.page:has(.fp-lay) > section > .container {
+  padding-left: var(--espace-page);
+  padding-right: var(--espace-page);
+}
+
+.fp-livr-opt {
+  width: 100%;
+  font-family: inherit;
+  text-align: left;
+}
+
+.fp-outils a {
+  flex: 1;
+  min-width: 110px;
+  background: var(--gris-clair);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #39425d;
+  text-align: center;
+}
+
+/* Fiche produit : référence, résumé et sélecteur de configuration au-dessus du prix. */
+.fp-surtitre {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.fp-ref {
+  padding-left: 10px;
+  border-left: 1px solid var(--bordure);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gris);
+}
+
+.fp-accroche {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #37415c;
+}
+
+.fp-voir-plus {
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--bleu);
+}
+
+/* Les boutons ont text-decoration:none !important, et 44px de haut minimum sur mobile :
+   le soulignement est une bordure posée sur le texte, pas sur le bouton. */
+.fp-voir-plus span {
+  border-bottom: 1px solid currentColor;
+}
+
+.fp-voir-plus:hover {
+  color: var(--rouge);
+}
+
+/* Option disponible seulement en changeant un autre choix : cliquable, mais signalée. */
+.fp-opt.autre-config {
+  border-style: dashed;
+  color: var(--gris);
+}
+
+.fp-opt.autre-config:hover {
+  border-style: solid;
+  color: #37415c;
+}
+
+.fp-stock.limite {
+  color: #b45309;
+}
+
+.fp-stock.rupture {
+  color: var(--rouge-fonce);
+}
+
+/* .fp-info est une colonne flex : les marges ne fusionnent pas. */
+.fp-var + .fp-prix {
+  margin-top: 0;
+}
+
+.fp-rassure + .fp-plus {
+  margin-top: 22px;
+}
+
+/* ============================================================================
+   PRIORITÉ 3 : FICHE PRODUIT STICKY BAR & ACCORDÉONS FOOTER
+   ============================================================================ */
+
+/* ── 1. BARRE D'ACHAT COLLANTE MOBILE (STICKY BUY BAR) ── */
+.fp-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .fp-sticky-bar {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 999 !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(10px) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12) !important;
+    padding: 8px 14px !important;
+    padding-bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .fp-sticky-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .fp-sticky-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f4f5f7;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .fp-sticky-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fp-sticky-details {
+    min-width: 0;
+  }
+
+  .fp-sticky-titre {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1a2e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+
+  .fp-sticky-prix {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--rouge, #e52e2e);
+    margin-top: 2px;
+  }
+
+  .fp-sticky-btn {
+    flex-shrink: 0 !important;
+    padding: 10px 18px !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(229, 46, 46, 0.3) !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+/* « Demander un devis » sous les boutons d'achat (ancienne carte « Alertes et devis » retirée). */
+.fp-info a.fp-devis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 12px 0 14px;
+  color: var(--bleu)
+}
+
+.fp-info a.fp-devis:hover {
+  color: #fff
+}

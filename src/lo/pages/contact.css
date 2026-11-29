@@ -1,0 +1,23 @@
+/* ============================================================================
+   CONTACT (/contact)
+   ============================================================================ */
+
+/* ===== Repris de lo/devb-pages.css ===== */
+/* ---------- Contact ---------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.contact-infos {
+  display: grid;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}

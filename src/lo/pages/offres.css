@@ -1,0 +1,49 @@
+/* ===== Repris de lo/prototype.css ===== */
+/* ============ V4 — OFFRES / VENTES FLASH ============ */
+.flash-bar {
+  background: var(--grad-rouge);
+  color: #fff;
+  border-radius: var(--r);
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 26px
+}
+
+.flash-bar b {
+  font-family: var(--f-titre);
+  font-size: 19px
+}
+
+.chrono {
+  display: flex;
+  gap: 8px
+}
+
+.chrono div {
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 9px;
+  padding: 7px 11px;
+  text-align: center;
+  min-width: 52px
+}
+
+.chrono div b {
+  display: block;
+  font-size: 19px;
+  font-family: var(--f-titre)
+}
+
+.chrono div small {
+  font-size: 9.5px;
+  letter-spacing: .7px;
+  opacity: .86
+}
+
+/* ============================================================================
+   OFFRES / VENTES FLASH (/offres)
+   ============================================================================ */

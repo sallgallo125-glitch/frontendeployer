@@ -1,0 +1,2622 @@
+/* ===== Repris de lo/prototype.css ===== */
+#accueil .cats,
+#accueil .temoins {
+  gap: 22px
+}
+
+/* ============ OPTION A — BANDEAU PROMOTIONS HORIZONTAL (DESIGN VIBRANT & ÉCLATANT) ============ */
+.promos-bandeau-section {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--bordure);
+}
+
+.promos-bandeau-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 10px 0;
+  width: 100%;
+}
+
+.promos-bandeau-grid .promo-banner-card {
+  flex: 0 0 auto;
+  width: calc(20% - 12px);
+  aspect-ratio: 1.32 / 1;
+  height: auto;
+}
+
+.promos-bandeau-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.promos-bandeau-scroll-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  color: #1a1a1a;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.scroll-btn::before {
+  content: '';
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  z-index: -1;
+}
+
+.scroll-btn:hover {
+  background: #e0e0e0;
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2), 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.scroll-left {
+  left: -20px;
+}
+
+.scroll-right {
+  right: -20px;
+}
+
+@media (max-width: 1100px) {
+  .promos-bandeau-grid {
+    display: flex;
+    gap: 14px;
+  }
+
+  .promos-bandeau-grid .promo-banner-card {
+    width: calc(25% - 10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .promos-bandeau-grid {
+    gap: 12px;
+    padding: 10px 16px; /* Plus d'espace pour les boutons */
+  }
+
+  .promos-bandeau-grid .promo-banner-card {
+    width: calc(50% - 6px); /* 2 cartes visibles */
+    aspect-ratio: 1.2 / 1;
+  }
+
+  .scroll-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  .scroll-left {
+    left: -8px;
+  }
+
+  .scroll-right {
+    right: -8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .promos-bandeau-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .scroll-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  .scroll-left {
+    left: -15px;
+  }
+
+  .scroll-right {
+    right: -15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .promos-bandeau-grid .promo-banner-card {
+    width: calc(100% - 8px); /* 1 carte visible */
+    aspect-ratio: 1.5 / 1;
+  }
+
+  .scroll-btn {
+    display: none; /* Masquer les boutons sur très petits écrans */
+  }
+
+  /* Améliorations pour le swipe sur mobile */
+  .promos-bandeau-grid {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .promos-bandeau-grid .promo-banner-card {
+    scroll-snap-align: start;
+  }
+
+  /* Réduire le contenu pour mobile */
+  .promo-banner-card .ptag {
+    font-size: 8px;
+    padding: 2px 8px;
+  }
+
+  .promo-banner-card .pem {
+    font-size: 32px;
+  }
+
+  .promo-banner-card b {
+    font-size: 13px;
+  }
+
+  .promo-banner-card small {
+    font-size: 10px;
+  }
+
+}
+
+.promo-banner-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: 3px 18px 20px;
+  border-radius: var(--r-lg);
+  min-height: auto;
+  text-decoration: none;
+  color: #fff !important;
+  box-shadow: var(--ombre-md);
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-banner-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.promo-banner-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ombre-lg);
+}
+
+.promo-banner-card:hover::before {
+  opacity: 1;
+}
+
+.promo-banner-card .ptag {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 2px 10px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  backdrop-filter: blur(8px);
+  color: #fff;
+}
+
+.promo-banner-card .pem {
+  font-size: 38px;
+  line-height: 1;
+  margin: 6px 0;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.promo-banner-card:hover .pem {
+  transform: scale(1.15);
+}
+
+.promo-banner-card b {
+  font-size: 14.5px;
+  font-weight: 750;
+  line-height: 1.3;
+  color: #fff;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.promo-banner-card small {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.4;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.pub-s2 {
+  background: linear-gradient(160deg, #D14356, #E4707F)
+}
+
+.pub-s4 {
+  background: linear-gradient(160deg, #7c3aed, #a78bfa)
+}
+
+.pub-s5 {
+  background: linear-gradient(160deg, #b45309, #f59e0b)
+}
+
+.pub-s6 {
+  background: linear-gradient(160deg, #0369a1, #38bdf8)
+}
+
+/* ============ SECTION UNIFIÉE : PARTENAIRES OFFICIELS & CERTIFICATIONS ============ */
+.trust-unified-card {
+  background: #ffffff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-md);
+  padding: 20px 22px;
+  box-shadow: var(--ombre-sm);
+  box-sizing: border-box;
+}
+
+.trust-tabs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.trust-tabs-nav {
+  display: inline-flex;
+  gap: 5px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 11px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.trust-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gris-fonce);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.trust-tab-btn:hover {
+  color: var(--bleu);
+}
+
+.trust-tab-btn.on {
+  background: #ffffff;
+  color: var(--bleu);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.trust-tab-btn .tab-icon {
+  font-size: 15px;
+}
+
+.trust-tab-btn .tab-badge {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--bleu);
+  padding: 2px 7px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.trust-tab-btn.on .tab-badge {
+  background: var(--bleu-pale);
+  color: var(--bleu);
+}
+
+.trust-tab-hint {
+  font-size: 12.5px;
+  color: var(--gris);
+  font-weight: 500;
+}
+
+/* Grille pleine largeur des 11 partenaires - Taille équilibrée */
+.a5-grille-partenaires-full {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+@media(max-width: 1100px) {
+  .a5-grille-partenaires-full {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .a5.a5-partenaire-full {
+    height: 100px;
+    min-height: 100px;
+  }
+
+  .a5-partenaire-full .a5-logo-img {
+    max-height: 34px;
+  }
+}
+
+@media(max-width: 768px) {
+  .a5-grille-partenaires-full {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .a5.a5-partenaire-full {
+    height: 95px;
+    padding: 8px 6px 6px;
+  }
+
+  .a5-partenaire-full .a5-logo-img {
+    max-height: 32px;
+  }
+
+  .a5-label {
+    font-size: 8px;
+  }
+
+  /* Améliorations pour l'accessibilité sur mobile */
+  .a5.a5-partenaire-full {
+    min-height: 48px;
+  }
+
+  .a5-partenaire-full .a5-logo-wrap {
+    padding: 0 4px;
+  }
+}
+
+@media(max-width: 480px) {
+  .a5-grille-partenaires-full {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .a5.a5-partenaire-full {
+    height: 90px;
+    padding: 8px 4px 6px;
+  }
+
+  .a5-partenaire-full .a5-logo-img {
+    max-height: 30px; /* Logo plus petit */
+  }
+
+  .a5-label {
+    font-size: 7.5px; /* Texte plus petit */
+  }
+
+  /* Améliorations pour très petits écrans */
+  .a5.a5-partenaire-full {
+    min-height: 85px;
+  }
+
+  .a5-partenaire-full .a5-logo-wrap {
+    padding: 0 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .a5-grille-partenaires-full {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .a5.a5-partenaire-full {
+    height: 80px;
+    min-height: 80px;
+    padding: 10px 8px 8px;
+  }
+
+  .a5-partenaire-full .a5-logo-img {
+    max-height: 35px;
+  }
+
+  .a5-label {
+    font-size: 8px;
+  }
+}
+
+.a5.a5-partenaire-full {
+  aspect-ratio: auto;
+  height: 104px;
+  min-height: 104px;
+  background: #ffffff;
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 5px 8px;
+  text-decoration: none;
+  transition: all 0.22s ease;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.a5.a5-partenaire-full::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--grad-bleu);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.a5.a5-partenaire-full:hover {
+  transform: translateY(-3px);
+  border-color: var(--bleu);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.a5.a5-partenaire-full:hover::before {
+  opacity: 1;
+}
+
+.a5-partenaire-full .a5-logo-wrap {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+}
+
+.a5-partenaire-full .a5-logo-img {
+  max-width: 82%;
+  max-height: 36px;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.a5.a5-partenaire-full:hover .a5-logo-img {
+  transform: scale(1.15);
+}
+
+.a5-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.18px;
+  text-transform: uppercase;
+  padding: 0;
+  text-align: center;
+  line-height: 1.15;
+  width: 100%;
+  display: block;
+  background: transparent !important;
+  border: none !important;
+}
+
+.a5-label.amplify {
+  background: transparent !important;
+  color: #BE123C;
+  border: none !important;
+}
+
+.a5-label.gold {
+  background: transparent !important;
+  color: #B45309;
+  border: none !important;
+}
+
+.a5-label.agree {
+  background: transparent !important;
+  color: #0F766E;
+  border: none !important;
+}
+
+.a5-label.authorised {
+  background: transparent !important;
+  color: #475569;
+  border: none !important;
+}
+
+.a5-label.national {
+  background: transparent !important;
+  color: #0369A1;
+  border: none !important;
+}
+
+/* Grille pleine largeur des 8 certificats - Taille équilibrée */
+.a5-grille-cert-full {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+@media(max-width: 900px) {
+  .a5-grille-cert-full {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .cert-card-full {
+    min-height: 85px;
+  }
+
+  .cert-img-container {
+    height: 48px;
+  }
+}
+
+@media(max-width: 480px) {
+  .a5-grille-cert-full {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+.cert-card-footer b {
+    font-size: 11px;
+  }
+
+  .cert-card-footer span {
+    font-size: 9.5px;
+  }
+
+  /* Améliorations pour l'accessibilité */
+  .cert-card-full {
+    min-height: 70px;
+  }
+
+  .cert-img-container {
+    height: 50px;
+    padding: 6px;
+  }
+
+  .cert-card-footer {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cert-card-full {
+    min-height: 65px;
+  }
+
+  .cert-img-container {
+    height: 45px;
+    padding: 4px;
+  }
+
+  .cert-card-footer b {
+    font-size: 10px;
+  }
+
+  .cert-card-footer span {
+    font-size: 9px;
+  }
+}
+
+.cert-card-full {
+  background: #ffffff;
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.24s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  font-family: inherit;
+}
+
+.cert-card-full:hover {
+  transform: translateY(-4px);
+  border-color: var(--bleu);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+}
+
+.cert-img-container {
+  width: 100%;
+  height: 80px;
+  position: relative;
+  overflow: hidden;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.cert-card-footer {
+  padding: 9px 12px;
+  border-top: 1px solid var(--bordure);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  background: #ffffff;
+}
+
+.cert-card-footer b {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bleu);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-card-footer span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #059669;
+}
+
+@media(max-width:768px) {
+  /* Améliorations pour mobile */
+  .showroom-player {
+    aspect-ratio: 16/9;
+  }
+
+  .showroom-txt {
+    padding: 16px;
+  }
+
+  .showroom-txt h3 {
+    font-size: 17px;
+  }
+
+  .showroom-txt p {
+    font-size: 12px;
+  }
+
+  .showroom-lieu {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .showroom-txt {
+    padding: 14px;
+  }
+
+  .showroom-txt h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .showroom-txt p {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .showroom-badge {
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+
+  .showroom-player {
+    aspect-ratio: 16/9;
+    min-height: 200px;
+  }
+}
+
+.showroom-txt {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%
+}
+
+.showroom-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--rouge-pale);
+  color: var(--rouge-fonce);
+  border-radius: 18px;
+  padding: 3px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.showroom-txt h3 {
+  font-family: var(--f-titre);
+  font-size: 20px;
+  color: var(--bleu);
+  font-weight: 700;
+  line-height: 1.22;
+  margin-bottom: 8px
+}
+
+.showroom-txt p {
+  font-size: 13px;
+  color: #3a4152;
+  line-height: 1.5;
+  margin-bottom: 12px
+}
+
+.showroom-lieu {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--gris);
+  font-weight: 600;
+  margin-bottom: 14px
+}
+
+.showroom-video {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 0;
+  padding: 0;
+  text-align: center;
+  color: #fff;
+  position: relative
+}
+
+.showroom-video::before {
+  display: none
+}
+
+.showroom-player {
+  width: 100%;
+  aspect-ratio: 18/9;
+  position: relative;
+  background: #000;
+  overflow: hidden
+}
+
+.showroom-player iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  position: absolute;
+  top: 0;
+  left: 0
+}
+
+.showroom-video .legende-v {
+  display: none
+}
+
+/* ============ V4 — BANNIÈRE PROMO PARTENAIRE (Kaspersky) ============ */
+.promo-bandeau {
+  background: var(--grad-bleu);
+  color: #fff;
+  border-radius: var(--r-lg);
+  padding: 26px 30px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--ombre-md)
+}
+
+.promo-bandeau::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: 35%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(209, 67, 86, .3), transparent 70%)
+}
+
+.promo-bandeau .btn {
+  position: relative;
+  z-index: 2
+}
+
+.promo-bandeau.bd-rouge {
+  background: var(--grad-rouge)
+}
+
+.promo-bandeau.bd-rouge::before {
+  background: radial-gradient(circle, rgba(27, 58, 140, .34), transparent 70%)
+}
+
+.promo-bandeau.bd-vert {
+  background: linear-gradient(120deg, #0f766e, #14b8a6)
+}
+
+.promo-bandeau.bd-vert::before {
+  background: radial-gradient(circle, rgba(255, 255, 255, .26), transparent 70%)
+}
+
+.promo-bandeau.bd-violet {
+  background: linear-gradient(120deg, #5b21b6, #8b5cf6)
+}
+
+.promo-bandeau.bd-violet::before {
+  background: radial-gradient(circle, rgba(255, 216, 107, .26), transparent 70%)
+}
+
+.duo-pub {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px
+}
+
+@media(max-width:768px) {
+  .duo-pub {
+    grid-template-columns: 1fr
+  }
+
+  /* Améliorations pour mobile */
+  .promo-bandeau {
+    padding: 20px 24px;
+    gap: 16px;
+  }
+
+.promo-bandeau .btn {
+    font-size: 12px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .promo-bandeau {
+    padding: 16px 20px;
+    gap: 12px;
+  }
+
+.promo-bandeau .btn {
+    font-size: 11px;
+    padding: 6px 12px;
+    min-height: 40px;
+  }
+}
+
+/* Optimisation des boutons sur mobile pour les cartes Canon et Wave */
+@media (max-width: 768px) {
+  .promo-bandeau .btn {
+    max-width: 120px;
+    font-size: 10px !important;
+    padding: 5px 10px !important;
+    white-space: nowrap;
+  }
+
+  /* Optimisation de l'image de fond sur mobile - même ratio que la carte Wave */
+  .promo-bandeau.bd-violet {
+    background-position: center center !important;
+    aspect-ratio: 2500/460 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .promo-bandeau .btn {
+    max-width: 100px;
+    font-size: 9px !important;
+    padding: 4px 8px !important;
+    white-space: nowrap;
+  }
+}
+
+.promo-bandeau.pub-mini {
+  padding: 18px 20px 18px 20px;
+  gap: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease
+}
+
+.promo-bandeau.pub-mini:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15)
+}
+
+.etiq-pub {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 3;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  color: #fff
+}
+
+.pub-note {
+  margin-top: 9px;
+  font-size: 11px;
+  color: var(--gris);
+  text-align: center
+}
+
+.pub-note a {
+  color: var(--bleu);
+  font-weight: 650
+}
+
+.carte-lo.mini {
+  flex-shrink: 0;}
+
+.carte-lo.mini .ct {
+  margin-bottom: 17px;
+  color: #fff
+}
+
+.carte-lo.mini .ct b {
+  font-size: 17px;
+  color: #fff
+}
+
+.carte-lo.mini .num {
+  font-size: 13px;
+  letter-spacing: 1.8px;
+  margin-bottom: 9px;
+  color: rgba(255, 255, 255, .9)
+}
+
+.carte-lo.mini .cb {
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, .72)
+}
+
+.carte-lo.mini .cb b {
+  font-size: 12px;
+  color: #fff
+}
+
+.cadeau-vis {
+  border: 1px solid rgba(255, 255, 255, .28);
+  text-align: center;}
+
+.cadeau-vis span {
+  font-family: var(--f-titre);
+  letter-spacing: 1px
+}
+
+@media(max-width:620px) {
+  .carte-lo.mini,
+  .cadeau-vis {
+    width: 90px;
+    height: 80px
+  }
+
+  .fid-txt:empty + .fid-visuel {
+    margin-left: auto;
+    margin-right: 0
+  }
+}
+
+@media (max-width: 480px) {
+  .carte-lo.mini,
+  .cadeau-vis {
+    width: 80px;
+    height: 70px;
+  }
+
+  .cadeau-vis {
+    padding: 10px 6px;
+  }
+
+}
+
+@media (max-width: 360px) {
+  .carte-lo.mini,
+  .cadeau-vis {
+    width: 70px;
+    height: 60px;
+  }
+
+  .cadeau-vis {
+    font-size: 24px;
+  }
+}
+
+@media(max-width:768px) {
+  .dp-fid {
+    padding: 16px 14px;
+  }
+
+  .dp-fid::after {
+    width: 180px;
+    height: 180px;
+    right: -50px;
+    bottom: -80px;
+  }
+
+  .fid-corps {
+    gap: 12px;
+  }
+
+  .carte-lo.mini {
+    transform: rotate(-5deg) scale(0.9);
+  }
+
+  .carte-lo.mini.incline {
+    transform: rotate(-5deg) scale(0.9);
+  }
+
+  .dp-fid:hover .carte-lo.mini.incline {
+    transform: rotate(-2deg) scale(0.9) translateY(-2px)
+  }
+
+  .fid-pastille {
+    bottom: -4px;
+    right: 4px;
+    width: 32px;
+    height: 32px;
+    font-size: 8px;
+  }
+
+  .fid-pastille small {
+    font-size: 6px;
+  }
+
+  .cadeau-vis {
+    font-size: 20px;
+  }
+
+  .cadeau-vis span {
+    font-size: 11px;
+  }
+
+  .cadeau-vis small {
+    font-size: 8px;
+  }
+}
+
+@media(max-width:480px) {
+  .dp-fid {
+    padding: 14px 12px;
+  }
+
+  .dp-fid::after {
+    width: 150px;
+    height: 150px;
+    right: -40px;
+    bottom: -60px;
+  }
+
+  .fid-corps {
+    gap: 10px;
+  }
+
+  .carte-lo.mini {
+    transform: rotate(-3deg) scale(0.85);
+  }
+
+  .carte-lo.mini.incline {
+    transform: rotate(-3deg) scale(0.85);
+  }
+
+  .dp-fid:hover .carte-lo.mini.incline {
+    transform: rotate(-1deg) scale(0.85) translateY(-1px)
+  }
+
+  .fid-pastille {
+    width: 28px;
+    height: 28px;
+    font-size: 7px;
+  }
+
+  .fid-pastille small {
+    font-size: 5.5px;
+  }
+
+  .cadeau-vis {
+    font-size: 18px;
+  }
+
+  .cadeau-vis span {
+    font-size: 10px;
+  }
+
+  .cadeau-vis small {
+    font-size: 7.5px;
+  }
+}
+
+/* ---- Bloc fidélité Lo+ : design premium distinct ---- */
+.dp-fid {
+  background: radial-gradient(120% 130% at 100% 0, #24479e 0%, #12275f 45%, #0a1736 100%);}
+
+.dp-fid::after {
+  bottom: -110px;
+  pointer-events: none
+}
+
+.fid-corps {
+  grid-template-columns: 1fr 172px;}
+
+@media(max-width:1080px) {
+  .fid-corps {
+    grid-template-columns: 1fr
+  }
+}
+
+.fid-visuel {
+  display: flex;
+  justify-content: center
+}
+
+.carte-lo.mini.incline {
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .42);
+  border-color: rgba(247, 201, 72, .4);}
+
+.fid-pastille {
+  place-content: center;
+  text-align: center;
+  font-family: var(--f-titre);}
+
+.fid-pastille small {
+  display: block;
+  font-family: var(--f-corps);
+  opacity: .9
+}
+
+/* ============ V4 — SUIVI DE COMMANDE (bloc bas de page) ============ */
+.suivi-bas {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+  padding: 26px;
+  box-shadow: var(--ombre)
+}
+
+.suivi-bas h3 {
+  font-family: var(--f-titre);
+  font-size: 20px;
+  color: var(--bleu);
+  font-weight: 700;
+  margin-bottom: 6px
+}
+
+.suivi-form {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 16px 0
+}
+
+.suivi-form input {
+  flex: 1;
+  min-width: 190px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r-sm);
+  font-size: 13.5px;
+  font-family: inherit
+}
+
+.suivi-form input:focus {
+  outline: none;
+  border-color: var(--bleu);
+  box-shadow: 0 0 0 3px rgba(46, 86, 192, .13)
+}
+
+.suivi-etapes {
+  display: grid;
+  gap: 0;
+  margin-top: 6px
+}
+
+.suivi-et {
+  display: flex;
+  gap: 13px;
+  padding-bottom: 16px;
+  position: relative
+}
+
+.suivi-et:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 28px;
+  bottom: 0;
+  width: 2px;
+  background: var(--bordure)
+}
+
+.suivi-et.fait:not(:last-child)::before {
+  background: var(--vert)
+}
+
+.suivi-et .rd {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gris-clair);
+  border: 2px solid var(--bordure);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  z-index: 2;
+  color: var(--gris)
+}
+
+.suivi-et.fait .rd {
+  background: var(--vert);
+  border-color: var(--vert);
+  color: #fff
+}
+
+.suivi-et.actif .rd {
+  background: var(--rouge);
+  border-color: var(--rouge);
+  color: #fff
+}
+
+.suivi-et b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--bleu);
+  font-weight: 700
+}
+
+.suivi-et small {
+  font-size: 11.8px;
+  color: var(--gris)
+}
+
+.carte-lo .ct b {
+  font-family: var(--f-titre);}
+
+/* ============ 10. GRILLE 7 CATÉGORIES ============ */
+
+@media (max-width: 768px) {
+
+.cat-carte {
+    min-height: 120px;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .cats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .cat-carte {
+    min-height: 100px;
+  }
+
+  .cat-carte b {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cat-carte {
+    min-height: 140px;
+  }
+
+  .cat-carte b {
+    font-size: 14px;
+  }
+}
+
+.cat-carte {
+  background: #fff;
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r-lg);
+  padding: 30px 24px;
+  text-align: center;
+  transition: .28s;
+  position: relative;
+  overflow: hidden
+}
+
+.cat-carte::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--grad-rouge);
+  transform: scaleX(0);
+  transition: .3s
+}
+
+.cat-carte:hover::before {
+  transform: scaleX(1)
+}
+
+.cat-carte:hover {
+  border-color: var(--bleu);
+  box-shadow: var(--ombre-lg);
+  transform: translateY(-5px)
+}
+
+.cat-carte .em {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--bleu-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.28s;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat
+}
+
+.cat-carte:hover .em {
+  background: var(--grad-bleu);
+  transform: scale(1.15) rotate(-4deg)
+}
+
+.cat-carte b {
+  display: block;
+  font-size: 18px;
+  color: var(--bleu);
+  font-weight: 650;
+  margin-bottom: 8px
+}
+
+.cat-carte small {
+  font-size: 12px;
+  color: var(--gris);
+  display: block;
+  line-height: 1.5
+}
+
+.cat-carte .nb {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 11px;
+  background: var(--rouge-pale);
+  color: var(--rouge-fonce);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 650
+}
+
+/* Ruban défilant de marques (2 lignes, cartes compactes) */
+
+@media(prefers-reduced-motion:reduce) {
+  .mq-piste {
+    animation: none
+  }
+}
+
+.mq-mini {
+  text-align: center;}
+
+.mq-mini b {
+  font-weight: 750;}
+
+.mq-mini small {
+  line-height: 1.35
+}
+
+.hd-puces {
+  position: absolute;
+  bottom: 11px;
+  right: 14px;
+  display: flex;
+  gap: 6px;
+  z-index: 3
+}
+
+.hd-puces span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .45);
+  cursor: pointer;
+  transition: .25s
+}
+
+.hd-puces span.on {
+  background: #fff;
+  width: 22px;
+  border-radius: 4px
+}
+
+/* ============ 14. TÉMOIGNAGES (correction audit — était ABSENT) ============ */
+.temoins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px
+}
+
+.temoin {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r);
+  padding: 24px;
+  position: relative;
+  transition: .26s
+}
+
+.temoin:hover {
+  box-shadow: var(--ombre-md);
+  transform: translateY(-3px);
+  border-color: var(--bleu-clair)
+}
+
+.temoin::before {
+  content: '“';
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  font-family: var(--f-titre);
+  font-size: 62px;
+  color: var(--bleu-pale);
+  line-height: 1
+}
+
+.temoin .etoiles {
+  margin-bottom: 12px;
+  font-size: 14px
+}
+
+.temoin p {
+  font-size: 14px;
+  color: #3a4152;
+  line-height: 1.66;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 2
+}
+
+.temoin-qui {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 14px;
+  border-top: 1px solid var(--bordure)
+}
+
+.temoin-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--grad-bleu);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px
+}
+
+.temoin-qui b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--bleu)
+}
+
+.temoin-qui small {
+  font-size: 11.5px;
+  color: var(--gris)
+}
+
+.verif {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 10.5px;
+  /* Vert foncé : var(--vert) sur ce fond pâle n'atteignait que 2,95:1. */
+  color: #166534;
+  font-weight: 650;
+  background: #e8f6ee;
+  padding: 3px 9px;
+  border-radius: 10px
+}
+
+.grille-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px
+}
+
+.bloc-seo {
+  background: var(--bleu-pale);
+  border-radius: var(--r);
+  padding: 24px;
+  font-size: 13.5px;
+  color: #3a4152;
+  line-height: 1.74
+}
+
+.bloc-seo h3 {
+  font-family: var(--f-titre);
+  font-size: 19px;
+  color: var(--bleu);
+  margin-bottom: 10px;
+  font-weight: 700
+}
+
+@media(max-width:768px) {
+  .cats {
+    grid-template-columns: 1fr
+  }
+
+  .cat-carte {
+    padding: 22px 18px
+  }
+
+  .promo-bandeau .btn {
+    width: 100%
+  }
+}
+
+/* ============================================================================
+   ACCUEIL (/) — hero, catégories, promos, confiance, certifications, marques,
+   témoignages, showroom, suivi de commande, carrousels.
+   ============================================================================ */
+
+/* ===== Repris de lo/devb-pages.css ===== */
+.fid-carte .ct {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 26px;
+}
+
+.fid-carte .ct b {
+  font-family: var(--f-titre);
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.fid-carte .ct span {
+  font-size: 10px;
+  background: var(--rouge);
+  border-radius: 9px;
+  padding: 2px 8px;
+  font-weight: 800;
+}
+
+/* ===== Repris de lo/lo-plus.css ===== */
+/* Les certificats ne s'agrandissent plus : la vignette n'est ni cliquable ni
+   survolable, et rien ne laisse croire qu'un clic ouvrirait le document. */
+.cert-card-fixe {
+  cursor: default;
+}
+
+.cert-card-fixe:hover {
+  transform: none;
+}
+
+.cert-grille-note {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  color: var(--gris);
+  text-align: center;
+}
+
+/* ===== Repris de lo/responsive-fixes.css ===== */
+@media (max-width: 560px) {
+  .trust-tabs-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .trust-tab-btn {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    min-width: 0;
+    padding: 8px 6px;
+    font-size: 12px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    min-height: 44px;
+  }
+
+  .trust-tab-btn .tab-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .trust-tabs-nav {
+    gap: 4px;
+  }
+
+  .trust-tab-btn {
+    font-size: 11px;
+    padding: 6px 4px;
+    min-height: 40px;
+  }
+
+  .trust-tab-btn .tab-badge {
+    font-size: 9px;
+    padding: 1px 5px;
+  }
+}
+
+@media (max-width: 768px) {
+  .showroom-player {
+    aspect-ratio: 16/9;
+  }
+}
+
+/* ===== Repris de styles.css ===== */
+/* Accueil : bannière image cliquable à la place d'un bandeau promo texte (ex. Kaspersky). */
+.promo-image {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  box-shadow: var(--ombre);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.promo-image:hover {
+  box-shadow: var(--ombre-md);
+  transform: translateY(-2px);
+}
+
+.promo-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Accueil : logos dans les bandeaux défilants « Nos marques partenaires ». Une marque sans logo
+   affiche son nom dans la même zone, pour garder des cartes alignées. */
+/* Carte logo seul : plus étroite et plus basse que la carte texte du prototype (130 × 108 px). */
+
+/* Ruban défilant de marques (2 lignes, cartes compactes) */
+.mq-ruban {
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 12px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.mq-piste {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: mqdefil 60s linear infinite;
+}
+
+.mq-ruban.rev .mq-piste {
+  animation-direction: reverse;
+}
+
+.mq-ruban:hover .mq-piste,
+.mq-ruban:focus-within .mq-piste {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-piste {
+    animation: none;
+  }
+}
+
+.mq-mini {
+  flex: 0 0 auto;
+  width: 130px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: 0.22s;
+}
+
+.mq-mini:hover {
+  border-color: var(--bleu);
+  box-shadow: var(--ombre);
+  transform: translateY(-2px);
+}
+
+.mq-mini b {
+  display: block;
+  font-family: var(--f-titre);
+  font-size: 14px;
+  color: #1f2937;
+  line-height: 1.2;
+}
+
+.mq-mini small {
+  display: block;
+  margin-top: 3px;
+  font-size: 9.5px;
+  color: #6b7280;
+}
+
+.mq-logo {
+  display: grid;
+  place-items: center;
+  height: 30px;
+}
+
+/* Taille de boîte fixe + object-fit : les SVG sans width/height (Wikimedia) s'affichent partout,
+   y compris dans Firefox qui les réduit à 0 avec un simple max-width en pourcentage. */
+.mq-logo img {
+  width: 80px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.mq-note {
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+/* Quand le texte est vide, centrer le contenu visuel */
+.dp-txt:empty + .cadeau-vis {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---- Bloc fidélité Lo+ : design premium distinct ---- */
+.dp-fid {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 24px 22px;
+  color: #fff;
+  border: 1px solid rgba(247, 201, 72, 0.42);
+  box-shadow: 0 18px 44px rgba(10, 23, 54, 0.34);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  aspect-ratio: 1.87/1;
+  /* Laisser l'image de fond inline du JSX s'afficher */
+}
+
+.dp-fid:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 50px rgba(10, 23, 54, 0.45);
+}
+
+.dp-fid::after {
+  content: '';
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 201, 72, 0.15) 0%, transparent 70%);
+  top: -100px;
+  right: -100px;
+}
+
+.fid-corps {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+  min-height: 120px;
+}
+
+.fid-txt {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Quand le texte est vide, centrer le contenu visuel */
+.fid-txt:empty + .fid-visuel {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.fid-txt h3 {
+  font-family: var(--f-titre);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.28;
+  margin: 11px 0 8px;
+}
+
+.fid-txt h3 em {
+  font-style: normal;
+  color: #f7c948;
+}
+
+.fid-txt p {
+  font-size: 12.8px;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.6;
+  max-width: 430px;
+}
+
+.fid-visuel {
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 80px;
+}
+
+.carte-lo.mini {
+  width: 140px;
+  height: 95px;
+  background: url('/lo-plus/fond-carte-fidelite.jpg') center/cover no-repeat;
+  border-radius: 8px;
+  padding: 4px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.carte-lo.mini.incline {
+  transform: rotate(-5deg);
+  transition: transform 0.3s ease;
+}
+
+.dp-fid:hover .carte-lo.mini.incline {
+  transform: rotate(-2deg) translateY(-4px);
+}
+
+.carte-lo .ct {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.carte-lo .ct b {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.carte-lo .ct span {
+  font-size: 7.5px;
+  font-weight: 600;
+  background: rgba(247, 201, 72, 0.9);
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+
+.fid-pastille {
+  position: absolute;
+  bottom: -8px;
+  right: -8px;
+  background: #f7c948;
+  color: #1e3a8a;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fid-pastille small {
+  font-size: 6px;
+  font-weight: 600;
+}
+
+.cadeau-vis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  width: 115px;
+  height: 105px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  gap: 1px;
+  padding: 4px;
+  overflow: hidden;
+}
+
+.cadeau-vis span {
+  font-size: 7px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.cadeau-vis small {
+  font-size: 5.5px;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .dp-fid {
+    padding: 16px 14px;
+  }
+
+  .dp-fid::after {
+    width: 180px;
+    height: 180px;
+    right: -50px;
+    bottom: -80px;
+  }
+
+  .fid-corps {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .fid-txt {
+    width: 100%;
+  }
+
+  .fid-txt h3 {
+    font-size: 18px;
+  }
+
+  .fid-txt p {
+    font-size: 11px;
+  }
+
+  .carte-lo.mini.incline {
+    transform: rotate(-5deg) scale(0.85);
+  }
+
+  .dp-fid:hover .carte-lo.mini.incline {
+    transform: rotate(-2deg) scale(0.85) translateY(-2px);
+  }
+
+  .fid-pastille {
+    bottom: -4px;
+    right: -4px;
+    width: 32px;
+    height: 32px;
+    font-size: 9px;
+  }
+
+  .fid-pastille small {
+    font-size: 6px;
+  }
+
+  .cadeau-vis {
+    width: 105px;
+    height: 70px;
+    font-size: 20px;
+  }
+
+  .dp-txt:empty + .cadeau-vis {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .fid-txt:empty + .fid-visuel {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .cadeau-vis span {
+    font-size: 8px;
+  }
+
+  .cadeau-vis small {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dp-fid {
+    padding: 14px 12px;
+  }
+
+  .dp-fid::after {
+    width: 150px;
+    height: 150px;
+    right: -40px;
+    bottom: -60px;
+  }
+
+  .fid-txt h3 {
+    font-size: 16px;
+  }
+
+  .fid-txt p {
+    font-size: 10px;
+  }
+
+  .carte-lo.mini.incline {
+    transform: rotate(-3deg) scale(0.8);
+  }
+
+  .dp-fid:hover .carte-lo.mini.incline {
+    transform: rotate(-1deg) scale(0.8) translateY(-1px);
+  }
+
+  .fid-pastille {
+    width: 28px;
+    height: 28px;
+    font-size: 8px;
+  }
+
+  .fid-pastille small {
+    font-size: 5.5px;
+  }
+
+  .cadeau-vis {
+    width: 90px;
+    height: 60px;
+    font-size: 18px;
+  }
+
+  .dp-txt:empty + .cadeau-vis {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .fid-txt:empty + .fid-visuel {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .cadeau-vis span {
+    font-size: 7.5px;
+  }
+
+  .cadeau-vis small {
+    font-size: 6px;
+  }
+}
+
+.a5:hover .a5-logo img {
+  transform: scale(1.06);
+}
+
+/* Grille 8 univers produits : 4 colonnes par ligne (2 lignes de 4), cartes étirées et alignées */
+.cats {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+}
+
+.cat-carte {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  width: 100% !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 768px) {
+  /* ── 2. GRILLE 8 UNIVERS EN 4x2 SUR MOBILE (au lieu de 1fr) ── */
+  .cats {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .cat-carte {
+    padding: 10px 4px !important;
+    border-radius: 12px !important;
+  }
+
+  .cat-carte .em {
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 auto 6px !important;
+    font-size: 22px !important;
+  }
+
+  .cat-carte b {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0 !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .cats {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 5px !important;
+  }
+
+  .cat-carte {
+    padding: 8px 2px !important;
+    border-radius: 10px !important;
+  }
+
+  .cat-carte .em {
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0 auto 4px !important;
+  }
+
+  .cat-carte b {
+    font-size: 9.5px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Mobile : optimisation de la section marques partenaires */
+  .mq-ruban {
+    margin-bottom: 8px;
+    display: block !important;
+  }
+
+  .mq-piste {
+    gap: 8px;
+  }
+
+  .mq-mini {
+    width: 100px;
+    padding: 8px;
+  }
+
+  .mq-mini b {
+    font-size: 12px;
+  }
+
+  .mq-mini small {
+    font-size: 9px;
+  }
+
+  .mq-logo {
+    height: 28px;
+  }
+
+  .mq-logo img {
+    width: 70px;
+    height: 24px;
+  }
+
+  .mq-note {
+    font-size: 11px;
+  }
+}
+
+/* ============ FAQ ACCUEIL — version mobile compacte ============ */
+.faq-voir-tout {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* 4 questions affichées, le reste via « Voir toutes les questions » */
+  #faqListeAccueil .faq-item:nth-child(n+5) {
+    display: none;
+  }
+
+  #faqAccueil .faq-voir-tout {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  #faqAccueil .sec-tete .lien-plus {
+    display: none;
+  }
+
+  /* Espacements resserrés */
+  #faqAccueil .sec-tete {
+    margin-bottom: 16px;
+  }
+
+  #faqListeAccueil {
+    gap: 8px;
+  }
+
+  #faqListeAccueil .faq-q {
+    padding: 12px 16px;
+  }
+
+  #faqListeAccueil .faq-item.on .faq-r {
+    padding: 0 16px 14px;
+  }
+
+  #faqAccueil .demi-lay {
+    gap: 16px;
+  }
+
+  #faqAccueil .suivi-bas {
+    padding: 18px;
+  }
+
+  #faqAccueil .suivi-et {
+    padding-bottom: 10px;
+  }
+}
+
+/* ============ DUO FIDÉLITÉ LO+ / CARTE CADEAU — carrousel mobile ============ */
+@media (max-width: 768px) {
+  .container .duo-promo {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 7.5%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .container .duo-promo::-webkit-scrollbar {
+    display: none;
+  }
+
+  .container .duo-promo > * {
+    flex: 0 0 85%;
+    min-width: 0;
+    scroll-snap-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Visuel LO+ : même emplacement relatif que sur desktop, réduit comme la carte */
+  .container .duo-promo .dp-fid .fid-visuel {
+    position: absolute;
+    left: 68.5%;
+    top: 34.4%;
+    margin: 0;
+    transform: scale(var(--dp-echelle, 0.5));
+    transform-origin: top left;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Le visuel LO+ se place par rapport à la carte, pas au bloc intérieur */
+  .container .duo-promo .dp-fid .fid-corps {
+    position: static;
+  }
+
+  /* Visuel « LO MULTIMÉDIA » : dimensions et emplacement desktop, réduits comme la carte */
+  .container .duo-promo .dp-cadeau .cadeau-vis {
+    position: absolute;
+    left: 76.3%;
+    top: 32.8%;
+    width: 115px;
+    height: 105px;
+    padding: 4px;
+    gap: 1px;
+    font-size: 20px;
+    transform: scale(var(--dp-echelle, 0.5));
+    transform-origin: top left;
+  }
+
+  .container .duo-promo .dp-cadeau .cadeau-vis span {
+    font-size: 7px;
+    line-height: 7px;
+    letter-spacing: 1px;
+  }
+
+  .container .duo-promo .dp-cadeau .cadeau-vis small {
+    font-size: 5.5px;
+    line-height: 5.5px;
+  }
+}
+
+/* ============ FIDÉLITÉ LO+ — pile en éventail des 4 cartes (accueil) ============ */
+.fid-pile {
+  position: relative;
+  left: -22px; /* laisse la place à l'éventail sans être coupé par le bord de la carte */
+  width: 150px;
+  height: 94px;
+  flex: none;
+}
+
+.fid-pile-carte {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(8, 20, 60, 0.35));
+  transform-origin: 20% 90%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pile fermée : chaque carte du fond dépasse en haut à droite, badge visible */
+.fid-pile-carte.n1 { transform: translate(18px, -18px) rotate(-8deg); }
+.fid-pile-carte.n2 { transform: translate(12px, -12px) rotate(-5deg); }
+.fid-pile-carte.n3 { transform: translate(6px, -6px) rotate(-2.5deg); }
+.fid-pile-carte.n4 { transform: rotate(0deg); }
+
+/* Survol (desktop) : les cartes s'écartent en éventail */
+@media (hover: hover) {
+  .dp-fid:hover .fid-pile-carte.n1 { transform: translate(34px, -30px) rotate(-22deg); }
+  .dp-fid:hover .fid-pile-carte.n2 { transform: translate(22px, -22px) rotate(-14deg); }
+  .dp-fid:hover .fid-pile-carte.n3 { transform: translate(10px, -12px) rotate(-6deg); }
+  .dp-fid:hover .fid-pile-carte.n4 { transform: translate(-4px, 2px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fid-pile-carte { transition: none; }
+}
+
+/* Pastille « +50 pts de bienvenue » : le texte tient entièrement dans le rond */
+.duo-promo .dp-fid .fid-pastille {
+  width: 46px;
+  height: 46px;
+  padding: 0 3px;
+  gap: 1px;
+  font-size: 10px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.duo-promo .dp-fid .fid-pastille small {
+  font-size: 6px;
+  line-height: 1.1;
+  white-space: normal;
+  max-width: 38px;
+}
+
+/* Pile LO+ : 160 px (réduite d'environ 7 % depuis 172 px à la demande de Galo, proportions 600 × 374
+   conservées) ; décalages des cartes du fond resserrés pour tenir dans la carte */
+.duo-promo .dp-fid .fid-pile {
+  left: -2px;
+  width: 160px;
+  height: 99.75px;
+}
+
+.duo-promo .dp-fid .fid-pile-carte.n1 { transform: translate(10px, -14px) rotate(-6deg); }
+.duo-promo .dp-fid .fid-pile-carte.n2 { transform: translate(7px, -10px) rotate(-4deg); }
+.duo-promo .dp-fid .fid-pile-carte.n3 { transform: translate(3px, -5px) rotate(-2deg); }
+
+@media (hover: hover) {
+  .duo-promo .dp-fid:hover .fid-pile-carte.n1 { transform: translate(24px, -30px) rotate(-18deg); }
+  .duo-promo .dp-fid:hover .fid-pile-carte.n2 { transform: translate(18px, -22px) rotate(-12deg); }
+  .duo-promo .dp-fid:hover .fid-pile-carte.n3 { transform: translate(12px, -12px) rotate(-5deg); }
+  .duo-promo .dp-fid:hover .fid-pile-carte.n4 { transform: translate(2px, 2px) rotate(2deg); }
+}
+
+/* Bandeaux image (Kaspersky, Starlink, rentrée) : pas de hauteur minimale tactile,
+   le lien épouse l'image (pleine largeur, donc toujours facile à toucher). */
+.container .promo-image {
+  min-height: 0;
+}
+
+/* ============ DUO FIDÉLITÉ / CARTE CADEAU — contenu codé (remplace les images de fond) ============
+   Reprend fidèlement les anciens visuels. Les tailles suivent la largeur de la carte
+   (unités cqw), bornées pour rester lisibles ; la carte grandit si le texte passe à la ligne. */
+.duo-promo .dp-code {
+  container-type: inline-size;
+  aspect-ratio: auto;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 3cqw;
+  padding: clamp(14px, 4.2cqw, 28px);
+  color: #fff;
+  border: 0;
+  background: #4a57a3;
+}
+
+/* Rouge un peu plus profond que #de2c26 : le jaune et le petit texte blanc y atteignent 4,5:1 (WCAG AA). */
+.duo-promo .dp-code.dp-cadeau {
+  background: #c42420;
+}
+
+/* Pastilles et visuel sur fond sombre translucide : un voile blanc éclaircissait le fond sous le jaune. */
+.dp-code .cadeau-vis {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.duo-promo .dp-code::after {
+  display: none;
+}
+
+.dpc-texte {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 2cqw, 14px);
+}
+
+.dpc-etiquette {
+  align-self: flex-start;
+  padding: 0.35em 0.8em;
+  border: 1.5px dashed #ffe600;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.18);
+  color: #ffe600;
+  font-family: var(--f-titre);
+  font-weight: 800;
+  font-size: clamp(9px, 2.1cqw, 14px);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.dpc-titre {
+  margin: 0;
+  font-family: var(--f-titre);
+  font-weight: 400;
+  font-size: clamp(16px, 4.4cqw, 30px);
+  line-height: 1.15;
+  color: #fff;
+}
+
+.dpc-titre em {
+  display: block;
+  font-style: normal;
+  font-weight: 800;
+  color: #ffe600;
+}
+
+.dpc-desc {
+  margin: 0;
+  font-size: clamp(11px, 2.4cqw, 15px);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.dpc-niveaux .dpc-barre {
+  height: clamp(6px, 1.6cqw, 10px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.dpc-niveaux .dpc-barre span {
+  display: block;
+  width: 62%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffe600, #f39a2b, #e4421d);
+}
+
+.dpc-niveaux ul {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.5em 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--f-titre);
+  font-weight: 800;
+  font-size: clamp(10px, 2.1cqw, 14px);
+}
+
+.dpc-pastilles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 1.2cqw, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dpc-pastilles.dpc-montants {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.dpc-pastilles li {
+  padding: 0.55em 0.3em;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.18);
+  color: #ffe600;
+  font-size: clamp(9px, 1.7cqw, 12px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.dpc-montants li {
+  font-family: var(--f-titre);
+  font-weight: 800;
+  font-size: clamp(10px, 2cqw, 14px);
+}
+
+.dpc-visuel {
+  position: relative;
+  flex: none;
+  align-self: center;
+}
+
+/* L'ancien placement mobile (positions calquées sur l'image de fond) ne s'applique plus. */
+.container .duo-promo .dp-code .dpc-visuel .cadeau-vis,
+.container .duo-promo .dp-code .dpc-visuel {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+}
+
+/* Carte étroite (mobile, carrousel) : le visuel passe en petit dans le coin, le texte prend la largeur. */
+@container (max-width: 460px) {
+  .dpc-visuel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    transform: scale(0.45);
+    transform-origin: top right;
+  }
+
+  .container .duo-promo .dp-code .dpc-visuel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    transform: scale(0.45);
+  }
+
+  .dpc-pastilles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Le titre laisse la place au visuel du coin. */
+  .dp-code .dpc-titre {
+    padding-right: 30%;
+  }
+
+  .dpc-pastilles.dpc-montants {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

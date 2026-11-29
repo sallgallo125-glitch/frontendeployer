@@ -1,0 +1,215 @@
+/* Page du prestataire de démonstration (/paiement/demo/:sessionId). */
+.paiement-demo {
+  --demo-accent: #1a73e8;
+  --demo-accent-fonce: #1557b0;
+  --demo-accent-pale: #e8f0fe;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  background: #f3f5f9;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color: #1f2430;
+}
+.paiement-demo--wave {
+  --demo-accent: #1aa6e0;
+  --demo-accent-fonce: #12779f;
+  --demo-accent-pale: #e6f6fd;
+}
+.paiement-demo--orange-money {
+  --demo-accent: #f07800;
+  --demo-accent-fonce: #b35900;
+  --demo-accent-pale: #fff1e3;
+}
+
+.paiement-demo-carte {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.06),
+    0 12px 32px rgba(16, 24, 40, 0.1);
+  overflow: hidden;
+}
+
+.paiement-demo-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  background: var(--demo-accent);
+  color: #fff;
+}
+.paiement-demo-moyen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.paiement-demo-pastille {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 15px;
+  font-weight: 800;
+}
+.paiement-demo-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.paiement-demo-corps {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+.paiement-demo-montant {
+  text-align: center;
+}
+.paiement-demo-montant small {
+  display: block;
+  color: #667085;
+  font-size: 13px;
+}
+.paiement-demo-montant strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.paiement-demo-details {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--demo-accent-pale);
+  font-size: 14px;
+}
+.paiement-demo-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.paiement-demo-details dt {
+  color: #667085;
+}
+.paiement-demo-details dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.paiement-demo-actions {
+  display: grid;
+  gap: 10px;
+}
+.paiement-demo-bouton {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--demo-accent);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.paiement-demo-bouton--payer {
+  background: var(--demo-accent);
+  color: #fff;
+}
+.paiement-demo-bouton--payer:hover:not(:disabled) {
+  background: var(--demo-accent-fonce);
+  border-color: var(--demo-accent-fonce);
+}
+.paiement-demo-bouton--echec {
+  background: #fff;
+  border-color: #d0d5dd;
+  color: #344054;
+}
+.paiement-demo-bouton--echec:hover:not(:disabled) {
+  border-color: #b42318;
+  color: #b42318;
+}
+.paiement-demo-bouton:focus-visible {
+  outline: 3px solid var(--demo-accent-fonce);
+  outline-offset: 2px;
+}
+.paiement-demo-bouton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.paiement-demo-options {
+  font-size: 13px;
+  color: #475467;
+}
+.paiement-demo-options summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.paiement-demo-options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.paiement-demo-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.paiement-demo-message--info {
+  background: #f2f4f7;
+  color: #475467;
+}
+.paiement-demo-message--attention {
+  background: #fffaeb;
+  border: 1px solid #fedf89;
+  color: #93370d;
+}
+.paiement-demo-message--erreur {
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  color: #b42318;
+}
+.paiement-demo-message a {
+  color: inherit;
+  font-weight: 700;
+}
+
+.paiement-demo-pied {
+  padding: 12px 24px 18px;
+  border-top: 1px solid #eaecf0;
+  color: #98a2b3;
+  font-size: 12px;
+  text-align: center;
+}

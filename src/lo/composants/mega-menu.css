@@ -1,0 +1,587 @@
+/* ============ MÉGA-MENU « RAYONNAGE » (MegaMenu.tsx) ============
+   Univers à gauche, contenu de l'univers survolé au centre, offre à droite,
+   engagements en pied. Couleurs reprises de la maquette (bleu de la barre de
+   navigation, rouge du bandeau). Remplace l'ancienne grille .mega-grille2. */
+.mega.mega-rayon {
+  --mm-brand: #4754a4;
+  --mm-brand-deep: #2e3577;
+  --mm-brand-tint: #eef0fa;
+  --mm-red: #e1262b;
+  --mm-ink: #151a33;
+  --mm-muted: #5d6481;
+  --mm-faint: #8d93ac;
+  --mm-line: #e3e6f0;
+  --mm-soft: #f5f6fb;
+  --mm-gold: #f5b82e;
+  background: transparent;
+  box-shadow: none;
+  border-top: 0;
+  overflow: visible;
+  max-height: none;
+  padding: 0 var(--espace-page, 16px);
+  color: var(--mm-ink);
+  font-size: 14px;
+  text-align: left;
+}
+
+.mega-rayon .mm-panel {
+  max-width: calc(var(--largeur-page) - 32px);
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 30px 60px -24px rgba(14, 18, 44, 0.45);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 210px;
+  max-height: min(660px, calc(100vh - 150px));
+  overflow-y: auto;
+}
+
+.mega-rayon a {
+  color: inherit;
+  text-decoration: none;
+  white-space: normal;
+}
+
+/* Colonne des univers */
+.mega-rayon .mm-rail {
+  background: var(--mm-soft);
+  border-right: 1px solid var(--mm-line);
+  padding: 6px 0;
+  display: flex;
+  flex-direction: column;
+}
+.mega-rayon .mm-rail button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 14px;
+  width: 100%;
+  position: relative;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+.mega-rayon .mm-ci {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--mm-line);
+  color: var(--mm-brand);
+  overflow: hidden;
+}
+.mega-rayon .mm-ci img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+.mega-rayon .mm-cn {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.mega-rayon .mm-cn small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--mm-faint);
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.mega-rayon .mm-chev {
+  color: var(--mm-faint);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.mega-rayon .mm-rail button.on {
+  background: #fff;
+  color: var(--mm-brand);
+}
+.mega-rayon .mm-rail button.on .mm-ci {
+  border-color: var(--mm-brand-tint);
+  background: var(--mm-brand-tint);
+}
+.mega-rayon .mm-rail button.on .mm-chev {
+  opacity: 1;
+  color: var(--mm-brand);
+}
+.mega-rayon .mm-rail button.on::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #fff;
+}
+.mega-rayon .mm-all {
+  margin-top: auto;
+  padding: 8px 14px 4px;
+  border-top: 1px solid var(--mm-line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mega-rayon .mm-all a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--mm-brand);
+}
+.mega-rayon .mm-all a.rouge {
+  color: var(--mm-red);
+}
+
+/* Contenu de l'univers */
+.mega-rayon .mm-content {
+  padding: 16px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mega-rayon .mm-content.mm-large {
+  grid-column: span 2;
+}
+.mega-rayon .mm-vide {
+  color: var(--mm-muted);
+}
+.mega-rayon .mm-chead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--mm-line);
+}
+.mega-rayon .mm-chead h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--mm-ink);
+}
+.mega-rayon .mm-chead p {
+  color: var(--mm-muted);
+  font-size: 13.5px;
+  margin: 4px 0 0;
+}
+.mega-rayon a.mm-seeall {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--mm-brand);
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.mega-rayon a.mm-seeall:hover {
+  background: var(--mm-brand-deep);
+}
+.mega-rayon .mm-subs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 16px 12px;
+  padding: 12px 0 2px;
+  margin: 0;
+  list-style: none;
+}
+.mega-rayon .mm-subs a {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--mm-ink);
+}
+.mega-rayon .mm-ph {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: var(--mm-soft);
+  overflow: hidden;
+  border: 1px solid var(--mm-line);
+  color: var(--mm-faint);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.mega-rayon .mm-ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+/* Pas de photo de produit : l'illustration de l'univers, plus discrète. */
+.mega-rayon .mm-ph img.mm-fb {
+  object-fit: contain;
+  padding: 20%;
+  opacity: 0.55;
+  filter: saturate(0.6);
+}
+.mega-rayon .mm-subs a:hover .mm-ph img.mm-fb {
+  opacity: 0.85;
+  filter: none;
+}
+.mega-rayon .mm-lb {
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* 3 lignes : « Serveurs & stations de travail » ne se coupe plus */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mega-rayon .mm-subs a:hover .mm-ph,
+.mega-rayon .mm-subs a:focus-visible .mm-ph {
+  border-color: var(--mm-brand);
+  box-shadow: 0 8px 18px -10px rgba(46, 53, 119, 0.5);
+}
+.mega-rayon .mm-subs a:hover .mm-ph img {
+  transform: scale(1.05);
+}
+.mega-rayon .mm-subs a:hover .mm-lb,
+.mega-rayon .mm-subs a:focus-visible .mm-lb {
+  color: var(--mm-brand);
+}
+.mega-rayon .mm-brands {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mega-rayon .mm-brands > span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mm-muted);
+  margin-right: 4px;
+}
+.mega-rayon .mm-brands a {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--mm-line);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--mm-ink);
+}
+.mega-rayon .mm-brands a:hover {
+  border-color: var(--mm-brand);
+  color: var(--mm-brand);
+}
+
+/* Offre mise en avant */
+.mega-rayon .mm-feature {
+  padding: 12px 12px 12px 0;
+  display: flex;
+}
+.mega-rayon .mm-offer {
+  flex: 1;
+  border-radius: 16px;
+  background: var(--mm-brand-deep);
+  color: #fff;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+.mega-rayon .mm-ring {
+  position: absolute;
+  width: 360px;
+  height: 150px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  left: -60px;
+  bottom: 40px;
+  transform: rotate(-14deg);
+}
+.mega-rayon .mm-swoosh {
+  position: absolute;
+  width: 300px;
+  left: -30px;
+  bottom: 96px;
+  transform: rotate(-12deg);
+}
+.mega-rayon .mm-swoosh path {
+  fill: var(--mm-red);
+}
+.mega-rayon .mm-tag {
+  align-self: flex-start;
+  background: var(--mm-gold);
+  color: var(--mm-brand-deep);
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 3px 8px;
+  position: relative;
+}
+.mega-rayon .mm-offer h3 {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 12px 0 0;
+  position: relative;
+  text-wrap: balance;
+  color: #fff;
+}
+.mega-rayon .mm-offer p {
+  color: #c9cef0;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 8px 0 0;
+  position: relative;
+}
+.mega-rayon .mm-offer img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  align-self: flex-end;
+  margin-top: auto;
+  position: relative;
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.35));
+}
+.mega-rayon .mm-offer a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  color: var(--mm-brand-deep);
+  font-weight: 700;
+  font-size: 13px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* Écrans moyens : l'offre disparaît */
+@media (max-width: 1100px) {
+  .mega-rayon .mm-panel {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .mega-rayon .mm-feature {
+    display: none;
+  }
+  .mega-rayon .mm-content.mm-large {
+    grid-column: auto;
+  }
+  .mega-rayon .mm-subs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* En-tête du tiroir et accordéon : petits écrans seulement. */
+.mega-rayon .mm-mobile-tete,
+.mega-rayon .mm-accordeon {
+  display: none;
+}
+
+/* Petits écrans : tiroir latéral (choix de Galo). Le menu glisse depuis la
+   gauche sur 85 % de la largeur ; la page reste visible, assombrie, à droite.
+   Univers en accordéon, sous-catégories dépliées dessous. */
+@media (max-width: 860px) {
+  /* La barre (z-index 800) passe devant l'en-tête collé (900) le temps du menu. */
+  .nav-lo:has(.mega-rayon.on) {
+    z-index: 1000;
+  }
+  /* Fond assombri : un appui dessus ferme le menu (MegaMenu.tsx). */
+  .mega.mega-rayon {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 0;
+    max-height: none;
+    overflow: hidden;
+    border-top: 0;
+    background: rgba(14, 18, 44, 0.5);
+  }
+  .mega.mega-rayon.on {
+    animation: mm-fondu 0.2s ease;
+  }
+  .mega-rayon .mm-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(75vw, 300px);
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border-radius: 0 16px 16px 0;
+    box-shadow: 8px 0 32px rgba(14, 18, 44, 0.3);
+    overflow: hidden;
+    animation: mm-glisse 0.24s ease;
+  }
+  .mega-rayon .mm-rail,
+  .mega-rayon .mm-content,
+  .mega-rayon .mm-feature {
+    display: none;
+  }
+
+  .mega-rayon .mm-mobile-tete {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 0 16px;
+    min-height: 48px;
+    background: var(--mm-brand);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .mega-rayon .mm-mobile-tete button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #fff;
+  }
+  .mega-rayon .mm-mobile-tete button:active {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Accordéon des univers : défile seul sous l'en-tête. */
+  .mega-rayon .mm-accordeon {
+    display: block;
+    flex: 1;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0 0 16px;
+    list-style: none;
+  }
+  .mega-rayon .mm-accordeon > li {
+    border-bottom: 1px solid var(--mm-line);
+  }
+  .mega-rayon .mm-accordeon > li > button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 12px;
+    border: 0;
+    background: #fff;
+    color: var(--mm-ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+  }
+  .mega-rayon .mm-accordeon > li > button.on {
+    background: var(--mm-brand-tint);
+    color: var(--mm-brand-deep);
+  }
+  .mega-rayon .mm-accordeon .mm-ci {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+  }
+  .mega-rayon .mm-acc-nom {
+    flex: 1;
+    min-width: 0;
+  }
+  .mega-rayon .mm-acc-caret {
+    flex: none;
+    color: var(--mm-faint);
+    transition: transform 0.2s;
+  }
+  .mega-rayon .mm-accordeon > li > button.on .mm-acc-caret {
+    transform: rotate(180deg);
+    color: var(--mm-brand);
+  }
+
+  /* Sous-catégories dépliées : liste indentée, une ligne chacune. */
+  .mega-rayon .mm-acc-subs {
+    margin: 0;
+    padding: 4px 0 10px 50px;
+    list-style: none;
+    background: var(--mm-brand-tint);
+  }
+  .mega-rayon .mm-acc-subs a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding-right: 14px;
+    font-size: 14px;
+    color: var(--mm-ink);
+  }
+  .mega-rayon .mm-acc-subs a.mm-acc-tout {
+    font-weight: 700;
+    color: var(--mm-brand);
+  }
+
+  /* Liens de pied : boutique entière et promotions. */
+  .mega-rayon .mm-accordeon > li.mm-acc-liens {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px 0;
+    border-bottom: 0;
+  }
+  .mega-rayon .mm-acc-liens a {
+    min-height: 36px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    color: var(--mm-brand);
+  }
+  .mega-rayon .mm-acc-liens a.rouge {
+    color: var(--mm-red);
+  }
+}
+
+@keyframes mm-glisse {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes mm-fondu {
+  from {
+    background: rgba(14, 18, 44, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega-rayon * {
+    transition: none !important;
+  }
+}

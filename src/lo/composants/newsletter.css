@@ -1,0 +1,250 @@
+/* ===== Repris de lo/prototype.css ===== */
+/* ============ 16. NEWSLETTER (correction audit) ============ */
+.news {
+  position: relative;
+  overflow: hidden
+}
+
+.news::before {
+  content: '';
+  position: absolute;
+  bottom: -110px;
+  left: -70px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: rgba(209, 67, 86, .16)
+}
+
+.news h2 {
+  position: relative;
+  z-index: 2
+}
+
+.news p {
+  position: relative;
+  z-index: 2
+}
+
+.news form {
+  position: relative;
+  z-index: 2
+}
+
+.news input {
+  min-width: 200px;
+  font-family: inherit;
+  outline: none;}
+
+.news small {
+  position: relative;
+  z-index: 2
+}
+
+@media(max-width:620px) {
+  .news {
+    padding: 32px 20px
+  }
+}
+
+/* ============================================================================
+   NEWSLETTER
+   ============================================================================ */
+
+/* ===== Repris de lo/devb-pages.css ===== */
+.news {
+  background: var(--grad-bleu);
+  color: var(--blanc);
+  border-radius: var(--r-lg);
+  padding: 44px 34px;
+  text-align: center;
+}
+
+.news.news-compact {
+  padding: 24px 20px;
+}
+
+.news h2 {
+  font-family: var(--f-titre);
+  font-size: 28px;
+  font-weight: 700;
+  /* @layer base impose line-height:1.15 aux titres ; le prototype hérite du 1.6 du body. */
+  line-height: 1.6;
+  margin-bottom: 9px;
+}
+
+.news p {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 24px;
+}
+
+.news form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.news input {
+  flex: 1 1 200px;
+  padding: 14px 18px;
+  border-radius: var(--r);
+  border: none;
+  background: var(--blanc);
+  font-size: 14px;
+  line-height: normal;
+  color: var(--bleu);
+}
+
+.news input:focus {
+  outline: 2px solid var(--or);
+  outline-offset: 2px;
+}
+
+.news .btn-lo {
+  background: var(--or);
+  color: #24252b;
+  border: none;
+}
+
+.news .champ-erreur,
+.news .msg {
+  display: block;
+  margin-top: 10px;
+}
+
+.news small {
+  display: block;
+  margin-top: 14px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Variante footer : 1re colonne, sous les moyens de paiement (fond bleu foncé). */
+.pied-news {
+  max-width: 360px;
+  margin-top: 20px;
+}
+
+.pied-news p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pied-news form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pied-news input {
+  flex: 1 1 170px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--blanc);
+  color: var(--noir);
+  font-size: 12.5px;
+  line-height: normal;
+}
+
+.pied-news input:focus {
+  outline: 2px solid var(--or);
+  outline-offset: 2px;
+}
+
+.pied-news .btn-lo {
+  flex: none;
+  width: auto;
+  padding: 9px 16px;
+  background: var(--grad-rouge);
+  font-size: 12.5px;
+  line-height: normal;
+}
+
+/* .btn-lo passe au bleu foncé au survol : c'est la couleur du footer, le bouton disparaîtrait. */
+.pied-news .btn-lo:hover:not(:disabled) {
+  background: var(--rouge-fonce);
+}
+
+.pied-news .champ-erreur {
+  display: block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #ffc9c9;
+}
+
+/* .msg est redéfini plus bas pour les bulles du chatbot : on revient à un bandeau simple. */
+.pied-news .msg {
+  max-width: none;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  font-size: 12px;
+}
+
+.pied-news small {
+  display: block;
+  margin-top: 8px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  /* 80 % (au lieu de 60 %) : contraste 4,5:1 atteint sur le bleu foncé du pied de page. */
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 900px) {
+  .news form {
+    flex-direction: column;
+  }
+
+  .news .btn-lo {
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .news {
+    padding: 20px 14px;
+  }
+
+  .news.news-compact {
+    padding: 18px 12px;
+  }
+
+  .news h2 {
+    font-size: 18px;
+  }
+
+  .news p {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .news form {
+    gap: 8px;
+  }
+
+  .news input {
+    flex: 1 1 100%;
+    width: 100%;
+    height: 42px;
+    min-height: 42px;
+    padding: 9px 11px;
+  }
+
+  .news .btn-lo {
+    min-height: 40px;
+    padding: 9px 14px;
+  }
+
+  .news small {
+    margin-top: 10px;
+    font-size: 9px;
+    line-height: 1.4;
+  }
+}

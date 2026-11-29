@@ -1,0 +1,278 @@
+/* ---------- À propos ---------- */
+.apropos {
+  padding-top: 0;
+  background: var(--blanc);
+}
+
+.apropos-hero {
+  background: #f6f7fa;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--noir);
+  padding: 58px 0 52px;
+}
+
+.apropos-hero-interieur {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(220px, 0.7fr);
+  align-items: end;
+  gap: clamp(32px, 7vw, 96px);
+}
+
+.apropos-hero-texte {
+  border-left: 3px solid var(--rouge);
+  padding-left: clamp(18px, 3vw, 32px);
+}
+
+.apropos-hero h1 {
+  max-width: 760px;
+  margin: 0 0 16px;
+  color: var(--bleu-fonce);
+  font-family: var(--f-titre);
+  font-size: clamp(32px, 4.5vw, 54px);
+  font-weight: 750;
+  line-height: 1.12;
+  text-align: left;
+}
+
+.apropos-hero p {
+  max-width: 650px;
+  margin: 0;
+  color: #3f4754;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.apropos-reperes {
+  margin: 0;
+  border-top: 1px solid #cbd1dc;
+}
+
+.apropos-reperes > div {
+  padding: 14px 0;
+  border-bottom: 1px solid #cbd1dc;
+}
+
+.apropos-reperes dt {
+  margin-bottom: 4px;
+  color: var(--gris);
+  font-size: 13px;
+}
+
+.apropos-reperes dd {
+  color: var(--noir);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.apropos-contenu {
+  padding-bottom: 28px;
+}
+
+.apropos .fil-lo {
+  margin-bottom: 12px;
+}
+
+.apropos .section-lo {
+  margin-bottom: clamp(44px, 7vw, 72px);
+}
+
+.apropos-entete-section {
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+.apropos-entete-section h2 {
+  margin: 0 0 9px;
+  color: var(--bleu-fonce);
+  font-family: var(--f-titre);
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.apropos-entete-section p {
+  margin: 0;
+  color: #4a5260;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.apropos-activites-liste {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.apropos-activite {
+  padding-top: 15px;
+  border-top: 2px solid var(--bleu);
+}
+
+.apropos-activite h3 {
+  margin: 0 0 9px;
+  color: var(--noir);
+  font-family: var(--f-titre);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.apropos-activite p {
+  margin: 0;
+  color: #4a5260;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.histoire {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jalon {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 17px 0;
+  border-top: 1px solid var(--bordure);
+}
+
+.jalon:last-child {
+  border-bottom: 1px solid var(--bordure);
+}
+
+.jalon time {
+  color: var(--rouge-fonce);
+  font-family: var(--f-titre);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.jalon h3 {
+  margin: 0 0 4px;
+  color: var(--noir);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.jalon p {
+  margin: 0;
+  color: #4a5260;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.partenariats-liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partenariats-liste li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid var(--bordure);
+}
+
+.partenariats-liste strong {
+  color: var(--noir);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.partenariats-liste span {
+  color: #4a5260;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.apropos .infos-lo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  margin: 0;
+}
+
+.apropos .info-lo {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 13px 0;
+  border-top: 1px solid var(--bordure);
+  box-shadow: none;
+}
+
+.apropos .info-lo dt {
+  margin-bottom: 4px;
+  color: var(--gris);
+  font-size: 13px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.apropos .info-lo dd {
+  color: var(--noir);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.apropos-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.apropos a:focus-visible {
+  outline: 2px solid var(--bleu-fonce);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .apropos-hero {
+    padding: 42px 0 36px;
+  }
+
+  .apropos-hero-interieur {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .apropos-activites-liste {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 540px) {
+  .apropos-hero h1 {
+    font-size: clamp(30px, 9vw, 40px);
+  }
+
+  .apropos-reperes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+  }
+
+  .jalon {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .partenariats-liste,
+  .apropos .infos-lo {
+    grid-template-columns: 1fr;
+  }
+}

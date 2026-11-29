@@ -1,0 +1,136 @@
+/* ============================================================================
+   VÉRIFICATION D'AGRÉMENT (/verifier-agrement)
+   ============================================================================ */
+
+/* ===== Repris de lo/lo-plus.css ===== */
+/* ============ Documents d'agrément : aperçu protégé ============
+   Le fichier d'origine n'est jamais dans la page : on dessine le document dans
+   un canevas filigrané. Ces règles ajoutent les barrières de surface —
+   sélection, clic droit, glisser-déposer, appui long sur iPhone, impression.
+   Elles arrêtent la copie ordinaire, pas quelqu'un d'averti : la protection
+   réelle vient du filigrane, de l'adresse temporaire et de la page de
+   vérification. */
+
+.cert-protege {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 60px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.cert-protege-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Calque transparent : le clic droit et l'appui long visent ce calque. */
+.cert-protege-voile {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+.cert-protege-etat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--gris);
+  background: var(--gris-clair);
+}
+
+.cert-protege-erreur {
+  color: var(--rouge-fonce);
+  background: var(--rouge-pale);
+}
+
+@media print {
+  .cert-protege {
+    display: none !important;
+  }
+}
+
+/* ============ Page « Vérifier un agrément » ============ */
+
+.cert-resultat {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: var(--r);
+  border: 1px solid var(--bordure);
+  border-left: 4px solid var(--bleu);
+  background: var(--bleu-pale);
+}
+
+.cert-resultat-ok {
+  border-left-color: var(--vert);
+  background: #e8f6ee;
+}
+
+.cert-resultat-ko {
+  border-left-color: var(--rouge);
+  background: var(--rouge-pale);
+}
+
+.cert-resultat b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  color: var(--noir);
+}
+
+.cert-resultat p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: #3a4152;
+  line-height: 1.6;
+}
+
+.cert-liste {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert-liste li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-sm);
+  background: #fff;
+}
+
+.cert-liste b {
+  min-width: 90px;
+  color: var(--bleu);
+  font-size: 13.5px;
+}
+
+.cert-liste-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  color: var(--noir);
+}
+
+.cert-liste small {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--gris);
+}

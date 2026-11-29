@@ -1,0 +1,209 @@
+/* Carte d'un code numérique livré (jeu, carte cadeau, licence) :
+   composant `components/codes/CarteCodeNumerique.tsx`. */
+
+.ccn {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+  box-shadow: var(--ombre);
+  overflow: hidden;
+  color: var(--noir);
+  transition: box-shadow 0.2s;
+}
+.ccn:hover { box-shadow: var(--ombre-md); }
+
+/* --- Visuel --- */
+.ccn-visuel {
+  position: relative;
+  overflow: hidden;
+  color: var(--blanc);
+  background: linear-gradient(135deg, #1e2a5a, var(--bleu) 60%, var(--rouge));
+}
+.ccn-visuel--cadeau { background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu-clair)); }
+.ccn-visuel--licence { background: linear-gradient(135deg, #0b3d91, #0078d4 55%, #50e6ff); }
+.ccn-visuel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ccn-badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.ccn-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
+  background: var(--blanc);
+  color: var(--noir);
+}
+.ccn-badge--ps { background: #0070d1; color: #fff; }
+.ccn-badge--xbox { background: #107c10; color: #fff; }
+.ccn-badge--switch { background: #e60012; color: #fff; }
+.ccn-badge--windows { background: #0078d4; color: #fff; }
+.ccn-badge--pc { background: #1b2838; color: #fff; }
+.ccn-badge--region { background: rgba(255, 255, 255, 0.92); }
+.ccn-titre-visuel {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.ccn-valeur {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  font-weight: 800;
+}
+
+/* --- Corps --- */
+.ccn-corps { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.ccn-titre-ligne { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ccn-titre-ligne h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.ccn-sous-titre { margin: 2px 0 0; color: var(--gris); font-size: 13px; }
+.ccn-statut { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
+.ccn-statut::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ccn-statut--livree { color: var(--vert); }
+.ccn-statut--en_attente { color: var(--or); }
+.ccn-statut--echec { color: var(--rouge-fonce); }
+.ccn-statut--revoquee { color: var(--gris); }
+
+.ccn-infos { display: grid; gap: 4px; margin: 0; font-size: 13px; }
+.ccn-infos > div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; }
+.ccn-infos dt { color: var(--gris); }
+.ccn-infos dd { margin: 0; font-weight: 500; }
+
+/* --- Code --- */
+.ccn-zone-code { display: flex; flex-direction: column; gap: 10px; }
+.ccn-intitule {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gris);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ccn-code {
+  background: var(--bleu-pale);
+  border: 1px dashed var(--bleu-clair);
+  border-radius: var(--r);
+  padding: 10px 12px;
+}
+.ccn-code span {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--bleu-fonce);
+  overflow-wrap: anywhere;
+}
+.ccn-boutons { display: flex; gap: 8px; flex-wrap: wrap; }
+.ccn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--r-sm);
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.ccn-btn--primaire { background: var(--bleu); color: var(--blanc); }
+.ccn-btn--primaire:hover:not(:disabled) { background: var(--bleu-fonce); }
+.ccn-btn--secondaire { background: var(--blanc); color: var(--bleu); border-color: var(--bordure); }
+.ccn-btn--secondaire:hover:not(:disabled) { border-color: var(--bleu); }
+.ccn-btn:disabled { opacity: 0.55; cursor: wait; }
+.ccn-btn:focus-visible,
+.ccn-lien:focus-visible { outline: 2px solid var(--rouge); outline-offset: 2px; }
+.ccn-message {
+  margin: 0;
+  font-size: 13px;
+  border-radius: var(--r);
+  padding: 10px 12px;
+  background: #fff7e6;
+  color: #8a5a00;
+}
+.ccn-message--revoquee { background: var(--gris-clair); color: var(--gris); }
+.ccn-message--echec { background: var(--rouge-pale); color: var(--rouge-fonce); }
+.ccn-erreur { margin: 0; font-size: 13px; color: var(--rouge-fonce); }
+
+/* --- Guide d'activation --- */
+.ccn-lien {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bleu);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ccn-etapes {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--gris);
+  background: var(--gris-clair);
+  border-radius: var(--r);
+  padding: 10px 12px;
+}
+.ccn-etapes ol { margin: 0; padding-left: 18px; }
+.ccn-instructions { margin: 0; white-space: pre-line; }
+.ccn-etapes a { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; color: var(--bleu); font-weight: 600; }
+
+.ccn-pied {
+  margin: 0;
+  border-top: 1px solid var(--bordure);
+  padding-top: 10px;
+  font-size: 12px;
+  color: var(--gris);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* --- Disposition « jaquette » (bibliothèque) --- */
+.ccn--jaquette { display: flex; flex-direction: column; }
+.ccn--jaquette .ccn-visuel { aspect-ratio: 16 / 9; }
+.ccn--jaquette .ccn-corps { flex: 1; }
+.ccn--jaquette .ccn-pied { margin-top: auto; }
+
+/* --- Disposition « billet » (page d'une commande) --- */
+.ccn--billet { display: grid; grid-template-columns: 200px 1fr 300px; }
+.ccn--billet .ccn-visuel { min-height: 170px; }
+.ccn--billet > .ccn-zone-code {
+  position: relative;
+  justify-content: center;
+  padding: 16px 16px 16px 22px;
+  background: var(--gris-clair);
+  border-left: 2px dashed var(--bordure);
+}
+.ccn--billet > .ccn-zone-code::before,
+.ccn--billet > .ccn-zone-code::after {
+  content: "";
+  position: absolute;
+  left: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gris-clair);
+  border: 1px solid var(--bordure);
+}
+.ccn--billet > .ccn-zone-code::before { top: -11px; }
+.ccn--billet > .ccn-zone-code::after { bottom: -11px; }
+
+@media (max-width: 860px) {
+  .ccn--billet { grid-template-columns: 1fr; }
+  .ccn--billet .ccn-visuel { min-height: 140px; }
+  .ccn--billet > .ccn-zone-code { border-left: 0; border-top: 2px dashed var(--bordure); padding: 16px; }
+  .ccn--billet > .ccn-zone-code::before,
+  .ccn--billet > .ccn-zone-code::after { display: none; }
+}
+
+/* Grille de la bibliothèque « Mes codes ». */
+.ccn-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.ccn-liste { display: flex; flex-direction: column; gap: 20px; }

@@ -1,0 +1,207 @@
+/* ===== Repris de lo/prototype.css ===== */
+.dp-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 14px;
+  padding: 3px 10px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .7px;
+  margin-bottom: 9px
+}
+
+/* ============================================================================
+   ESPACE CLIENT (/compte, /favoris, /order-success)
+   ============================================================================ */
+
+/* ===== Repris de lo/devb-pages.css ===== */
+.compte-grille {
+  display: grid;
+  grid-template-columns: minmax(210px, 22%) 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.compte-menu {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+  padding: 12px;
+  position: sticky;
+  top: 96px;
+}
+
+.compte-menu h2 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--gris);
+  font-weight: 700;
+  padding: 6px 8px 8px;
+}
+
+.compte-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: var(--r-sm);
+  font-size: 13.5px;
+  color: var(--gris);
+  font-weight: 500;
+  transition: 0.16s;
+}
+
+.compte-menu button:hover {
+  background: var(--gris-clair);
+  color: var(--noir);
+}
+
+.compte-menu button.actif {
+  background: var(--bleu-pale);
+  color: var(--bleu);
+  font-weight: 650;
+}
+
+.compte-menu .separateur {
+  height: 1px;
+  background: var(--bordure);
+  margin: 8px 4px;
+}
+
+.compte-menu button.sortie {
+  color: var(--rouge);
+}
+
+.compte-menu button.sortie:hover {
+  background: var(--rouge-pale);
+}
+
+.compte-menu-mobile {
+  display: none;
+  margin-bottom: 16px;
+}
+
+.compte-menu-mobile select {
+  width: 100%;
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r-sm);
+  padding: 11px 12px;
+  font-size: 14px;
+  background: #fff;
+  font-weight: 600;
+  color: var(--noir);
+}
+
+.compte-contenu {
+  min-width: 0;
+}
+
+/* prototype.css fixe `.carte-lo` à 290 px (ancien visuel de carte) : même correctif que l'admin. */
+.compte-contenu .carte-lo {
+  width: auto;
+}
+
+.compte-intro {
+  font-size: 13.5px;
+  color: var(--gris);
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.raccourcis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.raccourci {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r);
+  background: #fff;
+  transition: 0.18s;
+}
+
+.raccourci:hover {
+  border-color: var(--bleu);
+  box-shadow: var(--ombre);
+  transform: translateY(-1px);
+}
+
+.raccourci b {
+  font-size: 14px;
+  color: var(--noir);
+  font-weight: 650;
+}
+
+.raccourci span {
+  font-size: 12.5px;
+  color: var(--gris);
+}
+
+.favoris-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.favori {
+  border: 1px solid var(--bordure);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.favori img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: var(--gris-clair);
+}
+
+.favori .corps {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.favori .corps b {
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+@media (max-width: 768px) {
+  .compte-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .compte-menu {
+    display: none;
+  }
+
+  .compte-menu-mobile {
+    display: block;
+  }
+}
+
+/* ===== Repris de lo/responsive-fixes.css ===== */
+@media (max-width: 480px) {
+  .compte-menu-mobile select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: var(--r-sm);
+  }
+}

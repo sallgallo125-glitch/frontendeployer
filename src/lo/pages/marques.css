@@ -1,0 +1,267 @@
+/* ===== Repris de lo/accueil.css ===== */
+.mq-logo .logo-marque-texte {
+  font-size: 13px;
+}
+
+/* ============================================================================
+   MARQUES (/marques, /marque/$slug)
+   ============================================================================ */
+
+/* ===== Repris de styles.css ===== */
+/* Pages marques : /marques (liste) et /marque/:slug (une marque). */
+.titre-section {
+  font-family: var(--f-titre);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--bleu);
+  margin: 0;
+}
+
+.titre-groupe {
+  font-family: var(--f-titre);
+  font-size: 18px;
+  font-weight: 750;
+  color: var(--bleu);
+  margin: 30px 0 14px;
+}
+
+.marques-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.carte-marque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  background: var(--blanc);
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r);
+  text-align: center;
+  transition: 0.22s;
+}
+
+.carte-marque:hover {
+  border-color: var(--bleu);
+  box-shadow: var(--ombre-md);
+  transform: translateY(-3px);
+}
+
+.carte-marque-logo {
+  display: grid;
+  place-items: center;
+  height: 40px;
+}
+
+.carte-marque-logo img {
+  width: 110px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.carte-marque b {
+  font-family: var(--f-titre);
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--bleu);
+}
+
+.carte-marque small {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--gris);
+}
+
+/* Nom affiché à la place du logo pour les marques sans fichier officiel. */
+.logo-marque-texte {
+  font-family: var(--f-titre);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--bleu);
+}
+
+.marque-tete {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 24px;
+  margin-bottom: 30px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+  box-shadow: var(--ombre);
+}
+
+.marque-tete-logo {
+  display: grid;
+  place-items: center;
+  width: 180px;
+  height: 80px;
+  padding: 10px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r);
+}
+
+.marque-tete-logo img {
+  width: 150px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.marque-tete .logo-marque-texte {
+  font-size: 24px;
+}
+
+.marque-tete > div {
+  flex: 1 1 320px;
+}
+
+.marque-tete p {
+  margin: 10px 0 14px;
+  font-size: 14px;
+  color: #37415c;
+}
+
+.marque-tete .pill {
+  margin-top: 8px;
+}
+
+.marque-tete-liens {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.marque-produits-tete {
+  margin-bottom: 18px;
+}
+
+.marque-vide {
+  padding: 24px;
+  background: var(--blanc);
+  border: 1px dashed var(--bordure);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+
+.marque-vide p {
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: #37415c;
+}
+
+.marque-vide .marque-tete-liens {
+  justify-content: center;
+}
+
+.marque-retour {
+  margin-top: 26px;
+}
+
+/* Page d'une marque (boutique filtrée sur la marque) : en-tête compact au-dessus des filtres. */
+.marque-entete {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 4px 0 20px;
+  padding: 16px 20px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+}
+
+.marque-entete-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 64px;
+  padding: 8px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r);
+}
+
+.marque-entete-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.marque-entete-texte {
+  flex: 1;
+  min-width: 0;
+}
+
+.marque-entete h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--bleu);
+}
+
+.marque-entete p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #37415c;
+}
+
+.marque-entete .pill {
+  margin-top: 6px;
+}
+
+.marque-entete-sav {
+  flex: none;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--bleu);
+}
+
+@media (max-width: 600px) {
+  .marque-entete {
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .marque-entete-logo {
+    width: 64px;
+    height: 48px;
+    padding: 6px;
+  }
+
+  .marque-entete-logo .logo-marque-texte {
+    font-size: 12px;
+  }
+
+  .marque-entete h1 {
+    font-size: 1.3rem;
+  }
+
+  .marque-entete p {
+    font-size: 12.5px;
+  }
+
+  /* Sur mobile, le SAV reste dans le menu et le pied de page : l'en-tête garde sa place. */
+  .marque-entete-sav {
+    display: none;
+  }
+}
+
+.squelette-marque {
+  height: 104px;
+}
+
+.squelette-marque-tete {
+  height: 132px;
+  margin-bottom: 30px;
+}
+
+.squelette-produit {
+  height: 320px;
+}

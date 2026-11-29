@@ -1,0 +1,130 @@
+/* ============ ANIMATIONS DE L'ACCUEIL (référence : Apple) ============
+   Sobres et courtes : seulement transform et opacity (pas de recalcul de mise en page),
+   une seule fois par bloc, coupées par « réduire les animations ».
+   Les apparitions sont posées par useApparitionAuDefilement (src/lib). */
+
+/* Section qui entre à l'écran : fondu et montée de 28 px. */
+.apparitions .apparition {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.apparitions .apparition.vu {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cartes des grilles : en cascade, 60 ms d'écart, après la section. */
+.apparitions .apparition :is(.cats, .confiance .container, .prods, .temoins, .blog-grille) > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 0.55s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition-delay: calc(0.12s + var(--rang, 0) * 60ms);
+}
+.apparitions .apparition.vu :is(.cats, .confiance .container, .prods, .temoins, .blog-grille) > * {
+  opacity: 1;
+  transform: none;
+}
+/* Une fois arrivées, les cartes gardent leurs propres effets de survol sans délai. */
+.apparitions .apparition.vu :is(.cats, .prods) > *:hover {
+  transition-delay: 0s;
+}
+
+/* Carrousel : zoom lent sur la vue affichée (effet Ken Burns). */
+.hd-vue {
+  overflow: hidden;
+}
+.hd-vue.on img {
+  animation: lo-zoom-lent 8s ease-out both;
+}
+@keyframes lo-zoom-lent {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Univers : l'icône se soulève et grossit légèrement au survol. */
+@media (hover: hover) {
+  .cat-carte:hover .em {
+    transform: translateY(-4px) scale(1.06);
+  }
+}
+
+/* Boutons de l'accueil (référence Megastore) : le bleu remplit le bouton contour
+   de gauche à droite ; un reflet traverse le bouton rouge ; la flèche « Voir tout » avance. */
+#accueil .btn-ob {
+  background-color: #fff;
+  background-image: linear-gradient(var(--bleu), var(--bleu));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition:
+    background-size 0.4s ease-in-out,
+    color 0.4s ease-in-out;
+}
+#accueil .btn-ob:hover {
+  background-color: #fff;
+  background-image: linear-gradient(var(--bleu), var(--bleu));
+  background-size: 100% 100%;
+  color: #fff;
+}
+#accueil .btn-r {
+  position: relative;
+  overflow: hidden;
+}
+#accueil .btn-r::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+#accueil .btn-r:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.7s ease-in-out;
+}
+#accueil .lien-plus > :last-child {
+  transition: transform 0.25s ease;
+}
+#accueil .lien-plus:hover > :last-child {
+  transform: translateX(4px);
+}
+
+/* En-tête collé (toutes les pages) : quand on a défilé, il redescend en glissant. */
+.entete.colle {
+  animation: lo-entete-glisse 0.35s ease-out;
+}
+@keyframes lo-entete-glisse {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entete.colle {
+    animation: none;
+  }
+  #accueil .btn-ob,
+  #accueil .lien-plus > :last-child {
+    transition: none;
+  }
+  #accueil .btn-r::after {
+    display: none;
+  }
+  .apparitions .apparition,
+  .apparitions .apparition :is(.cats, .confiance .container, .prods, .temoins, .blog-grille) > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hd-vue.on img {
+    animation: none;
+  }
+}

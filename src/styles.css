@@ -1,0 +1,667 @@
+/* Google Fonts import - must be first */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Lato:wght@300;400;700&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+/* Styles du site : base commune -> composants -> pages (du général au particulier) */
+@import "./lo/base.css";
+@import "./lo/composants/header.css";
+@import "./lo/composants/mega-menu.css";
+@import "./components/catalog/ProductCard.css";
+@import "./lo/composants/carte-produit.css";
+@import "./lo/composants/carte-code-numerique.css";
+@import "./lo/composants/footer.css";
+@import "./lo/composants/chatbot.css";
+@import "./lo/composants/cookies.css";
+@import "./lo/composants/newsletter.css";
+@import "./lo/pages/accueil.css";
+@import "./lo/composants/apparitions.css";
+@import "./lo/pages/fiche-produit.css";
+@import "./lo/pages/fiche-produit-refonte.css";
+@import "./lo/pages/lo-plus.css";
+@import "./lo/pages/livraison.css";
+@import "./lo/pages/a-propos.css";
+@import "./lo/pages/faq.css";
+@import "./lo/pages/legal.css";
+@import "./lo/pages/marques.css";
+@import "./lo/pages/blog.css";
+@import "./lo/pages/offres.css";
+@import "./lo/pages/contact.css";
+@import "./lo/pages/sav-app.css";
+@import "./lo/pages/sav.css";
+@import "./lo/pages/recherche.css";
+@import "./lo/pages/compte.css";
+@import "./lo/pages/auth.css";
+@import "./lo/pages/revendeur.css";
+@import "./lo/pages/entreprise.css";
+@import "./lo/pages/certification.css";
+@import "./lo/pages/admin.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --guide-x: 12px;
+  --bleu: #4754a4;
+  --bleu-fonce: #3f478d;
+  --bleu-clair: #5965b0;
+  --bleu-pale: #eef2fb;
+  --rouge: #de2e26;
+  --rouge-doux: #e85a5a;
+  --rouge-fonce: #c92720;
+  --rouge-pale: #fdf0f2;
+  --grad-rouge: var(--rouge);
+  --grad-bleu: var(--bleu);
+  --vert: #16a34a;
+  --or: #f59e0b;
+  --gris: #64748b;
+  --gris-clair: #f8fafc;
+  --bordure: #e2e8f0;
+  --blanc: #fff;
+  --noir: #1a1d24;
+  --r: 8px;
+  --r-sm: 6px;
+  --r-lg: 12px;
+  --ombre: 0 2px 8px rgba(0,0,0,.07);
+  --ombre-md: 0 6px 20px rgba(0,0,0,.09);
+  --ombre-lg: 0 14px 40px rgba(0,0,0,.12);
+  --f-titre: 'Inter', system-ui, sans-serif;
+  --f-corps: 'Inter', system-ui, sans-serif;
+}
+
+/* Accueil : carrousel sur le fond de la page (sans le bandeau bleu), marges resserrées et fondu
+   entre les vues. Les sélecteurs passent par #accueil pour primer sur `#accueil section` du
+   prototype, sans toucher aux heros bleus des pages SAV et confirmation de commande. */
+#accueil .hero {
+  padding-top: clamp(16px, 2vw, 28px);
+  padding-bottom: clamp(16px, 2vw, 28px);
+  background: transparent;
+  color: inherit;
+}
+#accueil .hero::before {
+  display: none;
+}
+#accueil .hero-in {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+#accueil .hero-diapo {
+  margin-top: 0;
+  border: 1px solid var(--bordure);
+  background: var(--gris-clair);
+  box-shadow: var(--ombre-md);
+}
+#accueil .hd-piste {
+  display: grid;
+}
+#accueil .hd-vue {
+  display: block;
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+#accueil .hd-vue.on {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #accueil .hd-vue {
+    transition: none;
+  }
+}
+
+@keyframes mqdefil {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============ DUO COMPACT FIDÉLITÉ LO+ / CARTE CADEAU (accueil) ============ */
+.duo-promo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .duo-promo {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .duo-promo {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+.dp-carte {
+  color: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  aspect-ratio: 1.87/1;
+  /* Laisser l'image de fond inline du JSX s'afficher */
+}
+
+.dp-carte:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.dp-txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.dp-txt h3 {
+  font-family: var(--f-titre);
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.3;
+  margin-bottom: 7px;
+}
+
+.dp-txt p {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.55;
+}
+
+.carte-lo .num {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  margin-bottom: 0;
+  font-family: monospace;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 0.7;
+}
+
+.carte-lo .cb {
+  display: flex;
+  justify-content: space-between;
+  font-size: 5.5px;
+  align-items: center;
+  gap: 2px;
+  margin-top: 0;
+}
+
+.carte-lo .cb span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 45%;
+  text-align: center;
+  line-height: 1;
+}
+
+.carte-lo .cb b {
+  font-size: 6.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  line-height: 1;
+}
+
+/* Mobile optimizations for Duo Promo */
+@media (max-width: 768px) {
+
+.dp-carte {
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+.dp-carte {
+    padding: 12px 10px;
+    gap: 10px;
+  }
+
+}
+
+/* Accueil : logos des partenaires officiels, à la place des pastilles rondes à initiales.
+   Le nom de la marque suit en texte : l'image est décorative (alt vide). */
+.a5-logo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 52px;
+}
+.a5-logo img {
+  width: 80%;
+  height: 40px;
+  object-fit: contain;
+  transition: transform 0.26s;
+}
+
+/* Le preflight Tailwind applique line-height:inherit (1.6) aux <button>, alors que
+   le prototype les laisse en line-height:normal. Sans ça les boutons sont ~4px
+   plus hauts que dans le prototype. Les <a class="btn"> héritent bien de 1.6. */
+button.btn {
+  line-height: normal;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+    font-family: var(--f-corps);
+    color: var(--noir);
+    background: var(--blanc);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a,
+  a:link,
+  a:visited,
+  a:hover,
+  a:active,
+  a:focus {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0 0 0.75em;
+    line-height: 1.15;
+    font-family: var(--f-titre);
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 3vw, 3.2rem);
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 2.4vw, 2.7rem);
+  }
+
+  h3 {
+    font-size: clamp(1.3rem, 1.8vw, 1.8rem);
+  }
+
+  .container {
+    max-width: var(--largeur-page);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--espace-page);
+    padding-right: var(--espace-page);
+  }
+
+  section {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+
+  .sec-tete {
+    margin-bottom: 26px;
+  }
+
+  .btn {
+    letter-spacing: 0.01em;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-radius: 12px;
+  }
+
+  .btn-sm {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .prod,
+  .cat-carte,
+  .marque,
+  .conf,
+  .recomp-c,
+  .bloc-demi,
+  .showroom,
+  .promo-bandeau,
+  .duo-promo .dp-carte {
+    border-radius: 14px;
+  }
+
+  .prod {
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+  }
+
+  .gift-icon {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    font-size: clamp(4rem, 8vw, 7rem);
+    background: linear-gradient(135deg, rgba(71, 84, 164, 0.18), rgba(222, 46, 38, 0.2));
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .prod-img {
+    min-height: 200px;
+  }
+
+  .prod-corps {
+    padding: 8px 8px 6px;
+  }
+
+  .prod-corps h3 {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 5px;
+  }
+
+  .prods,
+  .cats,
+  .marques,
+  .recomp,
+  .duo-promo,
+  .fid-simu,
+  .demi-lay,
+  .duo-promo,
+  .checkout-layout {
+    gap: 18px;
+  }
+
+  .page {
+    min-height: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  :root {
+    --guide-x: 16px;
+  }
+
+}
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * Updated to use LO Multimédia color variables from prototype.css
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--r-sm));
+  --radius-md: calc(var(--r));
+  --radius-lg: calc(var(--r-lg));
+  --radius-xl: calc(var(--r) + 4px);
+  --radius-2xl: calc(var(--r) + 8px);
+  --radius-3xl: calc(var(--r) + 12px);
+  --radius-4xl: calc(var(--r) + 16px);
+  
+  /* LO Multimédia Colors */
+  --color-primary: var(--bleu);
+  --color-primary-foreground: var(--blanc);
+  --color-secondary: var(--bleu-clair);
+  --color-secondary-foreground: var(--blanc);
+  --color-accent: var(--rouge);
+  --color-accent-foreground: var(--blanc);
+  --color-destructive: var(--rouge-fonce);
+  --color-destructive-foreground: var(--blanc);
+  --color-background: var(--blanc);
+  --color-foreground: var(--noir);
+  --color-card: var(--blanc);
+  --color-card-foreground: var(--noir);
+  --color-popover: var(--blanc);
+  --color-popover-foreground: var(--noir);
+  --color-muted: var(--gris-clair);
+  --color-muted-foreground: var(--gris);
+  --color-border: var(--bordure);
+  --color-input: var(--bordure);
+  --color-ring: var(--bleu-clair);
+  --color-ring-offset-background: var(--blanc);
+  
+  /* Additional LO colors */
+  --color-bleu-fonce: var(--bleu-fonce);
+  --color-bleu-pale: var(--bleu-pale);
+  --color-rouge-doux: var(--rouge-doux);
+  --color-rouge-pale: var(--rouge-pale);
+  --color-gris-clair: var(--gris-clair);
+  --color-vert: var(--vert);
+  --color-or: var(--or);
+}
+
+.dark {
+  /* Dark mode using LO colors adapted */
+  --color-background: var(--bleu-fonce);
+  --color-foreground: var(--blanc);
+  --color-card: var(--bleu);
+  --color-card-foreground: var(--blanc);
+  --color-popover: var(--bleu);
+  --color-popover-foreground: var(--blanc);
+  --color-primary: var(--bleu-clair);
+  --color-primary-foreground: var(--blanc);
+  --color-secondary: var(--bleu-pale);
+  --color-secondary-foreground: var(--bleu-fonce);
+  --color-muted: rgba(255, 255, 255, 0.1);
+  --color-muted-foreground: rgba(255, 255, 255, 0.6);
+  --color-accent: var(--rouge-doux);
+  --color-accent-foreground: var(--blanc);
+  --color-destructive: var(--rouge);
+  --color-destructive-foreground: var(--blanc);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-input: rgba(255, 255, 255, 0.15);
+  --color-ring: var(--bleu-clair);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--f-corps);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--f-titre);
+  }
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+.conf .ic {
+  color: var(--bleu);
+}
+
+/* ============================================================================
+   PRIORITÉ 1 & 2 : OPTIMISATIONS MOBILES AVANCÉES (< 768px)
+   ============================================================================ */
+
+/* ── 1. RÉDUCTION DES ESPACEMENTS ENTRE SECTIONS SUR MOBILE ── */
+@media (max-width: 768px) {
+  section {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+
+  /* Sections avec padding inline spécifique - réduction pour mobile */
+  section[style*="padding:"] {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+
+  /* Fond gris pour les sections alternées */
+  .fond-gris {
+    background: var(--gris-clair, #f4f5f7);
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+
+  .sec-tete {
+    margin-bottom: 16px !important;
+  }
+
+}
+
+/* ── 2. FILTRES DÉFILANTS HORIZONTAUX MOBILE (CHIPS HORIZONTAL SCROLL) ── */
+@media (max-width: 768px) {
+  .filtres {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    gap: 8px !important;
+    margin-bottom: 16px !important;
+    padding: 2px 4px 8px 4px !important;
+  }
+  .filtres::-webkit-scrollbar {
+    display: none !important;
+  }
+  .filtres button,
+  .filtres a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 7px 14px !important;
+    font-size: 12.5px !important;
+    border-radius: 20px !important;
+  }
+}
+
+/* ── 3. OPTIMISATION DU HEADER MOBILE ── */
+
+/* ── 4. BARRE DE RÉASSURANCE MOBILE HORIZONTALE (Gain ~250px) ── */
+@media (max-width: 768px) {
+  .confiance {
+    padding: 10px 0 !important;
+    overflow: hidden !important;
+  }
+  .confiance .container {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    gap: 10px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .confiance .container::-webkit-scrollbar {
+    display: none !important;
+  }
+  .conf {
+    flex: 0 0 auto !important;
+    min-width: 210px !important;
+    padding: 8px 12px !important;
+    gap: 10px !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+  }
+  .conf .ic {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 16px !important;
+    border-radius: 8px !important;
+  }
+  .conf b {
+    font-size: 12px !important;
+    display: block !important;
+  }
+  .conf small {
+    font-size: 10px !important;
+    display: block !important;
+  }
+}
+
+/* Espace pour la sticky bar de la fiche produit : réservé en fin de page
+   (body), dans src/lo/pages/fiche-produit-refonte.css. */
+
+/* ── 2. ACCORDÉONS FOOTER SUR MOBILE ── */
+

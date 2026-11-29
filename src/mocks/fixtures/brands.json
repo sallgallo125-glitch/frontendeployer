@@ -1,0 +1,359 @@
+[
+  {
+    "id": "brand-hp",
+    "name": "HP",
+    "slug": "hp",
+    "logoUrl": "/logos/partenaires/hp.svg",
+    "description": "PC, imprimantes, consommables",
+    "featured": true,
+    "partnerLabel": "Partenaire Gold",
+    "seoTitle": "HP chez LO Multimédia — PC, imprimantes, consommables"
+  },
+  {
+    "id": "brand-lenovo",
+    "name": "Lenovo",
+    "slug": "lenovo",
+    "logoUrl": "/logos/partenaires/lenovo.svg",
+    "description": "ThinkPad, IdeaPad, SAV agréé",
+    "featured": true,
+    "partnerLabel": "Revendeur agréé",
+    "seoTitle": "Lenovo au Sénégal — ThinkPad, IdeaPad, SAV agréé"
+  },
+  {
+    "id": "brand-asus",
+    "name": "ASUS",
+    "slug": "asus",
+    "logoUrl": "/logos/partenaires/asus.svg",
+    "description": "PC Gamer, ZenBook, Vivobook",
+    "featured": true,
+    "partnerLabel": "Partenaire officiel",
+    "seoTitle": "ASUS à Dakar — PC Gamer, ZenBook, Vivobook"
+  },
+  {
+    "id": "brand-apple",
+    "name": "Apple",
+    "slug": "apple",
+    "logoUrl": "/logos/partenaires/apple.svg",
+    "description": "Revendeur agréé Sénégal",
+    "featured": true,
+    "partnerLabel": "Revendeur agréé",
+    "seoTitle": "Apple au Sénégal — revendeur agréé LO Multimédia"
+  },
+  {
+    "id": "brand-samsung",
+    "name": "Samsung",
+    "slug": "samsung",
+    "logoUrl": "/logos/partenaires/samsung.svg",
+    "description": "Smartphones, TV, électroménager",
+    "featured": true,
+    "seoTitle": "Samsung à Dakar — smartphones, TV, électroménager"
+  },
+  {
+    "id": "brand-starlink",
+    "name": "Starlink",
+    "slug": "starlink",
+    "logoUrl": "/logos/partenaires/starlink.svg",
+    "description": "Kit complet + installation",
+    "featured": true,
+    "partnerLabel": "Installateur agréé",
+    "seoTitle": "Starlink au Sénégal — installation et kit complet"
+  },
+  {
+    "id": "brand-tenda",
+    "name": "Tenda",
+    "slug": "tenda",
+    "logoUrl": "/logos/partenaires/tenda.svg",
+    "description": "Routeurs, switch, Wi-Fi pro",
+    "featured": true,
+    "partnerLabel": "Distributeur réseau",
+    "seoTitle": "Tenda — routeurs, switch, Wi-Fi professionnel"
+  },
+  {
+    "id": "brand-kaspersky",
+    "name": "Kaspersky",
+    "slug": "kaspersky",
+    "logoUrl": "/logos/partenaires/kaspersky.svg",
+    "description": "Licences antivirus officielles",
+    "featured": true,
+    "partnerLabel": "Distributeur licences",
+    "seoTitle": "Kaspersky Sénégal — licences antivirus officielles"
+  },
+  {
+    "id": "brand-mpower",
+    "name": "MPower",
+    "slug": "mpower",
+    "description": "Onduleurs et énergie",
+    "featured": false
+  },
+  {
+    "id": "brand-ad-link",
+    "name": "AD-Link",
+    "slug": "ad-link",
+    "description": "Réseau et connectique",
+    "featured": false
+  },
+  {
+    "id": "brand-canon",
+    "name": "Canon",
+    "slug": "canon",
+    "logoUrl": "/logos/marques/canon.svg",
+    "description": "Imprimantes, photo, scanners",
+    "featured": false
+  },
+  {
+    "id": "brand-hikvision",
+    "name": "Hikvision",
+    "slug": "hikvision",
+    "logoUrl": "/logos/marques/hikvision.svg",
+    "description": "Vidéosurveillance IP",
+    "featured": false
+  },
+  {
+    "id": "brand-epson",
+    "name": "Epson",
+    "slug": "epson",
+    "logoUrl": "/logos/marques/epson.svg",
+    "description": "Imprimantes EcoTank, projecteurs",
+    "featured": false
+  },
+  {
+    "id": "brand-logitech",
+    "name": "Logitech",
+    "slug": "logitech",
+    "logoUrl": "/logos/marques/logitech.svg",
+    "description": "Claviers, souris, visio",
+    "featured": false
+  },
+  {
+    "id": "brand-ubiquiti",
+    "name": "Ubiquiti",
+    "slug": "ubiquiti",
+    "logoUrl": "/logos/marques/ubiquiti.svg",
+    "description": "UniFi, Wi-Fi opérateur",
+    "featured": false
+  },
+  {
+    "id": "brand-mikrotik",
+    "name": "MikroTik",
+    "slug": "mikrotik",
+    "logoUrl": "/logos/marques/mikrotik.svg",
+    "description": "Routeurs et switch pro",
+    "featured": false
+  },
+  {
+    "id": "brand-tp-link",
+    "name": "TP-Link",
+    "slug": "tp-link",
+    "logoUrl": "/logos/marques/tplink.svg",
+    "description": "Wi-Fi, CPL, caméras",
+    "featured": false
+  },
+  {
+    "id": "brand-jabra",
+    "name": "Jabra",
+    "slug": "jabra",
+    "logoUrl": "/logos/marques/jabra.svg",
+    "description": "Casques et audio pro",
+    "featured": false
+  },
+  {
+    "id": "brand-wiwu",
+    "name": "WIWU",
+    "slug": "wiwu",
+    "description": "Accessoires et housses",
+    "featured": false
+  },
+  {
+    "id": "brand-eardon",
+    "name": "Eardon",
+    "slug": "eardon",
+    "description": "Écouteurs et audio",
+    "featured": false
+  },
+  {
+    "id": "brand-xiaomi",
+    "name": "Xiaomi",
+    "slug": "xiaomi",
+    "logoUrl": "/logos/marques/xiaomi.svg",
+    "description": "Mi : mobile et maison",
+    "featured": false
+  },
+  {
+    "id": "brand-tecno",
+    "name": "Tecno",
+    "slug": "tecno",
+    "logoUrl": "/logos/marques/tecno.svg",
+    "description": "Smartphones grand public",
+    "featured": false
+  },
+  {
+    "id": "brand-ingelec",
+    "name": "Ingelec",
+    "slug": "ingelec",
+    "logoUrl": "/logos/marques/ingelec.png",
+    "description": "Appareillage électrique",
+    "featured": false
+  },
+  {
+    "id": "brand-syon",
+    "name": "Syon",
+    "slug": "syon",
+    "description": "Chaîne de valeur énergie",
+    "featured": false
+  },
+  {
+    "id": "brand-nexans",
+    "name": "Nexans",
+    "slug": "nexans",
+    "logoUrl": "/logos/marques/nexans.svg",
+    "description": "Câbles et fibre optique",
+    "featured": false
+  },
+  {
+    "id": "brand-legrand",
+    "name": "Legrand",
+    "slug": "legrand",
+    "logoUrl": "/logos/marques/legrand.svg",
+    "description": "Électricité et VDI",
+    "featured": false
+  },
+  {
+    "id": "brand-apc",
+    "name": "APC",
+    "slug": "apc",
+    "logoUrl": "/logos/marques/apc.svg",
+    "description": "Onduleurs et baies",
+    "featured": false
+  },
+  {
+    "id": "brand-lightwave",
+    "name": "LightWave",
+    "slug": "lightwave",
+    "description": "Éclairage intelligent",
+    "featured": false
+  },
+  {
+    "id": "brand-qnap",
+    "name": "QNAP",
+    "slug": "qnap",
+    "logoUrl": "/logos/marques/qnap.svg",
+    "description": "Serveurs NAS",
+    "featured": false
+  },
+  {
+    "id": "brand-synology",
+    "name": "Synology",
+    "slug": "synology",
+    "logoUrl": "/logos/marques/synology.svg",
+    "description": "NAS et sauvegarde",
+    "featured": false
+  },
+  {
+    "id": "brand-belkin",
+    "name": "Belkin",
+    "slug": "belkin",
+    "logoUrl": "/logos/marques/belkin.svg",
+    "description": "Chargeurs et adaptateurs",
+    "featured": false
+  },
+  {
+    "id": "brand-brother",
+    "name": "Brother",
+    "slug": "brother",
+    "logoUrl": "/logos/marques/brother.svg",
+    "description": "Imprimantes et étiqueteuses",
+    "featured": false
+  },
+  {
+    "id": "brand-boya",
+    "name": "Boya",
+    "slug": "boya",
+    "description": "Micros pour créateurs",
+    "featured": false
+  },
+  {
+    "id": "brand-dji",
+    "name": "DJI",
+    "slug": "dji",
+    "logoUrl": "/logos/marques/dji.svg",
+    "description": "Drones et stabilisateurs",
+    "featured": false
+  },
+  {
+    "id": "brand-insta360",
+    "name": "Insta360",
+    "slug": "insta360",
+    "logoUrl": "/logos/marques/insta360.svg",
+    "description": "Caméras 360°",
+    "featured": false
+  },
+  {
+    "id": "brand-cisco",
+    "name": "Cisco",
+    "slug": "cisco",
+    "logoUrl": "/logos/marques/cisco.svg",
+    "description": "Réseau et sécurité entreprise",
+    "featured": false
+  },
+  {
+    "id": "brand-jbl",
+    "name": "JBL",
+    "slug": "jbl",
+    "logoUrl": "/logos/marques/jbl.svg",
+    "description": "Enceintes et casques",
+    "featured": false
+  },
+  {
+    "id": "brand-bose",
+    "name": "Bose",
+    "slug": "bose",
+    "logoUrl": "/logos/marques/bose.svg",
+    "description": "Audio haut de gamme",
+    "featured": false
+  },
+  {
+    "id": "brand-sony",
+    "name": "Sony",
+    "slug": "sony",
+    "logoUrl": "/logos/marques/sony.svg",
+    "description": "Photo, audio, gaming",
+    "featured": false
+  },
+  {
+    "id": "brand-elactron",
+    "name": "Elactron",
+    "slug": "elactron",
+    "description": "Électronique et énergie",
+    "featured": false
+  },
+  {
+    "id": "brand-astech",
+    "name": "Astech",
+    "slug": "astech",
+    "description": "Solutions techniques",
+    "featured": false
+  },
+  {
+    "id": "brand-hisense",
+    "name": "Hisense",
+    "slug": "hisense",
+    "logoUrl": "/logos/marques/hisense.svg",
+    "description": "TV et électroménager",
+    "featured": false
+  },
+  {
+    "id": "brand-hiksemi",
+    "name": "HikSemi",
+    "slug": "hiksemi",
+    "description": "Stockage et mémoire",
+    "featured": false
+  },
+  {
+    "id": "brand-crucial",
+    "name": "Crucial",
+    "slug": "crucial",
+    "logoUrl": "/logos/marques/crucial.png",
+    "description": "SSD et barrettes RAM",
+    "featured": false
+  }
+]

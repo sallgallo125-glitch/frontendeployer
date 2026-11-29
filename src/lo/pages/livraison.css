@@ -1,0 +1,368 @@
+/* ===== Repris de lo/prototype.css ===== */
+/* ============ V4 — CARTE BOUTIQUES + CALCULATEUR LIVRAISON ============ */
+
+@media(max-width:768px) {
+  .livr-lay {
+    grid-template-columns: 1fr
+  }
+}
+
+.mapbox-tete h3 {
+  font-family: var(--f-titre);}
+
+.calc-pts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--rouge-pale);
+  border-radius: var(--r-sm);
+  padding: 9px 13px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rouge-fonce)
+}
+
+/* ============================================================================
+   LIVRAISON & BOUTIQUES (/livraison) — carte, zones, calculateur
+   ============================================================================ */
+
+/* ===== Repris de lo/devb-pages.css ===== */
+/* ============ LIVRAISON : carte boutiques, zones et calculateur ============ */
+.livr-lay {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 940px) {
+  .livr-lay {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Modes de rÃ©ception --- */
+.livr-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 780px) {
+  .livr-modes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.livr-mode {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r);
+  box-shadow: var(--ombre);
+  padding: 20px;
+  text-align: center;
+}
+
+.livr-mode .mem {
+  font-size: 26px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.livr-mode b {
+  display: block;
+  font-size: 15px;
+  color: var(--bleu);
+  font-weight: 700;
+}
+
+.livr-mode .eta {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--rouge);
+}
+
+.livr-mode small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+/* --- Tableau des zones --- */
+.livr-zones {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r);
+  box-shadow: var(--ombre);
+  overflow-x: auto;
+}
+
+.livr-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.livr-table th {
+  text-align: left;
+  padding: 13px 16px;
+  background: var(--bleu-pale, #eef2fb);
+  color: var(--bleu);
+  font-weight: 700;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.livr-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--bordure);
+  color: #4a5266;
+  vertical-align: top;
+}
+
+.livr-table tr:last-child td {
+  border-bottom: none;
+}
+
+.livr-table td b {
+  display: block;
+  color: var(--bleu);
+  font-weight: 700;
+}
+
+.livr-table td small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--gris);
+}
+
+.pill-lo {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pill-lo.ok {
+  background: #e8f6ee;
+  color: #0b6b3c;
+}
+
+.pill-lo.ko {
+  background: var(--gris-clair, #f2f4f8);
+  color: var(--gris);
+}
+
+/* --- Carte des boutiques --- */
+.mapbox-lo {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r);
+  padding: 22px;
+  box-shadow: var(--ombre);
+}
+
+.mapbox-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.mapbox-tete h3 {
+  font-size: 20px;
+  color: var(--bleu);
+  font-weight: 700;
+}
+
+.mapbox-tete small {
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.legende-lo {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--gris);
+  margin-bottom: 14px;
+}
+
+.legende-lo span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legende-lo i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legende-lo i.r {
+  background: var(--rouge);
+}
+
+.legende-lo i.b {
+  background: var(--bleu);
+}
+
+.legende-lo i.z {
+  background: rgb(46 86 192 / 20%);
+  border: 1.5px dashed var(--bleu-clair, #2e56c0);
+}
+
+.boutiques-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* --- Calculateur de frais --- */
+.calcbox-lo {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r);
+  padding: 24px;
+  box-shadow: var(--ombre);
+}
+
+.calcbox-lo h3 {
+  font-size: 20px;
+  color: var(--bleu);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.calcbox-lo .calc-st {
+  font-size: 12.5px;
+  color: var(--gris);
+  margin-bottom: 18px;
+}
+
+.modes-lo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+@media (max-width: 520px) {
+  .modes-lo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mode-lo {
+  border: 2px solid var(--bordure);
+  border-radius: var(--r);
+  padding: 11px 9px;
+  text-align: center;
+  transition: 0.22s;
+  background: #fff;
+  cursor: pointer;
+}
+
+.mode-lo:hover {
+  border-color: var(--bleu-clair, #2e56c0);
+}
+
+.mode-lo.on {
+  border-color: var(--bleu);
+  background: var(--bleu-pale, #eef2fb);
+}
+
+.mode-lo .mem {
+  font-size: 18px;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.mode-lo b {
+  display: block;
+  font-size: 12px;
+  color: var(--bleu);
+  font-weight: 700;
+}
+
+.mode-lo small {
+  font-size: 10px;
+  color: var(--gris);
+}
+
+.calc-recap-lo {
+  background: var(--gris-clair, #f2f4f8);
+  border-radius: var(--r);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.calc-recap-lo .cl {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  padding: 6px 0;
+  color: #3a4152;
+}
+
+.calc-recap-lo .cl b {
+  color: var(--bleu);
+  text-align: right;
+}
+
+.calc-recap-lo .ctotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 9px;
+  padding-top: 12px;
+  border-top: 2px solid var(--bordure);
+}
+
+.calc-recap-lo .ctotal b {
+  font-size: 14px;
+  color: var(--bleu);
+}
+
+.calc-recap-lo .ctotal .prix-lo {
+  font-size: 21px;
+}
+
+.calc-note-lo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--rouge-pale, #fdecec);
+  border-radius: var(--r);
+  padding: 9px 13px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rouge-fonce, #a01d1d);
+}
+
+.calc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.calc-mention {
+  font-size: 11.5px;
+  color: var(--gris);
+  margin-top: 10px;
+  line-height: 1.6;
+}

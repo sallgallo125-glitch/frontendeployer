@@ -1,0 +1,323 @@
+/* Carte produit commune — boutique (/shop) et accueil (composant CarteProduit). */
+.br-carte {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: box-shadow .2s
+}
+
+.br-carte:hover {
+  box-shadow: var(--ombre)
+}
+
+.br-image {
+  position: relative;
+  aspect-ratio: 1;
+  background: #fff
+}
+
+.br-image a {
+  display: block;
+  width: 100%;
+  height: 100%
+}
+
+/* La photo couvre tout le carré (bords en trop rognés, centrée) : plus de bandes vides. */
+.br-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center
+}
+
+.br-emoji {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 3rem
+}
+
+.br-favori {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--bordure);
+  background: #fff;
+  color: var(--bleu);
+  cursor: pointer
+}
+
+.br-favori.actif {
+  color: var(--rouge)
+}
+
+.br-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  flex: 1
+}
+
+.br-marque {
+  align-self: flex-start;
+  font-size: .7rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  padding: 2px 8px
+}
+
+.br-nom {
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden
+}
+
+.br-avis {
+  font-size: .72rem;
+  color: var(--gris);
+  display: flex;
+  gap: 4px
+}
+
+.br-avis .etoiles {
+  color: #f5a623
+}
+
+.br-pied {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px
+}
+
+.br-prix {
+  display: flex;
+  flex-direction: column
+}
+
+.br-prix b {
+  color: var(--bleu);
+  font-size: 1rem
+}
+
+.br-prix s {
+  font-size: .72rem;
+  color: var(--gris)
+}
+
+.br-panier {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bleu);
+  color: #fff;
+  cursor: pointer
+}
+
+.br-panier:disabled {
+  opacity: .6;
+  cursor: wait
+}
+
+.br-panier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center
+}
+
+.br-panier-attente {
+  animation: br-tourner .8s linear infinite
+}
+
+@keyframes br-tourner {
+  to {
+    transform: rotate(360deg)
+  }
+}
+
+/* Cartes : prix sur sa ligne, puis « Détails » et « Ajouter » côte à côte. */
+.br-pied {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px
+}
+
+.br-boutons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px
+}
+
+.br-details,
+.br-boutons .br-panier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  height: 38px;
+  padding: 0 8px;
+  font-size: .82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  white-space: nowrap
+}
+
+.br-details {
+  color: var(--bleu);
+  background: #fff;
+  border: 1.5px solid var(--bleu);
+  text-decoration: none;
+  transition: background .15s, color .15s
+}
+
+.br-details:hover {
+  background: var(--bleu);
+  color: #fff
+}
+
+.br-boutons a.br-details {
+  color: var(--bleu)
+}
+
+.br-boutons a.br-details:hover {
+  color: #fff
+}
+
+/* ---------- Grilles de l'accueil (.prods) : adaptées à chaque largeur d'écran ---------- */
+/* Les anciennes feuilles passaient de 2 colonnes (≤ 768 px) à 5 colonnes forcées. */
+@media (min-width: 601px) and (max-width: 768px) {
+  .prods {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .prods {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px;
+  }
+}
+
+/* Nom : toujours 2 lignes pleines, jamais une 3e ligne coupée à moitié. */
+.prods .br-nom {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: calc(1.35em * 2);
+  min-height: calc(1.35em * 2);
+}
+
+/* Petits écrans : textes resserrés, boutons l'un au-dessus de l'autre. */
+@media (max-width: 480px) {
+  .prods .br-corps {
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .prods .br-nom {
+    font-size: .74rem;
+  }
+
+  .prods .br-prix b {
+    font-size: .92rem;
+  }
+
+  .prods .br-boutons {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .prods .br-details,
+  .prods .br-boutons .br-panier {
+    height: 36px;
+    font-size: .8rem;
+  }
+}
+
+/* Promotion (contrat ERP 1.5.0) : badge et échéance envoyés par l'ERP, jamais calculés. */
+.br-remise {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--rouge);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 800
+}
+
+.br-fin-promo {
+  font-size: .7rem;
+  color: var(--rouge);
+  font-weight: 600
+}
+
+/* Équivalent indicatif dans la devise choisie (le paiement reste en FCFA). */
+.prix-equivalent {
+  display: block;
+  font-size: .72rem;
+  color: var(--gris)
+}
+
+.fp-promotion {
+  margin: 4px 0 0;
+  font-size: .85rem;
+  color: var(--rouge)
+}
+
+.fp-equivalent {
+  margin-top: 2px;
+  font-size: .85rem
+}
+
+/* ---------- Survol : fondu croisé vers la seconde vue (sans zoom) ----------
+   Seule opacity est animée. Sans seconde vue, l'image reste fixe ; la carte
+   garde son ombre au survol. */
+.br-image {
+  overflow: hidden
+}
+
+.br-image a {
+  position: relative
+}
+
+.br-image img {
+  transition: opacity 300ms ease-out
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .br-image img {
+    transition: none
+  }
+}
+
+/* Produit à variantes : « Choisir » (lien vers la fiche) a l'allure du bouton « Ajouter ». */
+.br-boutons a.br-choisir {
+  color: #fff;
+  text-decoration: none
+}
+
+.br-boutons a.br-choisir:hover {
+  color: #fff;
+  filter: brightness(1.08)
+}

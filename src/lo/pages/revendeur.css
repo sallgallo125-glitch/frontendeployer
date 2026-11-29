@@ -1,0 +1,40 @@
+/* ============================================================================
+   REVENDEUR (/revendeur, espace revendeur)
+   ============================================================================ */
+
+/* ===== Repris de lo/devb-pages.css ===== */
+/* ---------- Devenir revendeur ---------- */
+.revendeur-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 18px;
+  align-items: start;
+}
+
+.revendeur-aside {
+  display: grid;
+  gap: 14px;
+}
+
+.revendeur-carte h3 {
+  font-family: var(--f-titre);
+  font-size: 17px;
+  color: var(--bleu);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.revendeur-avantage {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.revendeur-avantage:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .revendeur-layout {
+    grid-template-columns: 1fr;
+  }
+}

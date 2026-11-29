@@ -1,0 +1,1858 @@
+
+
+/* ============ V4 — MEGA MENU AVEC SOUS-CATÉGORIES ============ */
+.mega-grille2 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px 10px;
+  padding: 10px 20px 12px;
+  max-width: 100%;
+  margin: 0 auto
+}
+
+.mega-col {
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--bordure);
+  background: #fff;
+  transition: .22s
+}
+
+.mega-col:hover {
+  background: #fff;
+  border-color: var(--bleu);
+  box-shadow: 0 3px 10px rgba(0,0,0,.07)
+}
+
+.mega-col .mtitre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid var(--rouge-pale)
+}
+
+.mega-col .mtitre .ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--grad-bleu);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0
+}
+
+.mega-col .mtitre b {
+  font-size: 14px;
+  color: var(--bleu);
+  font-weight: 800;
+  line-height: 1.2
+}
+
+.mega-col .sous {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px
+}
+
+.mega-col .sous a {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #111a30;
+  font-weight: 600;
+  border: 1px solid #e3e8f2;
+  border-radius: 4px;
+  transition: .15s
+}
+
+.mega-col .sous a:hover,
+.mega-col .sous a:focus-visible {
+  color: #fff;
+  background: var(--bleu);
+  border-color: var(--rouge);
+  outline: none
+}
+
+.mega-col .voir-tout {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--bleu);
+  text-decoration: underline
+}
+
+.mega-col .voir-tout:hover {
+  color: var(--rouge)
+}
+
+.mega-pied {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(0deg, #fff 60%, rgba(255, 255, 255, 0));
+  text-align: center;
+  padding: 5px 12px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #1B3A8C;
+  border-top: 1px solid var(--bordure);
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .mega {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .mega-grille2 {
+    padding-bottom: 40px;
+  }
+
+  .mega-pied {
+    position: sticky;
+    backdrop-filter: blur(4px);
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  /* Better tap targets for mobile */
+  .mega-col .sous a {
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  @media (hover: none) {
+    .mega-col .sous a:active {
+      background: var(--bleu);
+      color: #fff;
+      border-color: var(--rouge);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+
+.mega-col .sous a {
+    padding: 10px 12px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .mega-col .mtitre {
+    font-size: 15px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+
+  .mega-col .mtitre .ico {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+
+  .mega-col .voir-tout {
+    font-size: 12px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mega-grille2 {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .mega-col {
+    padding: 10px;
+  }
+
+  .mega-col .sous a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .mega-col .mtitre {
+    font-size: 14px;
+  }
+
+  .mega-pied {
+    font-size: 9px;
+    padding: 4px 10px 6px;
+  }
+}
+
+/* ============ 1. BARRE UTILITAIRE (langues + Revendeur + Admin) ============ */
+/* CORRECTION AUDIT : Revendeur & Admin déplacés ICI, à côté des langues */
+.utilbar {
+  background: var(--bleu-fonce);
+  color: rgba(255, 255, 255, .9);}
+
+.utilbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 33px;
+  flex-wrap: wrap
+}
+
+.utilbar-left a {
+  color: rgba(255, 255, 255, .88);
+  transition: .2s
+}
+
+.utilbar-left a:hover {
+  color: #fff
+}
+
+.lang-switch button {
+  letter-spacing: .3px;
+  transition: .2s
+}
+
+.lang-switch button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .1)
+}
+
+.lang-switch button.on {
+  background: #fff;
+  color: var(--bleu)
+}
+
+/* Boutons Revendeur / Admin remontés */
+.util-cta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 18px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  transition: .22s;
+  white-space: nowrap
+}
+
+.util-cta.revendeur {
+  background: var(--grad-rouge);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(209, 67, 86, .32)
+}
+
+.util-cta.revendeur:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  color: #fff
+}
+
+.util-cta.admin {
+  background: rgba(255, 255, 255, .13);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .24)
+}
+
+.util-cta.admin:hover {
+  background: rgba(255, 255, 255, .22);
+  color: #fff
+}
+
+/* ============ 2. BANDEAU ANNONCES (rouge dégradé adouci) ============ */
+.annonce {
+  background: var(--grad-rouge);
+  color: #fff;
+  overflow: hidden;
+  position: relative
+}
+
+.annonce::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .06), transparent 30%, transparent 70%, rgba(0, 0, 0, .06));
+  pointer-events: none
+}
+
+.annonce-piste {
+  display: flex;
+  white-space: nowrap;
+  animation: defile 34s linear infinite;
+  font-weight: 500
+}
+
+.annonce:hover .annonce-piste {
+  animation-play-state: paused
+}
+
+.entete .container {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 15px 20px
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0
+}
+
+.logo-mark {
+  background: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-shadow: 0 3px 10px rgba(27, 58, 140, .16)
+}
+
+.logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block
+}
+
+.logo-txt {
+  line-height: 1.15
+}
+
+.logo-txt b {
+  display: block;
+  font-family: var(--f-titre);
+  color: var(--bleu);
+  font-weight: 800;
+  letter-spacing: .2px
+}
+
+.logo-txt span {
+  display: block;
+  color: var(--rouge);
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase
+}
+
+/* Recherche — AUCUN trait rouge parasite (correction) */
+.recherche {
+  position: relative
+}
+
+.recherche form {
+  display: flex;
+  border: 2px solid var(--bordure);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: .22s;
+  background: #fff
+}
+
+/* Focus du champ de recherche : anneau bien visible au clavier (l'ancien, à 9 %, ne se voyait pas). */
+.recherche form:focus-within {
+  border-color: var(--bleu);
+  box-shadow: 0 0 0 3px rgba(71, 84, 164, .4)
+}
+
+.recherche select {
+  border: none;
+  background: var(--gris-clair);
+  color: var(--gris);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 12px 10px;
+}
+.recherche input {
+  flex: 1;
+  border: none;
+  outline: none;
+  min-width: 60px;
+  padding: 12px 14px;
+}
+
+.recherche button {
+  background: var(--grad-bleu);
+  color: #fff;
+  font-weight: 600;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto
+}
+
+.act {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: var(--r-sm);
+  transition: .2s;}
+
+.act:hover {
+  background: var(--bleu-pale)
+}
+
+.act i {
+  font-size: 19px;
+  font-style: normal;
+  line-height: 1
+}
+
+.act small {
+  color: var(--gris);
+  font-weight: 500
+}
+
+/* ============ 6. MEGA MENU — 7 CATÉGORIES PRINCIPALES UNIQUEMENT ============ */
+/* CORRECTION AUDIT : plus de mélange catégorie / sous-catégorie */
+.mega {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  box-shadow: var(--ombre-lg);
+  border-top: 3px solid var(--rouge);
+  display: none;
+  z-index: 850;
+  max-height: calc(100vh - 118px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #9aa6c0 #eef1f7
+}
+
+.mega::-webkit-scrollbar {
+  width: 11px
+}
+
+.mega::-webkit-scrollbar-track {
+  background: #eef1f7
+}
+
+.mega::-webkit-scrollbar-thumb {
+  background: #9aa6c0;
+  border-radius: 6px;
+  border: 3px solid #eef1f7
+}
+
+.mega.on {
+  display: block;
+  animation: descend .24s ease
+}
+
+@media(max-width:480px) {
+  .act {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px
+  }
+
+}
+
+@media(max-width:860px) {
+  .entete .container {
+    flex-wrap: wrap;
+    gap: 14px
+  }
+
+  .recherche {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none
+  }
+
+  .actions {
+    margin-left: auto
+  }
+}
+
+@media(max-width:620px) {
+  .utilbar .container {
+    justify-content: center;
+    gap: 10px
+  }
+
+  .utilbar-left {
+    display: none
+  }
+}
+
+@media(max-width:768px) {
+  .entete .container {
+    align-items: center
+  }
+
+  .logo-txt b {
+    font-size: clamp(16px, 4vw, 19px)
+  }
+
+  .logo-txt span {
+    font-size: 10px
+  }
+
+  .actions {
+    gap: 2px
+  }
+
+  .act {
+    min-width: 48px;
+    padding: 7px 6px
+  }
+
+  .act small {
+    font-size: 9.5px
+  }
+}
+
+@media(max-width:620px) {
+
+.logo-mark {
+    width: 46px;
+    height: 46px
+  }
+
+  .logo {
+    gap: 7px
+  }
+
+  .actions {
+    width: auto
+  }
+
+  .act i {
+    font-size: 17px
+  }
+
+  .act small {
+    display: none
+  }
+
+  .recherche select {
+    max-width: 98px;
+    font-size: 11px
+  }
+
+  .recherche input {
+    font-size: 13px
+  }
+
+  .recherche button {
+    padding: 0 10px;
+    font-size: 13px
+  }
+}
+
+@media(max-width:480px) {
+
+.logo-mark {
+    width: 46px;
+    height: 46px
+  }
+
+  .logo {
+    gap: 7px
+  }
+
+  .actions {
+    width: auto
+  }
+
+  .act i {
+    font-size: 17px
+  }
+
+  .act small {
+    display: none
+  }
+
+  .recherche select {
+    max-width: 98px;
+    font-size: 11px
+  }
+
+  .recherche input {
+    font-size: 13px
+  }
+
+  .recherche button {
+    padding: 0 10px;
+    font-size: 13px
+  }
+}
+
+/* Header web_lo : utilbar / annonces / entete / nav-lo (classes .container-lo) */
+
+.sr-only-lo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* Lien d'évitement : invisible tant qu'il n'a pas le focus clavier. */
+.lien-evitement {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--bleu);
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+  transform: translateY(-200%);
+}
+
+.lien-evitement:focus {
+  transform: none;
+}
+
+/* Barre utilitaire en trois zones : liens de contact · langues et devises · boutons.
+   Toutes les valeurs sont celles du prototype LO_prototype_v5 : texte de 12,5 px,
+   barre de 38 px de haut, pastilles de 11,5 px. space-between : le premier
+   élément s'aligne sur le logo, le dernier sur le panier. */
+.utilbar {
+  font-size: 12.5px;
+}
+.utilbar .container-lo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  font-size: 12.5px;
+}
+.utilbar-left,
+.utilbar-centre,
+.utilbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 10px;
+}
+.utilbar-left {
+  gap: 18px;
+}
+.utilbar-left a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+/* Le prototype affiche des emojis à la taille du texte : nos icônes SVG,
+   fixées à 22 px dans le composant, sont ramenées à cette taille. */
+.utilbar .container-lo svg {
+  width: 15px;
+  height: 15px;
+}
+/* Le SAV était en 650 : même graisse que les autres liens de contact. */
+.utilbar-left a.util-sav {
+  font-weight: 400;
+}
+.lang-switch,
+.devise-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: auto;
+  padding: 3px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.09);
+}
+.lang-switch button,
+.devise-switch button {
+  height: auto;
+  padding: 4px 11px;
+  border-radius: 16px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: normal;
+  /* Blanc plein : à 72 %, le contraste sur le bleu foncé restait sous 4,5:1 (WCAG AA). */
+  color: #fff;
+}
+.utilbar .util-cta {
+  height: auto;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: normal;
+}
+/* Le mot « Panier », juste en dessous, s'arrête 12 px avant le bord de la colonne
+   (marge interne de l'icône). La zone droite de la barre s'aligne sur ce bord
+   visible : sinon la pastille « Admin », au fond plein, paraît décalée vers la
+   droite. Sous 1 000 px la barre se centre sur plusieurs lignes : le décalage
+   n'a plus lieu d'être. */
+@media (min-width: 1001px) {
+  .utilbar-right {
+    margin-right: 12px;
+  }
+}
+/* Taille, arrondi et police : voir le bloc unifié plus haut (.lang-switch, .devise-switch). */
+.devise-switch button {
+  transition: 0.2s;
+}
+.devise-switch button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.devise-switch button.on {
+  background: #fff;
+  color: var(--bleu);
+}
+
+.util-cta.admin-cta {
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+.util-cta.admin-cta:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.annonce-piste span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.annonce-piste {
+  gap: 56px;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.starlink-logo {
+  display: inline-block;
+  width: 56px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.entete .container-lo {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 15px var(--espace-page);
+}
+
+/* Logo, recherche et icônes : valeurs du prototype (logo 58 px, champ 14 px,
+   icônes 19 px). Elles remplacent l'agrandissement d'environ 45 % appliqué
+   dans prototype.css, importée juste avant cette feuille. */
+.logo {
+  gap: 11px;
+}
+.logo-mark {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  padding: 3px;
+}
+.logo-txt b {
+  font-size: 19px;
+}
+.logo-txt span {
+  font-size: 11.5px;
+}
+.recherche {
+  flex: 1;
+  max-width: none;
+}
+.recherche select {
+  padding: 0 20px 0 10px;
+  font-size: 12.5px;
+  max-width: 190px;
+}
+.recherche input {
+  padding: 12px 14px;
+  font-size: 14px;
+}
+.recherche button {
+  padding: 0 22px;
+  font-size: 14px;
+}
+.recherche button svg {
+  width: 16px;
+  height: 16px;
+}
+.actions {
+  gap: 6px;
+}
+.act {
+  gap: 2px;
+  padding: 8px 11px;
+  min-width: 56px;
+}
+.act svg {
+  width: 19px;
+  height: 19px;
+}
+.act small {
+  font-size: 10.5px;
+}
+.act .badge {
+  top: 2px;
+  right: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  font-size: 10.5px;
+}
+/* Sans min-width: 0, la recherche refuse de descendre sous sa largeur naturelle
+   (529 px) et pousse les icônes hors de la colonne entre 1 300 et 1 600 px. */
+.entete .recherche {
+  min-width: 0;
+}
+
+.recherche button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Le preflight Tailwind force line-height:inherit (1.6) sur les champs, ce qui
+   rend la barre de recherche 6px plus haute que le prototype. */
+.recherche input,
+.recherche select,
+.recherche button {
+  line-height: normal;
+}
+
+.nav-lo {
+  background: var(--bleu);
+  position: relative;
+  z-index: 800;
+  overflow: visible;
+}
+.nav-lo .container-lo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 var(--espace-page);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-lo .container-lo::-webkit-scrollbar {
+  display: none;
+}
+
+/* La barre défile horizontalement sans barre de défilement visible : les flèches
+   signalent qu'il reste des boutons et permettent de les atteindre à la souris. */
+.nav-defil {
+  position: relative;
+  max-width: var(--largeur-page);
+  margin: 0 auto;
+}
+/* Sur ordinateur, la marge de page est portée par l'enveloppe et non par la zone qui
+   défile : les boutons restent entre les lignes du logo et du panier au lieu de glisser
+   dans les marges. */
+@media (min-width: 769px) {
+  .nav-defil {
+    padding: 0 var(--espace-page);
+  }
+  .nav-lo .nav-defil > .container-lo {
+    padding: 0;
+  }
+  /* Sans marge autour, un contour de focus dessiné à l'extérieur serait coupé aux bords. */
+  .nav-lo .nav-defil > .container-lo :focus-visible {
+    outline-offset: -3px;
+  }
+}
+.nav-lo .nav-fleche {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #e0e0e0;
+  color: #1a1a1a;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.nav-lo .nav-fleche:hover {
+  background: #e0e0e0;
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2), 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+.nav-lo .nav-fleche-g {
+  left: 38px;
+  justify-content: center;
+}
+.nav-lo .nav-fleche-d {
+  right: 38;
+  justify-content: center;
+}
+.nav-fleche-rond {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1a1a1a;
+  box-shadow: none;
+  transition: none;
+}
+.nav-lo .nav-fleche:hover .nav-fleche-rond {
+  background: var(--grad-rouge);
+  color: #fff;
+  transform: scale(1.1);
+}
+/* Écrans tactiles : pas de survol possible, la pastille reste visible. */
+@media (hover: none) {
+  .nav-lo .nav-fleche {
+    pointer-events: auto;
+  }
+  .nav-fleche-rond {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Afficher les flèches seulement quand le défilement est possible */
+.nav-lo .nav-fleche-g {
+  display: none;
+}
+.nav-lo .nav-fleche-d {
+  display: none;
+}
+
+.nav-defil.can-scroll-left .nav-fleche-g {
+  display: flex;
+}
+
+.nav-defil.can-scroll-right .nav-fleche-d {
+  display: flex;
+}
+@media (max-width: 768px) {
+  .nav-lo .nav-fleche {
+    display: none;
+  }
+}
+.nav-lo a,
+.nav-lo button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 13px 14px;
+  color: rgba(255, 255, 255, 0.93);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: 0.2s;
+  position: relative;
+}
+.nav-lo a:hover,
+.nav-lo button:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #fff;
+}
+.nav-lo a.actif {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-weight: 600;
+}
+.nav-lo .btn-cat {
+  background: var(--grad-rouge);
+  font-weight: 600;
+  padding: 13px 18px;
+  color: #fff;
+  font-size: 13.5px;
+}
+.nav-lo .btn-cat:hover {
+  filter: brightness(1.07);
+  color: #fff;
+}
+.nav-lo .promo {
+  color: #ffd86b;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.nav-lo a svg,
+.nav-lo button svg {
+  width: 15px;
+  height: 15px;
+}
+.nav-lo .promo svg {
+  color: #ffb52e;
+  filter: drop-shadow(0 0 4px rgba(255, 181, 46, 0.45));
+  width: 15px;
+  height: 15px;
+}
+.nav-lo .nav-espace {
+  flex: 1 1 auto;
+  min-width: 10px;
+}
+.nav-lo a.nav-sec {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 13px 10px;
+  gap: 6px;
+}
+.nav-lo a.nav-sec:hover {
+  color: #fff;
+}
+
+.nav-mobile-toggle {
+  display: none !important;
+  background: var(--bleu-fonce);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+@media (max-width: 768px) {
+  .nav-mobile-toggle {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bleu);
+    padding: 10px;
+    z-index: 900;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links > a,
+  .nav-links > button {
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .nav-links > a:last-child,
+  .nav-links > button:last-child {
+    border-bottom: none;
+  }
+  .nav-links .nav-espace {
+    display: none;
+  }
+  .nav-links .nav-sec {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    margin: 4px 0;
+  }
+  
+  /* Mobile menu - restore full size for readability */
+  .nav-lo a,
+  .nav-lo button {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+}
+
+.nav-lo .mega a {
+  white-space: normal;
+  background: transparent;
+}
+.nav-lo .mega .sous a {
+  display: inline-block;
+  color: #111a30;
+  padding: 6px 10px;
+  font-size: 14.8px;
+  font-weight: 600;
+}
+.nav-lo .mega .sous a:hover,
+.nav-lo .mega .sous a:focus-visible {
+  color: #fff;
+  background: var(--bleu);
+  border-color: var(--rouge);
+}
+.nav-lo .mega .voir-tout {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 0;
+  color: var(--bleu);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: underline;
+  background: none;
+}
+.nav-lo .mega .voir-tout:hover {
+  color: var(--rouge);
+  background: none;
+}
+
+.annonce-piste svg,
+.utilbar a svg,
+.util-cta svg,
+.actions .act svg,
+.nav-lo a svg,
+.nav-lo button svg,
+.recherche button svg {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* Aux tailles du prototype, logo + recherche + icônes tiennent sur une ligne
+   jusqu'à 900 px. En dessous, la recherche passe sur sa propre ligne, pleine
+   largeur, au lieu de faire déborder la page. À recalculer si ces tailles changent. */
+@media (max-width: 900px) {
+  .entete .container-lo {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .recherche {
+    order: 3;
+    max-width: none;
+    flex-basis: 100%;
+  }
+}
+
+/* La barre à trois zones a besoin de 1 155 px ; sans l'adresse e-mail, de 972 px.
+   La colonne ne fait que 1 121 à 1 160 px entre 1 001 et 1 319 px : on y masque
+   l'e-mail pour garder une seule ligne — et le bouton de droite aligné sur le
+   panier. Le téléphone et le SAV, eux, restent affichés. */
+@media (max-width: 1319px) {
+  .utilbar-left a[href^="mailto:"] {
+    display: none;
+  }
+}
+
+/* Sous 1 000 px, même sans l'e-mail la grille à trois zones ne tient plus :
+   les éléments passent à la ligne, centrés, avec le même écart. */
+@media (max-width: 1000px) {
+  .utilbar .container-lo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .utilbar .container-lo,
+  .utilbar-left,
+  .utilbar-centre,
+  .utilbar-right {
+    gap: 12px;
+  }
+  .utilbar .container-lo {
+    justify-content: flex-start;
+    padding: 5px var(--espace-page);
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  /* Le prototype masque les liens de contact sous 620 px : le bloc unifié ne doit pas les rétablir. */
+  .utilbar-left {
+    display: none;
+  }
+  .utilbar-right {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .utilbar-left a {
+    font-size: 11px;
+  }
+  /* Mobile : mêmes tailles pour tout le monde, mais plus hautes pour le tactile.
+     (La règle générale « 44 px minimum » déformerait les pastilles de la barre.) */
+  .utilbar .container-lo a,
+  .utilbar .container-lo button {
+    min-height: 0;
+  }
+  .utilbar .lang-switch,
+  .utilbar .devise-switch,
+  .utilbar .util-cta {
+    height: 32px;
+  }
+  .utilbar .lang-switch button,
+  .utilbar .devise-switch button {
+    height: 26px;
+    padding: 0 8px;
+  }
+}
+
+/* Header Mobile Optimization */
+@media (max-width: 480px) {
+  .entete .container-lo {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  
+  .logo {
+    gap: 6px;
+  }
+  
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .logo-txt b {
+    font-size: 16px;
+  }
+  
+  .logo-txt span {
+    font-size: 10px;
+  }
+  
+  .actions {
+    gap: 4px;
+  }
+  
+  .act {
+    padding: 6px 8px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  
+  .act svg {
+    width: 17px;
+    height: 17px;
+  }
+  
+  .act small {
+    font-size: 9px;
+  }
+
+  /* Amélioration du badge sur mobile */
+  .act .badge {
+    min-width: 16px;
+    height: 16px;
+    font-size: 9px;
+    padding: 0 3px;
+  }
+}
+
+@media (max-width: 360px) {
+  .entete .container-lo {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .logo-txt b {
+    font-size: 14px;
+  }
+  
+  .logo-txt span {
+    font-size: 9px;
+  }
+  
+  .act {
+    padding: 5px 6px;
+    min-width: 40px;
+  }
+  
+  .act svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  .utilbar-left a:nth-child(n+3) {
+    display: none;
+  }
+  .utilbar-right .util-cta:nth-child(n+2) {
+    display: none;
+  }
+
+  /* Header amélioré pour très petits écrans */
+  .entete .container-lo {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo-txt b {
+    font-size: 14px;
+  }
+
+  .logo-txt span {
+    font-size: 9px;
+  }
+
+  .act {
+    padding: 5px 6px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .act svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .act small {
+    font-size: 8px;
+  }
+
+  /* Recherche simplifiée sur mobile */
+  .recherche input {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .recherche button {
+    padding: 0 16px;
+    font-size: 13px;
+  }
+}
+
+/* Amélioration du menu mobile */
+@media (max-width: 768px) {
+  .nav-links.open {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .nav-links > a,
+  .nav-links > button {
+    min-height: 48px;
+    font-size: 15px;
+    padding: 14px 16px;
+  }
+
+  .nav-mobile-util-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .nav-mobile-contact {
+    margin-bottom: 16px;
+  }
+
+.nav-mobile-ctas .util-cta {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+/* ===== Repris de lo/devb-pages.css ===== */
+@media (max-width: 620px) {
+  .entete {
+    position: relative;
+  }
+
+  .entete .container-lo {
+    gap: 8px;
+    padding: 10px var(--espace-page) 9px;
+  }
+
+  .logo {
+    gap: 7px;
+  }
+
+  .logo-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+  }
+
+  .logo-txt b {
+    font-size: 14px;
+  }
+
+  .logo-txt span {
+    font-size: 7px;
+    letter-spacing: 0.25px;
+  }
+
+  .actions {
+    gap: 0;
+  }
+
+  .act {
+    min-width: 42px;
+    padding: 3px 4px;
+  }
+
+  .act small {
+    font-size: 8px;
+  }
+
+  .recherche {
+    width: 100%;
+  }
+
+  .recherche form {
+    height: 42px;
+  }
+
+  .recherche select {
+    max-width: 106px;
+    padding: 12px 6px;
+    font-size: 10px;
+  }
+
+  .recherche input {
+    padding: 12px 8px;
+    font-size: 11px;
+  }
+
+  .recherche button {
+    padding: 0 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .nav-lo .container-lo {
+    padding: 0 var(--espace-page);
+  }
+
+  .nav-lo a,
+  .nav-lo button {
+    padding: 10px 11px;
+    font-size: 11px;
+  }
+
+  .nav-lo .btn-cat {
+    padding: 10px 12px;
+  }
+}
+
+/* ===== Repris de lo/responsive-fixes.css ===== */
+@media (min-width: 360px) and (max-width: 480px) {
+  /* Navigation improvements */
+  .nav-lo .container-lo {
+    padding: 0 var(--espace-page);
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  /* Navigation improvements */
+  .nav-links {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Navigation improvements */
+  .nav-lo a,
+  .nav-lo button {
+    padding: 13px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mega-grille2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .mega-col {
+    padding: 12px;
+  }
+
+  .mega-col .sous {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mega-col .sous a {
+    width: 100%;
+    text-align: left;
+  }
+
+  .btn-cat,
+  .nav-lo a,
+  .nav-lo button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media print {
+  .nav-mobile-toggle,
+  .utilbar,
+  .annonce {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .nav-mobile-toggle {
+    display: none !important;
+  }
+
+  .nav-links {
+    display: flex !important;
+  }
+}
+
+/* ============ EN-TÊTE FIXE / STICKY (Barre de recherche) ============ */
+.entete {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 900 !important;
+  background: #fff !important;
+  box-shadow: var(--ombre) !important;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .btn-cat,
+  .act,
+  .nav-lo a {
+    touch-action: manipulation;
+  }
+}
+
+/* ===== Repris de lo/grands-ecrans.css ===== */
+@media (min-width: 1600px) {
+  .nav-defil {
+    max-width: var(--largeur-page);
+  }
+}
+
+/* ===== Repris de styles.css ===== */
+/* Par défaut sur desktop : masquer la section utilitaire du menu mobile */
+.nav-mobile-util-section {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Barre utilitaire mobile compacte, fluide et défilante horizontalement */
+  .utilbar {
+    display: block !important;
+    background: var(--bleu-fonce) !important;
+    padding: 4px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .utilbar .container-lo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding: 2px 12px !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .utilbar .container-lo::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .utilbar-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .utilbar-left a {
+    font-size: 11px !important;
+    padding: 3px 6px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+
+  .utilbar-centre {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .utilbar .lang-switch,
+  .utilbar .devise-switch {
+    height: 24px !important;
+    display: flex !important;
+    gap: 2px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    padding: 2px !important;
+    border-radius: 6px !important;
+  }
+
+  .utilbar .lang-switch button,
+  .utilbar .devise-switch button {
+    height: 20px !important;
+    padding: 0 6px !important;
+    font-size: 10px !important;
+    border-radius: 4px !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+  .utilbar .lang-switch button.on,
+  .utilbar .devise-switch button.on {
+    background: #fff !important;
+    color: var(--bleu-fonce) !important;
+    font-weight: 700 !important;
+  }
+
+  .utilbar-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .utilbar-right .util-cta {
+    height: 24px !important;
+    padding: 0 8px !important;
+    font-size: 10.5px !important;
+    border-radius: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #fff !important;
+  }
+
+  /* Section utilitaire dans le menu tiroir mobile */
+  .nav-mobile-util-section {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-top: 14px !important;
+    padding: 14px 10px !important;
+    background: var(--bleu-fonce) !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  }
+
+  .nav-mobile-contact {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .nav-mobile-contact a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 12.5px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    padding: 4px 0 !important;
+    border: none !important;
+  }
+
+  .nav-mobile-switches {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .nav-mobile-ctas {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .nav-mobile-ctas .util-cta {
+    padding: 8px 12px !important;
+    font-size: 12.5px !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+  }
+
+  /* Bandeau d'annonce compact */
+  .annonce {
+    padding: 5px 0 !important;
+    font-size: 11.5px !important;
+  }
+
+  /* Entête affiné */
+  .entete {
+    padding: 8px 0 !important;
+  }
+
+  .entete .container-lo {
+    padding: 6px 12px !important;
+    gap: 8px !important;
+  }
+
+  .logo-mark {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .logo-txt b {
+    font-size: 14.5px !important;
+  }
+
+  .logo-txt span {
+    font-size: 8.5px !important;
+  }
+
+  /* Barre de recherche compacte et moderne */
+  .recherche {
+    margin-top: 2px !important;
+  }
+
+  .recherche form {
+    height: 38px !important;
+  }
+
+  .recherche select {
+    display: none !important; /* Retire le sélecteur encombrant sur mobile */
+  }
+
+  .recherche input {
+    font-size: 13px !important;
+    padding: 10px 12px !important;
+  }
+
+  .recherche button {
+    padding: 10px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* Actions utilisateur compactes */
+  .actions {
+    gap: 4px !important;
+  }
+
+  .act {
+    padding: 5px 7px !important;
+    min-width: 38px !important;
+  }
+
+  .act small {
+    display: none !important;
+  }
+
+  .act svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
+
+/* Barre de recherche mobile : le cadre (38 px) était plus bas que le champ et
+   le bouton (44 px minimum pour le tactile), qui débordaient et paraissaient
+   décalés vers le bas. Cadre à 44 px, contenu centré verticalement. */
+@media (max-width: 768px) {
+  .entete .recherche form {
+    height: 44px !important;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .entete .recherche input,
+  .entete .recherche button {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .entete .recherche input {
+    align-self: center;
+  }
+
+  .entete .recherche button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Recherche sur sa propre ligne jusqu'à 1 200 px (et non plus 900) : entre 901
+   et 1 200 px, coincée entre le logo et les icônes, le champ tombait à 108 px
+   (liste des catégories 178 px et bouton 146 px de largeur fixe). */
+@media (max-width: 1200px) {
+  .entete .container-lo {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .entete .recherche {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+/* Sous 480 px, la loupe seule : le bouton passe de 114 à 48 px et le champ
+   gagne la place ; le mot « Rechercher » reste lu par les lecteurs d'écran. */
+@media (max-width: 480px) {
+  .entete .recherche button {
+    width: 48px;
+    flex: none;
+    gap: 0;
+    padding: 0 !important;
+  }
+
+  .entete .recherche .recherche-libelle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* Mobile : l'en-tête prenait près de la moitié de l'écran (barre de contact, bandeau,
+   logo, recherche, menu : 269 px). Le bandeau est affiné ;
+   une fois collé, l'en-tête ne garde que la ligne du logo. */
+@media (max-width: 767px) {
+  .annonce-piste {
+    padding: 5px 0;
+    font-size: 12px;
+  }
+
+  .entete.colle .recherche {
+    display: none;
+  }
+}

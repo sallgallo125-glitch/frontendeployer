@@ -1,0 +1,76 @@
+/* ===== Repris de lo/prototype.css ===== */
+/* ============ 25. BANDEAU COOKIES (correction audit — Loi 2008-45 + RGPD) ============ */
+.cookies {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 3px solid var(--rouge);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, .14);
+  z-index: 980;
+  padding: 20px;
+  display: none
+}
+
+.cookies.on {
+  display: block;
+  animation: monte .3s ease
+}
+
+.cookies .in {
+  max-width: var(--largeur-page);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap
+}
+
+.cookies .txt {
+  flex: 1;
+  min-width: 260px
+}
+
+.cookies b {
+  display: block;
+  font-size: 14.5px;
+  color: var(--bleu);
+  margin-bottom: 5px
+}
+
+.cookies p {
+  font-size: 12.5px;
+  color: var(--gris);
+  line-height: 1.6
+}
+
+.cookies .btns {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap
+}
+
+@media print {
+  .cookies {
+    display: none !important
+  }
+}
+
+/* ============================================================================
+   BANDEAU COOKIES
+   ============================================================================ */
+
+/* ===== Repris de lo/responsive-fixes.css ===== */
+@media print {
+  .cookies-banner {
+    display: none !important;
+  }
+}
+
+/* ===== Repris de lo/grands-ecrans.css ===== */
+@media (min-width: 1600px) {
+  .cookies .in {
+    max-width: var(--largeur-page);
+  }
+}

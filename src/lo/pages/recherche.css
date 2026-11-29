@@ -1,0 +1,860 @@
+/* ============================================================================
+   RECHERCHE & BOUTIQUE (/search, /shop) — filtres, grille, pagination
+   ============================================================================ */
+
+/* ===== Repris de lo/responsive-fixes.css ===== */
+@media (min-width: 360px) and (max-width: 480px) {
+  /* Pagination améliorée pour mobile */
+  .catalog-pagination {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .catalog-pagination button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  /* Pagination pour tablette */
+  .catalog-pagination {
+    gap: 16px;
+  }
+
+  .catalog-pagination button {
+    min-height: 48px;
+    padding: 12px 20px;
+  }
+}
+
+/* ============ PAGE DE RECHERCHE RESPONSIVE (/search) ============ */
+.search-container {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  position: relative;
+  width: 100%;
+}
+
+.search-form {
+  width: 100%;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r);
+  padding: 4px 6px;
+  box-shadow: var(--ombre);
+  transition: border-color 0.2s;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: var(--bleu);
+}
+
+.search-input-large {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  padding: 8px 12px;
+  color: var(--noir);
+  background: transparent;
+}
+
+.suggestion-section {
+  margin-bottom: 12px;
+}
+
+.suggestion-section:last-child {
+  margin-bottom: 0;
+}
+
+.suggestion-section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--gris);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.suggestion-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.suggestion-item {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  font-size: 13.5px;
+  color: var(--noir);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.suggestion-item:hover {
+  background: var(--gris-clair);
+  color: var(--bleu);
+}
+
+/* Disposition de la page de recherche */
+.search-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.search-filter-toggle {
+  display: none;
+}
+
+.search-filters {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r);
+  padding: 18px;
+}
+
+.filter-section h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bleu);
+  margin: 16px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.filter-section h3:first-child {
+  margin-top: 0;
+}
+
+.price-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.price-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  outline: none;
+}
+
+.price-input:focus {
+  border-color: var(--bleu);
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.results-header h2 {
+  font-size: 18px;
+  color: var(--bleu);
+  font-weight: 700;
+}
+
+.results-count {
+  font-size: 13px;
+  color: var(--gris);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .search-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .search-filter-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1.5px solid var(--bordure);
+    border-radius: var(--r);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bleu);
+    cursor: pointer;
+    box-shadow: var(--ombre);
+  }
+
+  .search-filter-badge {
+    background: var(--rouge);
+    color: #fff;
+    border-radius: 99px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .search-filters {
+    display: none;
+  }
+
+  .search-filters.open {
+    display: block;
+    animation: monte 0.2s ease;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-input-wrapper {
+    flex-wrap: wrap;
+    padding: 6px;
+  }
+
+  .search-input-large {
+    font-size: 13.5px;
+    padding: 6px 8px;
+  }
+
+  .search-input-wrapper .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ===== Repris de components/catalog/ProductCard.css ===== */
+/* Grille de recherche mobile et desktop */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 359px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   BOUTIQUE (/shop) — barre de filtres latérale, grille/liste,
+   cartes compactes (maquette « Informatique — 145 produits »)
+   ============================================================ */
+.boutique-tete h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  color: var(--rouge)
+}
+
+.boutique-tete p {
+  margin: 4px 0 18px;
+  color: var(--gris)
+}
+
+.boutique {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 22px;
+  align-items: start
+}
+
+.boutique-filtres {
+  position: sticky;
+  top: 96px;
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg);
+  padding: 18px
+}
+
+.bf-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px
+}
+
+.bf-tete h2 {
+  margin: 0;
+  font-size: 1.15rem
+}
+
+.bf-effacer {
+  background: none;
+  border: 0;
+  font-size: .85rem;
+  cursor: pointer;
+  color: var(--bleu)
+}
+
+.bf-groupe {
+  padding: 14px 0;
+  border-top: 1px solid var(--bordure)
+}
+
+.bf-groupe h3 {
+  margin: 0 0 10px;
+  font-size: .9rem
+}
+
+.bf-groupe input[type="range"] {
+  width: 100%;
+  accent-color: var(--bleu)
+}
+
+.bf-bornes {
+  display: flex;
+  justify-content: space-between;
+  font-size: .75rem;
+  color: var(--gris)
+}
+
+.bf-aide {
+  margin: 6px 0 0;
+  font-size: .75rem;
+  color: var(--gris)
+}
+
+.bf-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px
+}
+
+.bf-defile {
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 4px
+}
+
+.bf-liste label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .88rem;
+  cursor: pointer
+}
+
+.bf-liste input {
+  accent-color: var(--bleu)
+}
+
+.br-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px
+}
+
+.br-badge {
+  background: var(--rouge);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: .78rem;
+  font-weight: 700
+}
+
+.br-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+.br-vues {
+  display: flex;
+  gap: 4px
+}
+
+.br-vues button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  color: var(--bleu)
+}
+
+.br-vues button.on {
+  background: var(--bleu);
+  border-color: var(--bleu);
+  color: #fff
+}
+
+.br-grille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px
+}
+
+/* Vue liste : une carte par ligne, image à gauche. */
+.br-grille.liste {
+  grid-template-columns: 1fr
+}
+
+.br-grille.liste .br-carte {
+  flex-direction: row
+}
+
+.br-grille.liste .br-image {
+  width: 160px;
+  flex-shrink: 0
+}
+
+.br-grille.liste .br-nom {
+  font-size: .95rem
+}
+
+@media (max-width: 1100px) {
+  .br-grille {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+  }
+}
+
+@media (max-width: 900px) {
+  .boutique {
+    grid-template-columns: 1fr
+  }
+
+  /* Mobile : la colonne laisse place au bouton « Filtres (n) » et à son tiroir. */
+  .boutique-filtres {
+    display: none
+  }
+
+  .br-barre .br-filtres-mobile {
+    display: inline-flex
+  }
+
+  .br-barre {
+    flex-wrap: wrap
+  }
+
+  .br-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+/* Bouton des filtres (mobile seulement) */
+.br-filtres-mobile {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--bleu);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bleu);
+  font-weight: 700;
+  font-size: .88rem;
+  cursor: pointer
+}
+
+/* Tiroir des filtres : plein écran, en-tête et bouton « Voir les produits » toujours visibles */
+.bf-tiroir-fond {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(17, 19, 26, .45)
+}
+
+.bf-tiroir {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  background: #fff
+}
+
+.bf-tiroir .bf-tete {
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--bordure)
+}
+
+.bf-tiroir .bf-tete h2 {
+  margin-right: auto
+}
+
+.bf-tiroir-fermer {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer
+}
+
+.bf-tiroir-corps {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px
+}
+
+.bf-tiroir-corps .bf-groupe:first-child {
+  border-top: 0
+}
+
+.bf-tiroir-pied {
+  padding: 12px 16px;
+  border-top: 1px solid var(--bordure)
+}
+
+.bf-tiroir-voir {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bleu);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer
+}
+
+.bf-nombre {
+  margin-left: auto;
+  font-size: .75rem;
+  color: var(--gris)
+}
+
+.bf-groupe .bf-liste:not(.bf-defile) {
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px
+}
+
+/* Sous-catégories des catégories cochées : un seul bloc qui défile, un intertitre par catégorie. */
+.bf-sous-groupes {
+  max-height: 280px;
+  display: grid;
+  gap: 12px
+}
+
+.bf-groupe .bf-sous-groupes .bf-liste {
+  max-height: none;
+  overflow: visible
+}
+
+.bf-intertitre {
+  margin: 0 0 6px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--gris)
+}
+
+/* Boutique : aucun produit pour ces filtres. */
+.br-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 56px 20px;
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--r-lg)
+}
+
+.br-vide-icone {
+  color: #a3abbd;
+  margin-bottom: 6px
+}
+
+.br-vide h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #5b6478
+}
+
+.br-vide p {
+  margin: 0;
+  font-size: .92rem;
+  color: #6b7488
+}
+
+.br-vide-bouton {
+  margin-top: 10px;
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: .85rem;
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  cursor: pointer
+}
+
+.br-vide-bouton:hover {
+  border-color: var(--bleu);
+  color: var(--bleu)
+}
+
+/* Boutique : pagination détachée de la grille, centrée et aérée. */
+.boutique-resultats .catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--bordure)
+}
+
+.boutique-resultats .catalog-pagination span {
+  font-size: .9rem;
+  color: var(--gris)
+}
+
+@media (max-width: 480px) {
+  .boutique-resultats .catalog-pagination {
+    margin-top: 28px
+  }
+}
+
+/* Boutique : pagination en boutons carrés (maquette « |< < 48 49 50 > >| »). */
+.br-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--bordure)
+}
+
+.br-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  font-size: .88rem;
+  color: #2b2f38;
+  background: #fff;
+  border: 1px solid #d9dce3;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color .15s, color .15s
+}
+
+.br-pagination button:hover:not(:disabled) {
+  border-color: var(--or);
+  color: var(--or)
+}
+
+.br-pagination button.on {
+  border-color: var(--or);
+  color: var(--or)
+}
+
+.br-pagination button:disabled {
+  color: #c4c8d0;
+  border-color: #e6e8ec;
+  cursor: default
+}
+
+@media (max-width: 480px) {
+  .br-pagination {
+    gap: 6px
+  }
+
+  .br-pagination button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px
+  }
+}
+
+/* Titre seul (sans le nombre de produits) : garder l'espace avant la boutique. */
+.boutique-tete {
+  margin-bottom: 18px
+}
+
+/* Vue liste : les deux boutons gardent une largeur raisonnable. */
+.br-grille.liste .br-boutons {
+  max-width: 280px
+}
+
+/* Filtres actifs : une pastille par catégorie ou marque cochée */
+.br-pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none
+}
+
+.br-pastilles button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--bleu);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bleu);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer
+}
+
+.br-pastilles button:hover {
+  background: var(--bleu);
+  color: #fff
+}
+
+.br-pastilles .br-pastilles-effacer {
+  border-color: transparent;
+  color: var(--rouge);
+  text-decoration: underline
+}
+
+.br-pastilles .br-pastilles-effacer:hover {
+  background: none;
+  color: var(--rouge)
+}
+
+/* Catégories sans produit : gardées (référentiel de la boutique), mais grisées. */
+.bf-liste li.bf-vide label {
+  color: var(--gris);
+  opacity: .7
+}
+
+/* « Afficher les N autres marques » sous la liste des marques. */
+.bf-plus {
+  margin-top: 8px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--bleu);
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer
+}
+
+.bf-plus:hover {
+  text-decoration: underline
+}
+
+/* Noms des produits en casse normale dans la boutique : plus lisibles qu'en majuscules. */
+.boutique .br-nom {
+  text-transform: none;
+  font-size: .9rem
+}
+
+/* Mobile : titre plus petit et barre d'outils sur une seule ligne, les produits
+   arrivent plus haut dans l'écran. */
+@media (max-width: 900px) {
+  .boutique-tete {
+    margin-bottom: 10px
+  }
+
+  .boutique-tete h1 {
+    font-size: 1.45rem
+  }
+
+  .boutique-tete p {
+    margin: 2px 0 0;
+    font-size: .85rem
+  }
+
+  .br-barre {
+    flex-wrap: nowrap;
+    gap: 8px
+  }
+
+  /* Le nombre de résultats reste dans le bouton du tiroir (« Voir les 31 produits »). */
+  .br-barre .br-badge {
+    display: none
+  }
+
+  .br-barre .br-filtres-mobile {
+    flex-shrink: 0;
+    white-space: nowrap
+  }
+
+  .br-barre .br-actions {
+    min-width: 0
+  }
+
+  .br-barre .catalog-sort {
+    min-width: 0
+  }
+
+  .br-barre .br-actions {
+    margin-left: auto;
+    gap: 6px
+  }
+
+  .br-barre .catalog-sort select {
+    width: 100%;
+    max-width: 150px
+  }
+
+  /* Filtres actifs : une ligne qui défile au doigt plutôt que plusieurs lignes. */
+  .br-pastilles {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none
+  }
+
+  .br-pastilles li {
+    flex-shrink: 0
+  }
+}
+
+/* Petits téléphones : le choix grille / liste cède sa place au tri, qui restait tronqué. */
+@media (max-width: 480px) {
+  .br-barre .br-vues {
+    display: none
+  }
+
+  .br-barre .catalog-sort select {
+    max-width: none
+  }
+}

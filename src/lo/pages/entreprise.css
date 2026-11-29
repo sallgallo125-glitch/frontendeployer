@@ -1,0 +1,220 @@
+/* ============================================================================
+   ENTREPRISES B2B (/entreprise, devis)
+   ============================================================================ */
+
+/* ===== Repris de lo/devb-pages.css ===== */
+/* ---------- Entreprises / B2B (/entreprise) ---------- */
+.b2b-layout,
+.b2b-espace {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 18px;
+  align-items: start;
+}
+
+.b2b-aside {
+  display: grid;
+  gap: 14px;
+}
+
+.b2b-espace-principal {
+  display: grid;
+  gap: 14px;
+}
+
+.b2b-form h3,
+.b2b-aside h3,
+.b2b-liste h3,
+.b2b-detail h3 {
+  font-family: var(--f-titre);
+  font-size: 17px;
+  color: var(--bleu);
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.b2b-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.b2b-actions .btn-lo {
+  width: auto;
+}
+
+.b2b-etapes {
+  display: grid;
+  gap: 12px;
+  counter-reset: etape;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.b2b-etapes li {
+  position: relative;
+  padding-left: 34px;
+  counter-increment: etape;
+}
+
+.b2b-etapes li::before {
+  content: counter(etape);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bleu-pale);
+  color: var(--bleu);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.b2b-etapes b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--bleu);
+}
+
+.b2b-etapes span {
+  font-size: 12.5px;
+  color: var(--gris);
+  line-height: 1.5;
+}
+
+.b2b-simulation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--bleu-pale);
+  border: 1px dashed #b9c6ea;
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--bleu-fonce);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.b2b-session-infos,
+.b2b-totaux {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.b2b-session-infos > div,
+.b2b-totaux > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--bordure);
+  padding-bottom: 7px;
+}
+
+.b2b-session-infos dt,
+.b2b-totaux dt {
+  color: var(--gris);
+  font-weight: 500;
+  margin: 0;
+}
+
+.b2b-session-infos dd,
+.b2b-totaux dd {
+  color: var(--bleu);
+  font-weight: 650;
+  margin: 0;
+  text-align: right;
+}
+
+.b2b-totaux .total dt,
+.b2b-totaux .total dd {
+  font-size: 15px;
+  color: var(--bleu);
+  font-weight: 800;
+}
+
+.b2b-statut {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--bleu-pale);
+  color: var(--bleu-fonce);
+  white-space: nowrap;
+}
+
+.b2b-statut.s-sent,
+.b2b-statut.s-open {
+  background: var(--bleu-pale);
+  color: var(--bleu-fonce);
+}
+
+.b2b-statut.s-accepted,
+.b2b-statut.s-approved {
+  background: #ecfdf3;
+  color: #157347;
+}
+
+.b2b-statut.s-pending {
+  background: #fff7e6;
+  color: #96660a;
+}
+
+.b2b-statut.s-expired,
+.b2b-statut.s-rejected {
+  background: var(--rouge-pale);
+  color: var(--rouge-fonce);
+}
+
+.b2b-detail-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.b2b-detail-tete b {
+  font-family: var(--f-titre);
+  font-size: 16px;
+  color: var(--bleu);
+}
+
+.b2b-vide {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 22px 14px;
+  color: var(--gris);
+}
+
+.b2b-vide h2 {
+  font-family: var(--f-titre);
+  font-size: 18px;
+  color: var(--bleu);
+}
+
+.b2b-vide p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+@media (max-width: 900px) {
+  .b2b-layout,
+  .b2b-espace {
+    grid-template-columns: 1fr;
+  }
+}
